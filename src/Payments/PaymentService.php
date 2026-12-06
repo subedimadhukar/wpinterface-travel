@@ -11,6 +11,7 @@ use WP_Error;
 use WPInterface\Travel\Booking\BookingRepository;
 use WPInterface\Travel\Booking\BookingService;
 use WPInterface\Travel\Install\Schema;
+use WPInterface\Travel\Support\Capabilities;
 use WPInterface\Travel\Support\Currencies;
 use WPInterface\Travel\Support\Db;
 use WPInterface\Travel\Support\Money;
@@ -85,6 +86,10 @@ final class PaymentService {
 		}
 
 		if ( $booking['payment_method'] !== $gateway_id ) {
+			if ( ! $this->may_switch_to( $booking, $gateway ) ) {
+				return new WP_Error( 'wpitravel_gateway_unavailable', __( 'This booking has to be paid online. Choose one of the online payment methods, or contact us.', 'wpinterface-travel' ), array( 'status' => 400 ) );
+			}
+
 			$this->bookings->update( (int) $booking['id'], array( 'payment_method' => $gateway_id ) );
 			$booking['payment_method'] = $gateway_id;
 		}
@@ -381,6 +386,54 @@ final class PaymentService {
 	 * @return array<string, mixed>|WP_Error The refund row.
 	 */
 	public function refund( int $payment_id, string $amount, string $reason = '', bool $manual = false ) {
+		// One refund of a payment at a time: two requests at once (a double
+		// click) would both pass the "refundable" check below.
+		$lock = 'wpitravel_refund_lock_' . $payment_id;
+
+		if ( ! self::take_lock( $lock ) ) {
+			return new WP_Error( 'wpitravel_refund_busy', __( 'A refund of this payment is already being made. Try again in a moment.', 'wpinterface-travel' ), array( 'status' => 409 ) );
+		}
+
+		try {
+			return $this->refund_locked( $payment_id, $amount, $reason, $manual );
+		} finally {
+			delete_option( $lock );
+		}
+	}
+
+	/**
+	 * Takes a lock that works without an object cache: add_option() fails
+	 * while the option exists. A lock older than a minute is taken over.
+	 *
+	 * @param string $name Option name.
+	 */
+	public static function take_lock( string $name ): bool {
+		if ( add_option( $name, time(), '', false ) ) {
+			return true;
+		}
+
+		wp_cache_delete( $name, 'options' );
+		$since = (int) get_option( $name, 0 );
+
+		if ( $since > time() - MINUTE_IN_SECONDS ) {
+			return false;
+		}
+
+		delete_option( $name );
+
+		return (bool) add_option( $name, time(), '', false );
+	}
+
+	/**
+	 * The refund itself, with the payment's lock held.
+	 *
+	 * @param int    $payment_id Payment to refund.
+	 * @param string $amount     Amount.
+	 * @param string $reason     Reason.
+	 * @param bool   $manual     Record only, without calling the provider.
+	 * @return array<string, mixed>|WP_Error The refund row.
+	 */
+	private function refund_locked( int $payment_id, string $amount, string $reason, bool $manual ) {
 		$payment = $this->payments->find( $payment_id );
 
 		if ( ! $payment || 'payment' !== $payment['payment_type'] || 'completed' !== $payment['status'] ) {
@@ -497,9 +550,10 @@ final class PaymentService {
 
 		$minutes = (int) wpitravel()->options()->get( 'payments.unpaid_timeout_minutes', 60 );
 		$online  = array_keys( array_filter( Gateways::all(), static fn( Gateway $gateway ): bool => $gateway->is_online() ) );
+		$offline = $this->cancel_stale_offline( $online );
 
 		if ( $minutes <= 0 || empty( $online ) ) {
-			return 0;
+			return $offline;
 		}
 
 		$placeholders = implode( ',', array_fill( 0, count( $online ), '%s' ) );
@@ -528,7 +582,87 @@ final class PaymentService {
 			$service->set_status( (int) $id, 'cancelled', __( 'Cancelled automatically: the online payment was not completed in time.', 'wpinterface-travel' ) );
 		}
 
-		return $cancelled;
+		return $cancelled + $offline;
+	}
+
+	/**
+	 * Whether a booking may change to another payment method.
+	 *
+	 * Unpaid bookings with an online method are cancelled automatically when
+	 * nobody pays (see cancel_abandoned()); offline ones keep their seats
+	 * until staff act. Anyone holding the booking link can ask to pay, so
+	 * moving an unpaid online booking to an offline method would let them
+	 * keep seats for free. Bookings that started offline, were confirmed by
+	 * staff or are partly paid can change freely.
+	 *
+	 * @param array<string, mixed> $booking Booking.
+	 * @param Gateway              $gateway Method asked for.
+	 */
+	private function may_switch_to( array $booking, Gateway $gateway ): bool {
+		$current = Gateways::get( (string) $booking['payment_method'] );
+		$allowed = $gateway->is_online()
+			|| ! $current
+			|| ! $current->is_online()
+			|| 'pending' !== $booking['status']
+			|| 'unpaid' !== $booking['payment_status']
+			|| current_user_can( Capabilities::MANAGE_BOOKINGS );
+
+		/**
+		 * Filters whether a booking may change to another payment method,
+		 * e.g. to let customers move an unpaid online booking to bank transfer.
+		 *
+		 * @param bool    $allowed Whether the change is allowed.
+		 * @param array   $booking Booking.
+		 * @param Gateway $gateway Method asked for.
+		 */
+		return (bool) apply_filters( 'wpitravel_allow_payment_method_change', $allowed, $booking, $gateway );
+	}
+
+	/**
+	 * Cancels unpaid, unconfirmed bookings without an online payment method
+	 * (pay later, bank transfer, or none) after a number of hours.
+	 *
+	 * Off by default: agencies usually confirm or chase these by hand. Sites
+	 * that want unpaid seats to come back on their own set the hours with the
+	 * `wpitravel_offline_unpaid_timeout_hours` filter.
+	 *
+	 * @param string[] $online IDs of the online gateways.
+	 * @return int Bookings cancelled.
+	 */
+	private function cancel_stale_offline( array $online ): int {
+		global $wpdb;
+
+		/**
+		 * Filters after how many hours an unpaid, unconfirmed booking without
+		 * an online payment method is cancelled (0 = never).
+		 *
+		 * @param int $hours Hours.
+		 */
+		$hours = (int) apply_filters( 'wpitravel_offline_unpaid_timeout_hours', 0 );
+
+		if ( $hours <= 0 ) {
+			return 0;
+		}
+
+		$before = gmdate( 'Y-m-d H:i:s', time() - $hours * HOUR_IN_SECONDS );
+		$ids    = array();
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table.
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, payment_method FROM %i WHERE status = 'pending' AND payment_status = 'unpaid' AND amount_paid = 0 AND created < %s ORDER BY id LIMIT 500", Schema::table( 'bookings' ), $before ), ARRAY_A );
+
+		foreach ( (array) $rows as $row ) {
+			if ( ! in_array( (string) $row['payment_method'], $online, true ) ) {
+				$ids[] = (int) $row['id'];
+			}
+		}
+
+		$service = new BookingService();
+
+		foreach ( $ids as $id ) {
+			$service->set_status( $id, 'cancelled', __( 'Cancelled automatically: the booking was not paid or confirmed in time.', 'wpinterface-travel' ) );
+		}
+
+		return count( $ids );
 	}
 
 	/**
@@ -783,6 +917,17 @@ final class PaymentService {
 				'gateway_data'   => $data,
 			)
 		);
+
+		if ( ! $refund_id && null !== $transaction_id ) {
+			// The provider's webhook may have recorded this refund first: the
+			// money moved once, so that row is the answer, not an error that
+			// invites a second refund.
+			$existing = $this->payments->find_by_transaction( (string) $payment['gateway'], $transaction_id );
+
+			if ( $existing && 'refund' === $existing['payment_type'] && (int) $existing['parent_id'] === (int) $payment['id'] ) {
+				return $existing;
+			}
+		}
 
 		if ( ! $refund_id ) {
 			return new WP_Error( 'wpitravel_refund_failed', __( 'The refund could not be recorded.', 'wpinterface-travel' ), array( 'status' => 500 ) );

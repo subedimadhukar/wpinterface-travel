@@ -11,6 +11,8 @@ use WPInterface\Travel\Booking\BookingRepository;
 use WPInterface\Travel\Booking\BookingService;
 use WPInterface\Travel\Content\TripMeta;
 use WPInterface\Travel\Install\Schema;
+use WPInterface\Travel\Support\Capabilities;
+use WPInterface\Travel\Support\RateLimiter;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,6 +24,12 @@ defined( 'ABSPATH' ) || exit;
  * every email, and a booking that already got one is skipped.
  */
 final class Triggers {
+
+	/**
+	 * "Booking received" emails one address may get per hour from bookings
+	 * made by visitors who are not logged in as its owner.
+	 */
+	private const EMAILS_PER_ADDRESS = 5;
 
 	/**
 	 * Bookings confirmed during this request; they get the confirmation
@@ -67,9 +75,39 @@ final class Triggers {
 		$booking = ( new BookingRepository() )->find( (int) $booking_id );
 
 		if ( $booking ) {
-			$this->mailer->send_booking( 'customer_booking_received', $booking );
+			if ( $this->may_email_customer( $booking ) ) {
+				$this->mailer->send_booking( 'customer_booking_received', $booking );
+			}
+
 			$this->mailer->send_booking( 'admin_new_booking', $booking );
 		}
+	}
+
+	/**
+	 * Whether the "booking received" email may go out for a new booking.
+	 *
+	 * Visitors type the address themselves, so a script could book again and
+	 * again to flood someone's inbox from this site. One address gets a few
+	 * of these emails per hour. Bookings entered by staff, and bookings by
+	 * the logged-in owner of the address, are not limited.
+	 *
+	 * @param array<string, mixed> $booking Booking.
+	 */
+	private function may_email_customer( array $booking ): bool {
+		if ( (int) $booking['user_id'] > 0 || current_user_can( Capabilities::MANAGE_BOOKINGS ) ) {
+			return true;
+		}
+
+		$repository = new BookingRepository();
+		$email      = strtolower( $repository->customer( $booking )['email'] );
+
+		if ( RateLimiter::hit( 'booking_email', self::EMAILS_PER_ADDRESS, HOUR_IN_SECONDS, 'email:' . md5( $email ) ) ) {
+			return true;
+		}
+
+		$repository->log( (int) $booking['id'], 'email_skipped', __( 'Email not sent: this address already got several "booking received" emails in the last hour.', 'wpinterface-travel' ), array( 'template' => 'customer_booking_received' ) );
+
+		return false;
 	}
 
 	/**

@@ -237,11 +237,17 @@ final class Options {
 			return $fail( 'payments.unpaid_timeout_minutes', __( 'The unpaid booking timeout must be between 0 and 10080 minutes (one week).', 'wpinterface-travel' ) );
 		}
 
-		foreach ( array( 'from_email', 'admin_recipients' ) as $field ) {
-			foreach ( array_filter( array_map( 'trim', explode( ',', (string) $settings['emails'][ $field ] ) ) ) as $address ) {
-				if ( ! is_email( $address ) ) {
-					return $fail( 'emails.' . $field, __( 'Enter valid email addresses, separated by commas.', 'wpinterface-travel' ) );
-				}
+		// One sender: a list would make a From header no mail server accepts,
+		// and every email would silently fail.
+		$from = trim( (string) $settings['emails']['from_email'] );
+
+		if ( '' !== $from && ! is_email( $from ) ) {
+			return $fail( 'emails.from_email', __( 'Enter one valid email address to send from.', 'wpinterface-travel' ) );
+		}
+
+		foreach ( array_filter( array_map( 'trim', explode( ',', (string) $settings['emails']['admin_recipients'] ) ) ) as $address ) {
+			if ( ! is_email( $address ) ) {
+				return $fail( 'emails.admin_recipients', __( 'Enter valid email addresses, separated by commas.', 'wpinterface-travel' ) );
 			}
 		}
 

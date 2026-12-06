@@ -252,7 +252,15 @@ class BookingFlowTest extends WP_UnitTestCase {
 		$key = $this->hold();
 		$this->assertSame( 401, $this->book( $key )->get_status() );
 
-		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
+		// The account's email is the one booked with, so the booking is theirs.
+		wp_set_current_user(
+			self::factory()->user->create(
+				array(
+					'role'       => 'subscriber',
+					'user_email' => 'ada@example.com',
+				)
+			)
+		);
 		$this->assertSame( 'wpitravel_terms_required', $this->book( $key )->get_data()['code'] );
 
 		$booked = $this->book( $key, array( 'terms_accepted' => true ) );

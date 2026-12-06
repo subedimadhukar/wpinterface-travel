@@ -180,10 +180,12 @@ final class Mailer {
 
 		$email      = self::render( $definition, $values );
 		$from_name  = (string) wpitravel()->options()->get( 'emails.from_name', '' );
-		$from_email = (string) wpitravel()->options()->get( 'emails.from_email', '' );
+		$from_email = trim( (string) wpitravel()->options()->get( 'emails.from_email', '' ) );
 		$headers    = array( 'Content-Type: text/html; charset=UTF-8' );
 
-		if ( '' !== $from_email ) {
+		// Anything but one address (e.g. a list saved by an older version)
+		// would break the header, so the site's default sender is used then.
+		if ( is_email( $from_email ) ) {
 			$headers[] = sprintf( 'From: %s <%s>', '' !== $from_name ? str_replace( array( "\r", "\n", '<', '>' ), '', $from_name ) : wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ), $from_email );
 		}
 

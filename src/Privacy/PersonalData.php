@@ -8,6 +8,7 @@
 namespace WPInterface\Travel\Privacy;
 
 use WPInterface\Travel\Booking\BookingAccess;
+use WPInterface\Travel\Booking\BookingRepository;
 use WPInterface\Travel\Install\Schema;
 
 defined( 'ABSPATH' ) || exit;
@@ -112,6 +113,10 @@ final class PersonalData {
 						array(
 							'name'  => __( 'Contact', 'wpinterface-travel' ),
 							'value' => implode( ', ', array_filter( array( trim( $customer['first_name'] . ' ' . $customer['last_name'] ), $customer['email'], $customer['phone'], $customer['country'] ) ) ),
+						),
+						array(
+							'name'  => __( 'Name given with this booking', 'wpinterface-travel' ),
+							'value' => self::given_name( $booking ),
 						),
 						array(
 							'name'  => __( 'Travelers', 'wpinterface-travel' ),
@@ -246,6 +251,8 @@ final class PersonalData {
 					array( 'id' => $booking_id )
 				);
 				$wpdb->update( Schema::table( 'travelers' ), self::blank_traveler(), array( 'booking_id' => $booking_id ) );
+				// The name kept with the booking itself.
+				( new BookingRepository() )->update_meta( $booking_id, 'contact', null );
 
 				// Free text in the history: cancellation reasons and staff notes.
 				foreach ( self::free_text( $booking_id, false ) as $entry ) {
@@ -278,6 +285,18 @@ final class PersonalData {
 			'messages'       => $retained ? array( __( 'Booking dates and amounts were kept for accounting; names and contact details were removed.', 'wpinterface-travel' ) ) : array(),
 			'done'           => true,
 		);
+	}
+
+	/**
+	 * The contact name kept with a booking (see BookingRepository::contact()).
+	 *
+	 * @param array<string, mixed> $booking Raw booking row.
+	 */
+	private static function given_name( array $booking ): string {
+		$meta  = is_string( $booking['meta'] ?? null ) ? json_decode( $booking['meta'], true ) : null;
+		$given = is_array( $meta ) && is_array( $meta['contact'] ?? null ) ? $meta['contact'] : array();
+
+		return trim( (string) ( $given['first_name'] ?? '' ) . ' ' . (string) ( $given['last_name'] ?? '' ) );
 	}
 
 	/**

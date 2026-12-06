@@ -63,7 +63,15 @@ final class ReviewsDisplay {
 	 * @param int $trip_id Trip.
 	 */
 	public function render( int $trip_id ): string {
-		if ( ! wpitravel()->options()->get( 'reviews.enabled', true ) || PostTypes::TRIP !== get_post_type( $trip_id ) ) {
+		$trip = get_post( $trip_id );
+
+		if ( ! wpitravel()->options()->get( 'reviews.enabled', true ) || ! $trip instanceof \WP_Post || PostTypes::TRIP !== $trip->post_type ) {
+			return '';
+		}
+
+		// Reviews follow the trip: none for drafts and private trips the
+		// visitor may not read, and none below a password form.
+		if ( ! TripData::is_viewable( $trip ) ) {
 			return '';
 		}
 

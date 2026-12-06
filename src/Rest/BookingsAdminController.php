@@ -330,6 +330,7 @@ final class BookingsAdminController extends Controller {
 	private static function build_detail( array $booking ): array {
 		$repository = new BookingRepository();
 		$customer   = $repository->customer( $booking );
+		$can_manage = current_user_can( Capabilities::MANAGE_BOOKINGS );
 		$methods    = array();
 
 		foreach ( Gateways::all() as $gateway ) {
@@ -414,8 +415,11 @@ final class BookingsAdminController extends Controller {
 					BookingRepository::STATUSES,
 					array_map( array( BookingAccess::class, 'status_label' ), BookingRepository::STATUSES )
 				),
-				'manage_url'     => BookingAccess::manage_url( $booking ),
-				'voucher_url'    => BookingAccess::voucher_url( $booking ),
+				// The signed token in these links lets its holder act as the
+				// customer, so staff who only view bookings get them without it
+				// (they open both pages with their own login).
+				'manage_url'     => $can_manage ? BookingAccess::manage_url( $booking ) : remove_query_arg( 'token', BookingAccess::manage_url( $booking ) ),
+				'voucher_url'    => $can_manage ? BookingAccess::voucher_url( $booking ) : remove_query_arg( 'token', BookingAccess::voucher_url( $booking ) ),
 				'gateways'       => array_values(
 					array_map(
 						static fn( Gateway $gateway ): array => array(

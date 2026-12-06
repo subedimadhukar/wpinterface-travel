@@ -154,32 +154,37 @@ final class Coupons {
 		$coupon = $this->find_by_code( $code );
 		$fail   = static fn( string $message ): WP_Error => new WP_Error( 'wpitravel_invalid_coupon', $message, array( 'status' => 400 ) );
 
+		// One answer for codes that do not exist, are switched off, not started,
+		// expired, used up or meant for another trip or currency. Telling them
+		// apart would confirm to someone guessing codes that a code exists.
+		$invalid = __( 'This coupon code is not valid.', 'wpinterface-travel' );
+
 		if ( ! $coupon || 'active' !== $coupon['status'] ) {
-			return $fail( __( 'This coupon code is not valid.', 'wpinterface-travel' ) );
+			return $fail( $invalid );
 		}
 
 		$now = Db::now();
 
 		if ( null !== $coupon['starts_at'] && $now < $coupon['starts_at'] ) {
-			return $fail( __( 'This coupon is not valid yet.', 'wpinterface-travel' ) );
+			return $fail( $invalid );
 		}
 
 		if ( null !== $coupon['expires_at'] && $now >= $coupon['expires_at'] ) {
-			return $fail( __( 'This coupon has expired.', 'wpinterface-travel' ) );
+			return $fail( $invalid );
 		}
 
 		if ( null !== $coupon['usage_limit'] && $coupon['usage_count'] >= $coupon['usage_limit'] ) {
-			return $fail( __( 'This coupon has been used up.', 'wpinterface-travel' ) );
+			return $fail( $invalid );
 		}
 
 		if ( ! empty( $coupon['trip_ids'] ) && ! in_array( $trip_id, $coupon['trip_ids'], true ) ) {
-			return $fail( __( 'This coupon is not valid for this trip.', 'wpinterface-travel' ) );
+			return $fail( $invalid );
 		}
 
 		$site_currency = (string) wpitravel()->options()->get( 'currency.code', 'USD' );
 
 		if ( 'fixed' === $coupon['discount_type'] && '' !== $coupon['currency'] && $coupon['currency'] !== $site_currency ) {
-			return $fail( __( 'This coupon is not valid in this currency.', 'wpinterface-travel' ) );
+			return $fail( $invalid );
 		}
 
 		$minimum = Money::to_minor( $coupon['min_subtotal'], $decimals );

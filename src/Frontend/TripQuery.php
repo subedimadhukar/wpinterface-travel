@@ -222,6 +222,9 @@ final class TripQuery {
 			array(
 				'post_type'           => PostTypes::TRIP,
 				'post_status'         => 'publish',
+				// Trips behind a password stay out of listings and searches:
+				// their cards would give away prices, dates and ratings.
+				'has_password'        => false,
 				'posts_per_page'      => max( 1, min( 48, $number ) ),
 				'paged'               => max( 1, $page ),
 				'ignore_sticky_posts' => true,

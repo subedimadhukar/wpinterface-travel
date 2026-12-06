@@ -29,6 +29,11 @@ defined( 'ABSPATH' ) || exit;
 final class BookingController extends Controller {
 
 	/**
+	 * Wrong coupon codes one visitor may try on quotes per 10 minutes.
+	 */
+	private const COUPON_TRIES = 10;
+
+	/**
 	 * Registers routes.
 	 */
 	public function register_routes(): void {
@@ -218,11 +223,24 @@ final class BookingController extends Controller {
 			return $blocked;
 		}
 
-		$staff = $request['staff'] && current_user_can( Capabilities::MANAGE_BOOKINGS );
+		$staff  = $request['staff'] && current_user_can( Capabilities::MANAGE_BOOKINGS );
+		$coupon = '' !== trim( (string) $request['coupon'] ) && ! current_user_can( Capabilities::MANAGE_BOOKINGS );
+
+		// Quotes are cheap to ask for, which makes them the place to guess
+		// coupon codes. Wrong codes get their own, much smaller allowance;
+		// quotes without a coupon, or with a working one, are not affected.
+		if ( $coupon && RateLimiter::is_over( 'quote_coupon', self::COUPON_TRIES, 10 * MINUTE_IN_SECONDS ) ) {
+			return new WP_Error( 'wpitravel_rate_limited', __( 'Too many coupon attempts. Wait a few minutes and try again.', 'wpinterface-travel' ), array( 'status' => 429 ) );
+		}
+
 		$quote = ( new QuoteCalculator() )->calculate( self::selection( $request ), $staff ? array( 'statuses' => array( 'open', 'past_cutoff' ) ) : array() );
 
 		if ( is_wp_error( $quote ) ) {
 			return $quote;
+		}
+
+		if ( $coupon && empty( $quote['coupon'] ) ) {
+			RateLimiter::hit( 'quote_coupon', self::COUPON_TRIES, 10 * MINUTE_IN_SECONDS );
 		}
 
 		return new WP_REST_Response( QuoteCalculator::to_public( $quote ) );

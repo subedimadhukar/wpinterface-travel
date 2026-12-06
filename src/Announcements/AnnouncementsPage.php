@@ -71,9 +71,29 @@ final class AnnouncementsPage {
 
 		check_admin_referer( 'wpitravel_save_announcement' );
 
-		$raw = isset( $_POST['wpitravel_bar'] ) ? wp_unslash( $_POST['wpitravel_bar'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Every field is cleaned in AnnouncementBar::sanitize().
+		// Cleaned here, as it is read. Messages may hold inline HTML, so every
+		// value goes through kses; AnnouncementBar::sanitize() then narrows
+		// each field to what it may hold.
+		$posted = isset( $_POST['wpitravel_bar'] );
+		$raw    = $posted ? (array) map_deep( wp_unslash( $_POST['wpitravel_bar'] ), 'wp_kses_post' ) : array();
 
-		update_option( AnnouncementBar::OPTION, AnnouncementBar::sanitize( is_array( $raw ) ? $raw : array() ), true );
+		// Labels and addresses are read as plain text and as addresses instead:
+		// kses writes "&" as "&amp;", which would break them.
+		$plain = $posted ? (array) map_deep( wp_unslash( $_POST['wpitravel_bar'] ), 'sanitize_text_field' ) : array();
+		$urls  = $posted ? (array) map_deep( map_deep( wp_unslash( $_POST['wpitravel_bar'] ), 'trim' ), 'esc_url_raw' ) : array();
+
+		if ( isset( $raw['count_label'] ) ) {
+			$raw['count_label'] = $plain['count_label'] ?? '';
+		}
+
+		foreach ( is_array( $raw['messages'] ?? null ) ? $raw['messages'] : array() as $index => $message ) {
+			if ( is_array( $message ) ) {
+				$raw['messages'][ $index ]['label'] = $plain['messages'][ $index ]['label'] ?? '';
+				$raw['messages'][ $index ]['url']   = $urls['messages'][ $index ]['url'] ?? '';
+			}
+		}
+
+		update_option( AnnouncementBar::OPTION, AnnouncementBar::sanitize( $raw ), true );
 
 		wp_safe_redirect(
 			add_query_arg(

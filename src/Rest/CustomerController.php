@@ -16,6 +16,7 @@ use WPInterface\Travel\Booking\BookingRepository;
 use WPInterface\Travel\Booking\BookingService;
 use WPInterface\Travel\Booking\BookingView;
 use WPInterface\Travel\Emails\Mailer;
+use WPInterface\Travel\Support\Capabilities;
 use WPInterface\Travel\Support\RateLimiter;
 
 defined( 'ABSPATH' ) || exit;
@@ -124,7 +125,16 @@ final class CustomerController extends Controller {
 
 		$this->maybe_claim( $booking, (string) $request['token'] );
 
-		return new WP_REST_Response( BookingView::for_customer( $booking ) );
+		$view = BookingView::for_customer( $booking );
+
+		// The signed token lets its holder act as the customer (cancel, review).
+		// Staff who only view bookings see the booking without it.
+		if ( ! self::may_act( $booking, $request ) ) {
+			$view['token']       = '';
+			$view['voucher_url'] = '' !== $view['voucher_url'] ? remove_query_arg( 'token', $view['voucher_url'] ) : '';
+		}
+
+		return new WP_REST_Response( $view );
 	}
 
 	/**
@@ -138,6 +148,12 @@ final class CustomerController extends Controller {
 
 		if ( is_wp_error( $booking ) ) {
 			return $booking;
+		}
+
+		// Asking to cancel changes the booking: that is the customer's call,
+		// or that of staff who manage bookings, not of staff who only view them.
+		if ( ! self::may_act( $booking, $request ) ) {
+			return new WP_Error( 'wpitravel_forbidden', __( 'You are not allowed to do this.', 'wpinterface-travel' ), array( 'status' => 403 ) );
 		}
 
 		$view = BookingView::for_customer( $booking );
@@ -233,6 +249,17 @@ final class CustomerController extends Controller {
 		}
 
 		return self::not_found();
+	}
+
+	/**
+	 * Whether the visitor may act on the booking: its customer (owner, signed
+	 * link or booking email), or staff who manage bookings.
+	 *
+	 * @param array<string, mixed> $booking Booking.
+	 * @param WP_REST_Request      $request Request.
+	 */
+	private static function may_act( array $booking, WP_REST_Request $request ): bool {
+		return BookingAccess::has_proof( $booking, (string) $request['email'], (string) $request['token'] ) || current_user_can( Capabilities::MANAGE_BOOKINGS );
 	}
 
 	/**

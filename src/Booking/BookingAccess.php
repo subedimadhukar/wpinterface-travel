@@ -52,7 +52,24 @@ final class BookingAccess {
 			return true;
 		}
 
-		if ( '' !== $token && hash_equals( self::token( $booking ), $token ) ) {
+		return self::has_proof( $booking, $email, $token );
+	}
+
+	/**
+	 * Whether the visitor proved the booking is theirs: the logged-in owner,
+	 * the signed link, or the booking's email address. Staff do not count.
+	 *
+	 * Seeing a booking and acting as its customer are different things:
+	 * staff who may only view bookings must not cancel or review in the
+	 * customer's name, so customer actions ask for this instead of
+	 * can_access().
+	 *
+	 * @param array<string, mixed> $booking Booking.
+	 * @param string               $email   Email typed by the visitor ('' for none).
+	 * @param string               $token   Token from a link ('' for none).
+	 */
+	public static function has_proof( array $booking, string $email = '', string $token = '' ): bool {
+		if ( self::is_customer( $booking, $token ) ) {
 			return true;
 		}
 

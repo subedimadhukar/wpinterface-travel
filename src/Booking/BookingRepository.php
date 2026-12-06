@@ -115,6 +115,31 @@ final class BookingRepository {
 	}
 
 	/**
+	 * The contact person as given with this booking, for pages and actions
+	 * of the customer.
+	 *
+	 * One customer record is shared by every booking made with an email
+	 * address, and anyone can type any address at checkout. Showing them the
+	 * record would reveal the name its owner booked with before, so customer
+	 * views show the name typed with this booking instead. Bookings made
+	 * before names were kept per booking fall back to the record.
+	 *
+	 * @param array<string, mixed> $booking Booking.
+	 * @return array{email: string, first_name: string, last_name: string, phone: string, country: string, user_id: int}
+	 */
+	public function contact( array $booking ): array {
+		$customer = $this->customer( $booking );
+		$given    = $booking['meta']['contact'] ?? null;
+
+		if ( is_array( $given ) ) {
+			$customer['first_name'] = (string) ( $given['first_name'] ?? '' );
+			$customer['last_name']  = (string) ( $given['last_name'] ?? '' );
+		}
+
+		return $customer;
+	}
+
+	/**
 	 * Bookings of a WordPress user, newest departure first.
 	 *
 	 * @param int $user_id User ID.

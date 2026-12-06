@@ -35,6 +35,30 @@ final class Tags {
 	}
 
 	/**
+	 * Whether a tag's value is a web address the plugin (or an add-on) built
+	 * itself, which becomes a clickable link in the email.
+	 *
+	 * Only these tags are linked. Names, phone numbers and other text typed
+	 * by visitors are never linked, even when they look like an address:
+	 * booking emails go to any address a visitor types, so a linked "name"
+	 * would be a phishing link sent from the site's own domain.
+	 *
+	 * @param string $tag Tag name.
+	 */
+	public static function is_link( string $tag ): bool {
+		/**
+		 * Filters the email tags whose value is a web address to link.
+		 * Tags named "…_link" (e.g. an add-on's {invoice_link}) are linked
+		 * without being listed. Never add a tag holding visitor-typed text.
+		 *
+		 * @param list<string> $tags Tag names.
+		 */
+		$tags = (array) apply_filters( 'wpitravel_email_link_tags', array( 'booking_link', 'voucher_link', 'review_link', 'trip_link', 'site_url' ) );
+
+		return in_array( $tag, $tags, true ) || '_link' === substr( $tag, -5 );
+	}
+
+	/**
 	 * Tag names and descriptions for the editor.
 	 *
 	 * @param string $context booking, enquiry, or an add-on's context.
@@ -226,9 +250,9 @@ final class Tags {
 					return $value;
 				}
 
-				// Links become clickable.
-				if ( 0 === strpos( $value, 'http' ) && false === strpos( $value, ' ' ) ) {
-					return sprintf( '<a href="%1$s">%2$s</a>', esc_url( $value ), esc_html( $value ) );
+				// Link tags become clickable; every other value is plain text.
+				if ( self::is_link( $found[1] ) && preg_match( '~^https?://\S+\z~i', $value ) ) {
+					return sprintf( '<a href="%1$s">%2$s</a>', esc_url( $value, array( 'http', 'https' ) ), esc_html( $value ) );
 				}
 
 				return esc_html( $value );

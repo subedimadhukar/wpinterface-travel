@@ -15,6 +15,7 @@ use WPInterface\Travel\Payments\Gateway;
 use WPInterface\Travel\Payments\PaymentRepository;
 use WPInterface\Travel\Payments\PaymentService;
 use WPInterface\Travel\Support\Money;
+use WPInterface\Travel\Support\RateLimiter;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -41,6 +42,11 @@ class PayPal extends Gateway {
 	 * Currencies PayPal requires as whole numbers.
 	 */
 	private const ZERO_DECIMAL = array( 'HUF', 'JPY', 'TWD' );
+
+	/**
+	 * Webhook events handle_webhook() acts on. Others are dropped unverified.
+	 */
+	private const WEBHOOK_EVENTS = array( 'CHECKOUT.ORDER.APPROVED', 'PAYMENT.CAPTURE.COMPLETED', 'PAYMENT.CAPTURE.DENIED', 'PAYMENT.CAPTURE.DECLINED', 'PAYMENT.CAPTURE.REFUNDED' );
 
 	/**
 	 * Test double for the HTTP client.
@@ -280,11 +286,27 @@ class PayPal extends Gateway {
 			return new WP_Error( 'wpitravel_webhook_invalid', __( 'Webhook not configured or invalid.', 'wpinterface-travel' ), array( 'status' => 400 ) );
 		}
 
+		$type = (string) ( $event['event_type'] ?? '' );
+
+		// Verifying costs a call to PayPal, and anyone can post here. Events
+		// nothing is done with are accepted without it, so PayPal stops
+		// resending them and strangers cannot make the site call PayPal.
+		if ( ! in_array( $type, self::WEBHOOK_EVENTS, true ) ) {
+			return new WP_REST_Response( array( 'received' => true ) );
+		}
+
+		// A sender whose webhooks keep failing the check has to wait. Only
+		// failures count, so PayPal's own deliveries are never slowed down.
+		if ( RateLimiter::is_over( 'paypal_webhook_failed', 20, 10 * MINUTE_IN_SECONDS ) ) {
+			return new WP_Error( 'wpitravel_rate_limited', __( 'Too many requests. Wait a few minutes and try again.', 'wpinterface-travel' ), array( 'status' => 429 ) );
+		}
+
 		if ( ! $this->verify_signature( $request, $raw, $webhook_id ) ) {
+			RateLimiter::hit( 'paypal_webhook_failed', 20, 10 * MINUTE_IN_SECONDS );
+
 			return new WP_Error( 'wpitravel_webhook_signature', __( 'Webhook signature could not be verified.', 'wpinterface-travel' ), array( 'status' => 400 ) );
 		}
 
-		$type     = (string) ( $event['event_type'] ?? '' );
 		$resource = (array) ( $event['resource'] ?? array() );
 		$payments = new PaymentRepository();
 
@@ -489,6 +511,14 @@ class PayPal extends Gateway {
 			if ( '' === $value ) {
 				return false;
 			}
+		}
+
+		// PayPal signs with certificates it hosts itself. Anything else cannot
+		// be a real webhook, so PayPal is not asked about it.
+		$cert_host = strtolower( (string) wp_parse_url( $fields['cert_url'], PHP_URL_HOST ) );
+
+		if ( 'https' !== wp_parse_url( $fields['cert_url'], PHP_URL_SCHEME ) || ! preg_match( '/(?:^|\.)paypal\.com\z/', $cert_host ) ) {
+			return false;
 		}
 
 		$body   = substr( (string) wp_json_encode( $fields ), 0, -1 ) . ',"webhook_event":' . $raw . '}';

@@ -40,7 +40,7 @@ final class BookingView {
 		$end        = Triggers::end_date( $booking );
 		$decimals   = \WPInterface\Travel\Support\Currencies::decimals( (string) $booking['currency'] );
 		$open       = ! in_array( $booking['status'], BookingRepository::RELEASED_STATUSES, true );
-		$customer   = $repository->customer( $booking );
+		$customer   = $repository->contact( $booking );
 		$payments   = array();
 
 		foreach ( ( new PaymentRepository() )->for_booking( (int) $booking['id'] ) as $row ) {
@@ -97,6 +97,7 @@ final class BookingView {
 			'pickup'               => Pickups::of_booking( $booking ),
 			'end_date'             => $end,
 			'pax'                  => $booking['pax'],
+			// The name typed with this booking, never the shared customer record's.
 			'contact'              => array(
 				'first_name' => $customer['first_name'],
 				'last_name'  => $customer['last_name'],

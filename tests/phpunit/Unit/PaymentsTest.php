@@ -419,7 +419,17 @@ class PaymentsTest extends WP_UnitTestCase {
 		$this->assertSame( 'https://www.sandbox.paypal.com/checkoutnow?token=ORDER-2', $retry->get_data()['payment']['url'] );
 		$this->assertSame( array( 'cancelled', 'pending' ), array_column( ( new PaymentRepository() )->for_booking( $booking['id'] ), 'status' ) );
 
+		// An unpaid online booking cannot move to an offline method: that would
+		// take it out of the automatic cancellation and keep its seats for free.
 		$bank = $this->api( 'POST', "/bookings/{$booking['booking_key']}/pay", array( 'gateway' => 'bank_transfer' ) );
+		$this->assertSame( 400, $bank->get_status() );
+		$this->assertSame( 'wpitravel_gateway_unavailable', $bank->get_data()['code'] );
+		$this->assertSame( 'paypal', ( new BookingRepository() )->find( $booking['id'] )['payment_method'] );
+
+		// A site can allow it.
+		add_filter( 'wpitravel_allow_payment_method_change', '__return_true' );
+		$bank = $this->api( 'POST', "/bookings/{$booking['booking_key']}/pay", array( 'gateway' => 'bank_transfer' ) );
+		remove_filter( 'wpitravel_allow_payment_method_change', '__return_true' );
 		$this->assertSame( 'none', $bank->get_data()['payment']['action'] );
 		$this->assertSame( 'bank_transfer', ( new BookingRepository() )->find( $booking['id'] )['payment_method'] );
 

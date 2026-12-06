@@ -62,6 +62,29 @@ final class TripData {
 	 * @return array<string, mixed>
 	 */
 	public static function card( WP_Post $trip ): array {
+		// Behind a password (the trip archive still lists such trips, as
+		// WordPress does): the name and address only, like core, which hides
+		// the content and excerpt. Price, dates and ratings wait for the password.
+		if ( ! self::is_viewable( $trip ) ) {
+			return array(
+				'id'           => $trip->ID,
+				'title'        => get_the_title( $trip ),
+				'url'          => (string) get_permalink( $trip ),
+				'image'        => '',
+				'excerpt'      => '',
+				'price'        => null,
+				'on_request'   => false,
+				'duration'     => '',
+				'difficulty'   => '',
+				'rating'       => array(
+					'average'      => 0.0,
+					'count'        => 0,
+					'distribution' => array_fill_keys( range( 1, 5 ), 0 ),
+				),
+				'destinations' => array(),
+			);
+		}
+
 		$destinations = get_the_terms( $trip, PostTypes::DESTINATION );
 
 		return array(

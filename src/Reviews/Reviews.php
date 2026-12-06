@@ -92,6 +92,12 @@ final class Reviews {
 			return self::error( 'wpitravel_trip_not_found', __( 'Trip not found.', 'wpinterface-travel' ), 404 );
 		}
 
+		// A trip behind a password takes reviews only from visitors who
+		// entered it (or who can edit the trip).
+		if ( post_password_required( $trip ) && ! current_user_can( 'edit_post', $trip->ID ) ) {
+			return self::error( 'wpitravel_trip_not_found', __( 'Trip not found.', 'wpinterface-travel' ), 404 );
+		}
+
 		$rating  = (int) ( $data['rating'] ?? 0 );
 		$title   = substr( sanitize_text_field( (string) ( $data['title'] ?? '' ) ), 0, 120 );
 		$content = trim( sanitize_textarea_field( (string) ( $data['content'] ?? '' ) ) );
@@ -373,7 +379,7 @@ final class Reviews {
 				return self::error( 'wpitravel_review_not_allowed', __( 'This booking cannot be reviewed (yet), or was already reviewed.', 'wpinterface-travel' ), 409 );
 			}
 
-			$customer = ( new BookingRepository() )->customer( $booking );
+			$customer = ( new BookingRepository() )->contact( $booking );
 
 			return array(
 				// First name and initial only, for privacy.

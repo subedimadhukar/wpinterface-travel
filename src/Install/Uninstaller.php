@@ -8,6 +8,7 @@
 namespace WPInterface\Travel\Install;
 
 use WPInterface\Travel\Content\PostTypes;
+use WPInterface\Travel\Frontend\AccountPage;
 use WPInterface\Travel\Options;
 use WPInterface\Travel\Support\Capabilities;
 
@@ -59,6 +60,7 @@ final class Uninstaller {
 
 		global $wpdb;
 
+		self::delete_account_page( (int) ( $settings['booking']['account_page_id'] ?? 0 ) );
 		self::delete_content();
 		Schema::drop();
 		Capabilities::remove_from_roles();
@@ -75,7 +77,33 @@ final class Uninstaller {
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE %s", $meta_like ) );
 		// phpcs:enable
 
+		// The trip and taxonomy addresses are gone; WordPress rebuilds its
+		// rules on the next page view.
+		delete_option( 'rewrite_rules' );
+
 		wp_cache_flush();
+	}
+
+	/**
+	 * Deletes the "My bookings" page the plugin created, when it still holds
+	 * nothing but the shortcode. Left in place, it would show the bare
+	 * shortcode text to visitors. A page the owner added content to is kept.
+	 *
+	 * @param int $page_id Page from the settings.
+	 */
+	private static function delete_account_page( int $page_id ): void {
+		$page = $page_id > 0 ? get_post( $page_id ) : null;
+
+		if ( ! $page || 'page' !== $page->post_type ) {
+			return;
+		}
+
+		// Without block comments and white space.
+		$content = trim( (string) preg_replace( '/<!--.*?-->/s', '', (string) $page->post_content ) );
+
+		if ( '[' . AccountPage::SHORTCODE . ']' === $content ) {
+			wp_delete_post( $page_id, true );
+		}
 	}
 
 	/**

@@ -13,7 +13,9 @@ use WPInterface\Travel\Emails\Templates;
 use WPInterface\Travel\Install\Schema;
 use WPInterface\Travel\Payments\Gateways;
 use WPInterface\Travel\Support\Db;
+use WPInterface\Travel\Support\Capabilities;
 use WPInterface\Travel\Support\Money;
+use WPInterface\Travel\Support\RateLimiter;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,6 +27,17 @@ defined( 'ABSPATH' ) || exit;
  * travelers, add the seats to the departure and delete the hold.
  */
 final class BookingService {
+
+	/**
+	 * Seats one visitor (or one email address) may have in unpaid,
+	 * unconfirmed bookings made in the last 24 hours: two full holds.
+	 */
+	public const MAX_UNPAID_SEATS = 40;
+
+	/**
+	 * Longest first or last name kept.
+	 */
+	private const NAME_LENGTH = 100;
 
 	/**
 	 * Bookings.
@@ -396,6 +409,16 @@ final class BookingService {
 			return $check;
 		}
 
+		$staff_id = (int) ( $input['staff_id'] ?? 0 );
+
+		if ( 0 === $staff_id ) {
+			$capped = $this->check_unpaid_seats( $customer['email'], $ip, (int) $quote['pax_total'] );
+
+			if ( is_wp_error( $capped ) ) {
+				return $capped;
+			}
+		}
+
 		if ( $quote['coupon_id'] ) {
 			if ( ! $this->coupons->use_once( (int) $quote['coupon_id'] ) ) {
 				return new WP_Error( 'wpitravel_invalid_coupon', __( 'This coupon has been used up.', 'wpinterface-travel' ), array( 'status' => 400 ) );
@@ -410,8 +433,9 @@ final class BookingService {
 			}
 		}
 
-		// The customer record joins the account only when the account's email
-		// is the one typed at checkout, so nobody can claim someone else's.
+		// The customer record and the booking join the account only when the
+		// account's email is the one typed at checkout, so nobody can claim
+		// someone else's record or list a booking made in someone else's name.
 		$account     = $user_id > 0 ? get_userdata( $user_id ) : false;
 		$owner_id    = $account && strtolower( (string) $account->user_email ) === strtolower( $customer['email'] ) ? $user_id : 0;
 		$customer_id = $this->bookings->upsert_customer( $customer, $owner_id );
@@ -427,7 +451,7 @@ final class BookingService {
 				'price_option'   => $quote['price_option'],
 				'payment_method' => (string) ( $input['gateway'] ?? '' ),
 				'customer_id'    => $customer_id,
-				'user_id'        => $user_id,
+				'user_id'        => $owner_id,
 				'status'         => 'pending',
 				'payment_status' => Money::to_minor( $quote['total'] ) > 0 ? 'unpaid' : 'paid',
 				'currency'       => $quote['currency'],
@@ -441,6 +465,17 @@ final class BookingService {
 				'customer_note'  => sanitize_textarea_field( (string) ( $input['note'] ?? '' ) ),
 				'locale'         => self::locale( (string) ( $input['locale'] ?? '' ) ),
 				'ip'             => $ip,
+				// The name given with this booking. The shared customer record may
+				// hold another name (see upsert_customer), which customer pages
+				// must not show to whoever typed that email.
+				'meta'           => wp_json_encode(
+					array(
+						'contact' => array(
+							'first_name' => $customer['first_name'],
+							'last_name'  => $customer['last_name'],
+						),
+					)
+				),
 				'created'        => $now,
 				'updated'        => $now,
 			)
@@ -479,8 +514,6 @@ final class BookingService {
 		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET seats_booked = seats_booked + %d, updated = %s WHERE id = %d', Schema::table( 'departures' ), (int) $quote['pax_total'], $now, $hold['departure_id'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table.
 		$wpdb->delete( Schema::table( 'holds' ), array( 'id' => $hold['id'] ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table.
 
-		$staff_id = (int) ( $input['staff_id'] ?? 0 );
-
 		$this->bookings->log(
 			$booking_id,
 			'created',
@@ -497,6 +530,69 @@ final class BookingService {
 	}
 
 	/**
+	 * Refuses a booking when the visitor, or the email address, already has
+	 * too many seats in bookings nobody paid for or confirmed in the last day.
+	 *
+	 * Unpaid bookings keep their seats until staff act (pay later, bank
+	 * transfer, or no payment method at all), so without a cap a script could
+	 * make every departure look sold out. A first booking always passes.
+	 *
+	 * @param string $email Customer email.
+	 * @param string $ip    Customer IP ('' when unknown).
+	 * @param int    $seats Seats of the new booking.
+	 * @return true|WP_Error
+	 */
+	private function check_unpaid_seats( string $email, string $ip, int $seats ) {
+		global $wpdb;
+
+		// Staff test checkout and take group bookings by phone.
+		if ( current_user_can( Capabilities::MANAGE_BOOKINGS ) ) {
+			return true;
+		}
+
+		$since    = gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS );
+		$bookings = Schema::table( 'bookings' );
+		$waiting  = array(
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom tables.
+			'email' => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COALESCE(SUM(b.pax), 0) FROM %i b INNER JOIN %i c ON c.id = b.customer_id WHERE c.email = %s AND b.status = 'pending' AND b.amount_paid = 0 AND b.created > %s", $bookings, Schema::table( 'customers' ), strtolower( $email ), $since ) ),
+		);
+
+		if ( '' !== $ip ) {
+			$network           = RateLimiter::network( $ip );
+			$waiting['client'] = 0;
+
+			// IPv6 visitors count per /64 network, which SQL cannot compare.
+			$rows = $network === $ip
+				? $wpdb->get_results( $wpdb->prepare( "SELECT ip, SUM(pax) AS seats FROM %i WHERE ip = %s AND status = 'pending' AND amount_paid = 0 AND created > %s GROUP BY ip", $bookings, $ip, $since ), ARRAY_A ) // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table.
+				: $wpdb->get_results( $wpdb->prepare( "SELECT ip, SUM(pax) AS seats FROM %i WHERE ip LIKE %s AND status = 'pending' AND amount_paid = 0 AND created > %s GROUP BY ip LIMIT 1000", $bookings, '%:%', $since ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table.
+
+			foreach ( (array) $rows as $row ) {
+				if ( RateLimiter::network( (string) $row['ip'] ) === $network ) {
+					$waiting['client'] += (int) $row['seats'];
+				}
+			}
+		}
+
+		foreach ( $waiting as $scope => $held ) {
+			/**
+			 * Filters how many seats one visitor, or one email address, may
+			 * have in unpaid, unconfirmed bookings made in the last 24 hours
+			 * (0 = no limit).
+			 *
+			 * @param int    $seats Seats.
+			 * @param string $scope "client" (the visitor's IP) or "email".
+			 */
+			$max = (int) apply_filters( 'wpitravel_max_unpaid_seats', self::MAX_UNPAID_SEATS, $scope );
+
+			if ( $max > 0 && $held > 0 && $held + $seats > $max ) {
+				return new WP_Error( 'wpitravel_too_many_unpaid', __( 'You already have bookings waiting for payment or confirmation. Pay or cancel those first, or contact us for a group booking.', 'wpinterface-travel' ), array( 'status' => 429 ) );
+			}
+		}
+
+		return true;
+	}
+
+	/**
 	 * Creates a WordPress account for a guest and links the booking. Only
 	 * when the site turned on "Offer to create an account" (off by default).
 	 * The role is `subscriber`, changeable with the `wpitravel_customer_role`
@@ -508,6 +604,12 @@ final class BookingService {
 	 */
 	private function create_account( int $booking_id, array $customer ): void {
 		if ( email_exists( $customer['email'] ) ) {
+			return;
+		}
+
+		// Anyone can type any address at checkout: a visitor gets a few
+		// accounts (and "set your password" emails) per hour, not a stream.
+		if ( ! RateLimiter::hit( 'create_account', 3, HOUR_IN_SECONDS ) ) {
 			return;
 		}
 
@@ -585,8 +687,8 @@ final class BookingService {
 	private static function clean_customer( array $raw ) {
 		$customer = array(
 			'email'      => sanitize_email( (string) ( $raw['email'] ?? '' ) ),
-			'first_name' => sanitize_text_field( (string) ( $raw['first_name'] ?? '' ) ),
-			'last_name'  => sanitize_text_field( (string) ( $raw['last_name'] ?? '' ) ),
+			'first_name' => self::clean_name( $raw['first_name'] ?? '' ),
+			'last_name'  => self::clean_name( $raw['last_name'] ?? '' ),
 			'phone'      => substr( sanitize_text_field( (string) ( $raw['phone'] ?? '' ) ), 0, 50 ),
 			'country'    => strtoupper( substr( preg_replace( '/[^A-Za-z]/', '', (string) ( $raw['country'] ?? '' ) ), 0, 2 ) ),
 		);
@@ -598,10 +700,12 @@ final class BookingService {
 		);
 
 		foreach ( $fields as $field => $message ) {
-			if ( '' === $customer[ $field ] || ( 'email' === $field && ! is_email( $customer['email'] ) ) ) {
+			$link = 'email' !== $field && self::looks_like_link( $customer[ $field ] );
+
+			if ( '' === $customer[ $field ] || $link || ( 'email' === $field && ! is_email( $customer['email'] ) ) ) {
 				return new WP_Error(
 					'wpitravel_invalid_customer',
-					$message,
+					$link ? __( 'Enter a name, not a web address.', 'wpinterface-travel' ) : $message,
 					array(
 						'status' => 400,
 						'field'  => 'customer.' . $field,
@@ -611,6 +715,26 @@ final class BookingService {
 		}
 
 		return $customer;
+	}
+
+	/**
+	 * A first or last name: plain text, cut to a sensible length. Names are
+	 * printed in emails and on vouchers, so they must not carry long texts.
+	 *
+	 * @param mixed $raw Raw value.
+	 */
+	private static function clean_name( $raw ): string {
+		return trim( mb_substr( sanitize_text_field( is_scalar( $raw ) ? (string) $raw : '' ), 0, self::NAME_LENGTH ) );
+	}
+
+	/**
+	 * Whether a name carries a web address. Mail programs turn those into
+	 * links, and booking emails go to whatever address the visitor typed.
+	 *
+	 * @param string $name Name.
+	 */
+	private static function looks_like_link( string $name ): bool {
+		return (bool) preg_match( '~://|(?:^|\s)www\.~i', $name );
 	}
 
 	/**
@@ -631,11 +755,15 @@ final class BookingService {
 				continue;
 			}
 
-			$first = sanitize_text_field( (string) ( $traveler['first_name'] ?? '' ) );
-			$last  = sanitize_text_field( (string) ( $traveler['last_name'] ?? '' ) );
+			$first = self::clean_name( $traveler['first_name'] ?? '' );
+			$last  = self::clean_name( $traveler['last_name'] ?? '' );
 
 			if ( '' === $first && '' === $last ) {
 				continue;
+			}
+
+			if ( self::looks_like_link( $first . ' ' . $last ) ) {
+				return new WP_Error( 'wpitravel_invalid_traveler', __( 'Enter the travelers\' names, not web addresses.', 'wpinterface-travel' ), array( 'status' => 400 ) );
 			}
 
 			$category = sanitize_key( (string) ( $traveler['category'] ?? '' ) );

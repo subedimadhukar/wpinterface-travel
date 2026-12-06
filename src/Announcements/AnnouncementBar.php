@@ -153,7 +153,7 @@ final class AnnouncementBar {
 		$defaults = self::defaults();
 		$clean    = array();
 
-		$clean['id']      = isset( $raw['id'] ) && sanitize_key( (string) $raw['id'] ) === (string) $raw['id'] && '' !== (string) $raw['id'] ? (string) $raw['id'] : 'main';
+		$clean['id']      = '' !== self::text( $raw['id'] ?? '' ) && sanitize_key( self::text( $raw['id'] ) ) === self::text( $raw['id'] ) ? self::text( $raw['id'] ) : 'main';
 		$clean['enabled'] = ! empty( $raw['enabled'] );
 
 		$messages = array();
@@ -163,9 +163,9 @@ final class AnnouncementBar {
 				continue;
 			}
 
-			$text  = wp_kses( trim( (string) ( $message['text'] ?? '' ) ), self::text_kses() );
-			$label = sanitize_text_field( (string) ( $message['label'] ?? '' ) );
-			$url   = esc_url_raw( trim( (string) ( $message['url'] ?? '' ) ) );
+			$text  = wp_kses( trim( self::text( $message['text'] ?? '' ) ), self::text_kses() );
+			$label = sanitize_text_field( self::text( $message['label'] ?? '' ) );
+			$url   = esc_url_raw( trim( self::text( $message['url'] ?? '' ) ) );
 
 			if ( '' === $text && '' === $label ) {
 				continue;
@@ -186,7 +186,7 @@ final class AnnouncementBar {
 		$clean['scheme']   = self::pick( $raw['scheme'] ?? '', array_merge( array_keys( self::schemes() ), array( 'custom' ) ), 'dark' );
 
 		foreach ( array( 'bg', 'fg', 'button_bg', 'button_fg' ) as $key ) {
-			$color         = sanitize_hex_color( trim( (string) ( $raw[ $key ] ?? '' ) ) );
+			$color         = sanitize_hex_color( trim( self::text( $raw[ $key ] ?? '' ) ) );
 			$clean[ $key ] = $color ? $color : $defaults[ $key ];
 		}
 
@@ -195,13 +195,13 @@ final class AnnouncementBar {
 		$clean['dismissible']  = ! empty( $raw['dismissible'] );
 		$clean['dismiss_days'] = min( 365, absint( $raw['dismiss_days'] ?? 7 ) );
 		$clean['pages']        = self::pick( $raw['pages'] ?? '', array( 'all', 'front', 'trips', 'not_trips' ), 'all' );
-		$clean['exclude']      = implode( ',', array_filter( array_map( 'absint', preg_split( '/[\s,]+/', (string) ( $raw['exclude'] ?? '' ) ) ) ) );
+		$clean['exclude']      = implode( ',', array_filter( array_map( 'absint', preg_split( '/[\s,]+/', self::text( $raw['exclude'] ?? '' ) ) ) ) );
 		$clean['audience']     = self::pick( $raw['audience'] ?? '', array( 'all', 'guests', 'members' ), 'all' );
 		$clean['devices']      = self::pick( $raw['devices'] ?? '', array( 'all', 'desktop', 'mobile' ), 'all' );
 		$clean['start']        = self::sanitize_datetime( $raw['start'] ?? '' );
 		$clean['end']          = self::sanitize_datetime( $raw['end'] ?? '' );
 		$clean['countdown']    = self::sanitize_datetime( $raw['countdown'] ?? '' );
-		$clean['count_label']  = sanitize_text_field( (string) ( $raw['count_label'] ?? '' ) );
+		$clean['count_label']  = sanitize_text_field( self::text( $raw['count_label'] ?? '' ) );
 
 		/**
 		 * Filters a bar's cleaned settings, for fields added by Pro. Clean
@@ -214,6 +214,16 @@ final class AnnouncementBar {
 	}
 
 	/**
+	 * A submitted value as text. Anything else (a nested array sent in place
+	 * of a field) counts as empty instead of raising "Array to string".
+	 *
+	 * @param mixed $value Value.
+	 */
+	private static function text( $value ): string {
+		return is_scalar( $value ) ? (string) $value : '';
+	}
+
+	/**
 	 * One of the allowed values.
 	 *
 	 * @param mixed    $value    Value.
@@ -221,7 +231,7 @@ final class AnnouncementBar {
 	 * @param string   $fallback Default.
 	 */
 	private static function pick( $value, array $allowed, string $fallback ): string {
-		$value = sanitize_key( (string) $value );
+		$value = sanitize_key( self::text( $value ) );
 
 		return in_array( $value, $allowed, true ) ? $value : $fallback;
 	}
@@ -232,7 +242,7 @@ final class AnnouncementBar {
 	 * @param mixed $value Value.
 	 */
 	public static function sanitize_datetime( $value ): string {
-		$value = trim( sanitize_text_field( (string) $value ) );
+		$value = trim( sanitize_text_field( self::text( $value ) ) );
 
 		return 1 === preg_match( '/\A\d{4}-\d{2}-\d{2}T\d{2}:\d{2}\z/', $value ) ? $value : '';
 	}
