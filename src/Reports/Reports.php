@@ -11,6 +11,8 @@ use DateTimeImmutable;
 use DateTimeZone;
 use WPInterface\Travel\Booking\BookingRepository;
 use WPInterface\Travel\Booking\BookingSearch;
+use WPInterface\Travel\Content\PostTypes;
+use WPInterface\Travel\Departures\Availability;
 use WPInterface\Travel\Install\Schema;
 use WPInterface\Travel\Support\Currencies;
 use WPInterface\Travel\Support\Money;
@@ -152,6 +154,163 @@ final class Reports {
 	}
 
 	/**
+	 * Totals of the period of the same length right before a range, to
+	 * compare with.
+	 *
+	 * @param string $from From (Y-m-d).
+	 * @param string $to   To (Y-m-d, inclusive).
+	 * @return array{from: string, to: string, revenue: string, bookings: int, pax: int, booking_value: string}
+	 */
+	public static function previous( string $from, string $to ): array {
+		$days     = (int) round( ( strtotime( $to ) - strtotime( $from ) ) / DAY_IN_SECONDS ) + 1;
+		$prev_to  = gmdate( 'Y-m-d', (int) strtotime( $from . ' -1 day' ) );
+		$prev     = gmdate( 'Y-m-d', (int) strtotime( $prev_to . ' -' . ( $days - 1 ) . ' days' ) );
+		$currency = (string) wpitravel()->options()->get( 'currency.code', 'USD' );
+		$decimals = Currencies::decimals( $currency );
+		$revenue  = 0;
+		$bookings = 0;
+		$pax      = 0;
+		$value    = 0;
+
+		foreach ( self::payments( $prev, $prev_to ) as $row ) {
+			if ( $row['currency'] === $currency ) {
+				$revenue += Money::to_minor( (string) $row['amount'], $decimals ) * ( 'refund' === $row['payment_type'] ? -1 : 1 );
+			}
+		}
+
+		foreach ( self::bookings( $prev, $prev_to ) as $row ) {
+			++$bookings;
+			$pax   += (int) $row['pax'];
+			$value += $row['currency'] === $currency ? Money::to_minor( (string) $row['total'], $decimals ) : 0;
+		}
+
+		return array(
+			'from'          => $prev,
+			'to'            => $prev_to,
+			'revenue'       => Money::from_minor( $revenue, $decimals ),
+			'bookings'      => $bookings,
+			'pax'           => $pax,
+			'booking_value' => Money::from_minor( $value, $decimals ),
+		);
+	}
+
+	/**
+	 * How full the departures of the next days are: seats booked out of
+	 * the seats of departures that have a limit.
+	 *
+	 * @param int $days Days ahead.
+	 * @return array{booked: int, capacity: int, departures: int}
+	 */
+	public static function fill( int $days = 30 ): array {
+		$cached = get_transient( 'wpitravel_fill_' . $days );
+
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+
+		$today = current_time( 'Y-m-d' );
+		$fill  = array(
+			'booked'     => 0,
+			'capacity'   => 0,
+			'departures' => 0,
+		);
+
+		// Seat limits often come from the trip's schedule, not the departure
+		// row, so this reads the same list as the calendar.
+		foreach ( self::calendar( $today, gmdate( 'Y-m-d', (int) strtotime( $today . ' +' . $days . ' days' ) ) ) as $item ) {
+			if ( null === $item['capacity'] || $item['capacity'] <= 0 || in_array( $item['status'], array( 'cancelled', 'closed' ), true ) ) {
+				continue;
+			}
+
+			$fill['booked']   += min( $item['booked'], $item['capacity'] );
+			$fill['capacity'] += $item['capacity'];
+			++$fill['departures'];
+		}
+
+		// Walking every trip's schedule is the costly part of the dashboard.
+		set_transient( 'wpitravel_fill_' . $days, $fill, 5 * MINUTE_IN_SECONDS );
+
+		return $fill;
+	}
+
+	/**
+	 * The latest entries of all bookings' histories.
+	 *
+	 * @param int $limit How many.
+	 * @return list<array{booking_id: int, number: string, event: string, message: string, created: string}>
+	 */
+	public static function activity( int $limit = 6 ): array {
+		global $wpdb;
+
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT booking_id, event, message, created FROM %i ORDER BY id DESC LIMIT %d', Schema::table( 'booking_log' ), max( 1, min( 20, $limit ) ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table.
+
+		return array_map(
+			static fn( array $row ): array => array(
+				'booking_id' => (int) $row['booking_id'],
+				'number'     => BookingRepository::number( (int) $row['booking_id'] ),
+				'event'      => (string) $row['event'],
+				'message'    => (string) $row['message'],
+				'created'    => mysql_to_rfc3339( (string) $row['created'] ) . 'Z',
+			),
+			(array) $rows
+		);
+	}
+
+	/**
+	 * Every trip's departures in a date range, for the calendar: dates
+	 * from the schedules and dates that have bookings.
+	 *
+	 * @param string $from From (Y-m-d).
+	 * @param string $to   To (Y-m-d, inclusive).
+	 * @return list<array<string, mixed>>
+	 */
+	public static function calendar( string $from, string $to ): array {
+		$trips = get_posts(
+			array(
+				'post_type'      => PostTypes::TRIP,
+				'post_status'    => array( 'publish', 'private', 'future' ),
+				'posts_per_page' => 300, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- One calendar of all trips; agencies have hundreds at most.
+				'orderby'        => 'title',
+				'order'          => 'ASC',
+				'no_found_rows'  => true,
+			)
+		);
+
+		$availability = new Availability();
+		$items        = array();
+
+		foreach ( $trips as $trip ) {
+			$title = html_entity_decode( get_the_title( $trip ), ENT_QUOTES, 'UTF-8' );
+
+			foreach ( $availability->for_trip( (int) $trip->ID, $from, $to, true ) as $slot ) {
+				// Past dates nobody booked say nothing.
+				if ( in_array( $slot['status'], array( 'unscheduled', 'past' ), true ) && 0 === (int) $slot['seats_booked'] ) {
+					continue;
+				}
+
+				$items[] = array(
+					'trip_id'      => (int) $trip->ID,
+					'title'        => $title,
+					'date'         => (string) $slot['date'],
+					'end_date'     => (string) $slot['end_date'],
+					'time'         => (string) $slot['time'],
+					'departure_id' => (int) $slot['departure_id'],
+					'capacity'     => null === $slot['capacity'] ? null : (int) $slot['capacity'],
+					'booked'       => (int) $slot['seats_booked'],
+					'held'         => (int) $slot['seats_held'],
+					'left'         => null === $slot['seats_left'] ? null : (int) $slot['seats_left'],
+					'status'       => (string) $slot['status'],
+					'private'      => (bool) $slot['private'],
+				);
+			}
+		}
+
+		usort( $items, static fn( array $a, array $b ): int => array( $a['date'], $a['time'], $a['title'] ) <=> array( $b['date'], $b['time'], $b['title'] ) );
+
+		return $items;
+	}
+
+	/**
 	 * Departures in the next days that have travelers.
 	 *
 	 * @param int $days Days ahead.
@@ -162,7 +321,7 @@ final class Reports {
 
 		$today = current_time( 'Y-m-d' );
 		$until = gmdate( 'Y-m-d', (int) strtotime( $today . ' +' . $days . ' days' ) );
-		$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE start_date BETWEEN %s AND %s AND seats_booked > 0 ORDER BY start_date, start_time LIMIT 20', Schema::table( 'departures' ), $today, $until ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table.
+		$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE start_date BETWEEN %s AND %s AND seats_booked > 0 ORDER BY start_date, start_time LIMIT 8', Schema::table( 'departures' ), $today, $until ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table.
 
 		return array_map(
 			static fn( array $row ): array => array(

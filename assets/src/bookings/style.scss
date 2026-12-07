@@ -1,11 +1,5 @@
 .wpitravel-bookings {
 	max-width: 1280px;
-	margin-top: 12px;
-
-	h2 {
-		margin: 0;
-		font-size: 14px;
-	}
 
 	.components-card {
 		margin-bottom: 16px;
@@ -18,56 +12,145 @@
 	}
 }
 
-.wpitravel-bookings__head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 8px 12px;
-	margin-bottom: 8px;
-
-	h1 {
-		margin: 0;
-	}
-}
-
 .wpitravel-bookings__filters {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
 	align-items: start;
-	clear: both;
 	gap: 12px 16px;
-	margin: 12px 0 16px;
-	padding-top: 8px;
-}
-
-.subsubsub .components-button.is-link {
-	text-decoration: none;
-
-	&.current {
-		color: #000;
-		font-weight: 600;
-	}
+	padding: 14px 16px;
+	border-bottom: 1px solid var(--wpit-line);
 }
 
 .wpitravel-bookings__table {
+	width: 100%;
+	border-collapse: collapse;
+
+	th {
+		padding: 9px 12px;
+		border-bottom: 1px solid var(--wpit-line);
+		background: #fafbfc;
+		color: var(--wpit-muted);
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.05em;
+		text-align: left;
+		text-transform: uppercase;
+		white-space: nowrap;
+
+		.components-button.is-link {
+			color: inherit;
+			font-size: inherit;
+			font-weight: inherit;
+			letter-spacing: inherit;
+			text-decoration: none;
+			text-transform: inherit;
+		}
+
+		&.sorted .components-button.is-link {
+			color: var(--wpit-ink);
+		}
+	}
 
 	td {
-		vertical-align: top;
+		padding: 10px 12px;
+		border-bottom: 1px solid var(--wpit-line);
+		vertical-align: middle;
 	}
 
-	.column-primary {
-		width: 24%;
+	tbody tr:hover {
+		background: #f8fafb;
 	}
 
-	th .components-button.is-link {
-		color: inherit;
-		font-weight: 400;
+	.num {
+		text-align: right;
+	}
+
+	td.column-primary {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.row-title {
+		font-weight: 650;
 		text-decoration: none;
 	}
 }
 
+.wpitravel-bookings__paid {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+
+	.wpit-meter {
+		width: 44px;
+	}
+}
+
+.wpitravel-bookings__pages {
+	display: flex;
+	justify-content: flex-end;
+	padding: 10px 16px;
+	color: var(--wpit-muted);
+}
+
+// Phones: each booking is a card. The column heads are hidden from view
+// only, so screen readers still get them.
+@media screen and (max-width: 782px) {
+
+	.wpitravel-bookings__table {
+
+		thead {
+			position: absolute;
+			overflow: hidden;
+			width: 1px;
+			height: 1px;
+			clip-path: inset(50%);
+		}
+
+		tbody,
+		td {
+			display: block;
+		}
+
+		tr {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			gap: 4px 12px;
+			padding: 12px 16px;
+			border-bottom: 1px solid var(--wpit-line);
+		}
+
+		td,
+		td.column-primary {
+			padding: 0;
+			border: 0;
+		}
+
+		td.column-primary,
+		.wpitravel-bookings__trip {
+			grid-column: 1 / -1;
+		}
+
+		.wpitravel-bookings__pax,
+		.wpitravel-bookings__created {
+			display: none;
+		}
+
+		.wpitravel-bookings__total {
+			grid-row: 3 / span 2;
+			grid-column: 2;
+			text-align: right;
+		}
+
+		.wpitravel-bookings__paid {
+			justify-content: flex-end;
+		}
+	}
+}
+
 .wpitravel-muted {
-	color: #646970;
+	color: var(--wpit-muted);
 	font-size: 12px;
 }
 
@@ -77,48 +160,6 @@
 
 .wpitravel-back {
 	margin: 0 0 8px;
-}
-
-.wpitravel-badge {
-	display: inline-block;
-	padding: 2px 8px;
-	border-radius: 10px;
-	background: #f0f0f1;
-	color: #3c434a;
-	font-size: 12px;
-	line-height: 1.6;
-	white-space: nowrap;
-
-	&--confirmed,
-	&--paid {
-		background: #edfaef;
-		color: #005c12;
-	}
-
-	&--pending,
-	&--partial,
-	&--unpaid {
-		background: #fcf9e8;
-		color: #614200;
-	}
-
-	&--cancel_requested,
-	&--failed {
-		background: #fcf0f1;
-		color: #8a2424;
-	}
-
-	&--cancelled,
-	&--refunded,
-	&--partially_refunded {
-		background: #f0f0f1;
-		color: #50575e;
-	}
-
-	&--completed {
-		background: #e5f5fa;
-		color: #043959;
-	}
 }
 
 .wpitravel-booking-detail__grid {
@@ -137,7 +178,7 @@
 	margin: 0 0 16px;
 
 	dt {
-		color: #646970;
+		color: var(--wpit-muted);
 	}
 
 	dd {
@@ -244,4 +285,22 @@
 
 .wpitravel-form-grid > .components-base-control:last-child {
 	grid-column: 1 / -1;
+}
+
+.wpitravel-booking-detail__paid {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+
+	.wpit-meter {
+		width: 80px;
+	}
+}
+
+.wpitravel-booking-detail .wpit-head h1 .wpit-pill {
+	vertical-align: middle;
+}
+
+.wpitravel-booking-detail .components-card {
+	margin-bottom: 16px;
 }

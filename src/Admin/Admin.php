@@ -22,8 +22,10 @@ final class Admin {
 	 * Registers hooks.
 	 */
 	public function register(): void {
+		( new Shell() )->register();
 		( new DashboardPage() )->register();
 		( new BookingsPage() )->register();
+		( new CalendarPage() )->register();
 		( new ManifestPage() )->register();
 		( new EnquiriesPage() )->register();
 		( new CouponsPage() )->register();

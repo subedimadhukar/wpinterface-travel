@@ -12,6 +12,7 @@ use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
 use WPInterface\Travel\Booking\BookingSearch;
+use WPInterface\Travel\Enquiries\Enquiries;
 use WPInterface\Travel\Reports\Reports;
 use WPInterface\Travel\Support\Capabilities;
 
@@ -54,6 +55,54 @@ final class ReportsController extends Controller {
 				),
 			)
 		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/reports/calendar',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'calendar' ),
+				'permission_callback' => $this->require_capability( Capabilities::VIEW_BOOKINGS ),
+				'args'                => array(
+					'from' => array(
+						'type'              => 'string',
+						'format'            => 'date',
+						'sanitize_callback' => 'sanitize_text_field',
+						'required'          => true,
+					),
+					'to'   => array(
+						'type'              => 'string',
+						'format'            => 'date',
+						'sanitize_callback' => 'sanitize_text_field',
+						'required'          => true,
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Departures of all trips in a range of up to 45 days.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function calendar( WP_REST_Request $request ) {
+		$from = (string) $request['from'];
+		$to   = (string) $request['to'];
+
+		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}\z/', $from ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}\z/', $to ) || $from > $to || ( strtotime( $to ) - strtotime( $from ) ) / DAY_IN_SECONDS > 45 ) {
+			return new WP_Error( 'wpitravel_invalid_range', __( 'Choose a date range of up to 45 days.', 'wpinterface-travel' ), array( 'status' => 400 ) );
+		}
+
+		return new WP_REST_Response(
+			array(
+				'from'  => $from,
+				'to'    => $to,
+				'today' => current_time( 'Y-m-d' ),
+				'items' => Reports::calendar( $from, $to ),
+			)
+		);
 	}
 
 	/**
@@ -78,8 +127,13 @@ final class ReportsController extends Controller {
 
 		return new WP_REST_Response(
 			Reports::summary( $from, $to ) + array(
-				'attention' => Reports::attention(),
+				'previous'  => Reports::previous( $from, $to ),
+				'fill'      => Reports::fill(),
+				'attention' => Reports::attention() + array(
+					'enquiries' => current_user_can( Capabilities::MANAGE_ENQUIRIES ) ? ( new Enquiries() )->count_new() : 0,
+				),
 				'upcoming'  => Reports::upcoming(),
+				'activity'  => current_user_can( Capabilities::VIEW_BOOKINGS ) ? Reports::activity() : array(),
 				'recent'    => $recent,
 			)
 		);

@@ -1,0 +1,198 @@
+.wpitravel-calendar {
+	max-width: 1280px;
+}
+
+.wpitravel-calendar__key {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: -4px 0 12px;
+}
+
+.wpitravel-calendar__swatch {
+	width: 10px;
+	height: 10px;
+	margin-left: 8px;
+	border-radius: 3px;
+	background: var(--wpit-accent);
+
+	&:first-child {
+		margin-left: 0;
+	}
+
+	&.is-hot {
+		background: var(--wpit-sun);
+	}
+
+	&.is-full {
+		background: var(--wpit-bad);
+	}
+}
+
+.wpitravel-calendar__month {
+	overflow: hidden;
+}
+
+.wpitravel-calendar__dow,
+.wpitravel-calendar__grid {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.wpitravel-calendar__dow span {
+	padding: 8px;
+	border-bottom: 1px solid var(--wpit-line);
+	background: #fafbfc;
+	color: var(--wpit-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.wpitravel-calendar__cell {
+	display: grid;
+	align-content: start;
+	gap: 3px;
+	min-height: 96px;
+	padding: 5px;
+	border: 0;
+	border-right: 1px solid var(--wpit-line);
+	border-bottom: 1px solid var(--wpit-line);
+	background: none;
+	color: var(--wpit-ink);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+
+	&:nth-child(7n) {
+		border-right: 0;
+	}
+
+	&:nth-last-child(-n + 7) {
+		border-bottom: 0;
+	}
+
+	&:hover {
+		background: #f8fafb;
+	}
+
+	&.is-outside {
+		background: #fafbfc;
+		color: #8996a1;
+	}
+
+	&[aria-pressed="true"] {
+		box-shadow: inset 0 0 0 2px var(--wpit-accent);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wpit-accent);
+		outline-offset: -2px;
+	}
+}
+
+.wpitravel-calendar__date {
+	font-size: 12px;
+	font-weight: 600;
+	justify-self: start;
+
+	.is-today & {
+		padding: 0 7px;
+		border-radius: 99px;
+		background: var(--wpit-sun);
+		color: #3b2500;
+	}
+}
+
+.wpitravel-calendar__event {
+	overflow: hidden;
+	padding: 2px 6px;
+	border-left: 3px solid var(--wpit-accent);
+	border-radius: 5px;
+	background: var(--wpit-accent-tint);
+	color: var(--wpit-accent-ink);
+	font-size: 11px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+
+	&.is-hot {
+		border-color: var(--wpit-sun);
+		background: #fdf1dc;
+		color: #6a4300;
+	}
+
+	&.is-full {
+		border-color: var(--wpit-bad);
+		background: var(--wpit-bad-bg);
+		color: var(--wpit-bad);
+	}
+
+	&.is-off {
+		border-color: #9aa7b1;
+		background: var(--wpit-mute-bg);
+		color: var(--wpit-muted);
+		text-decoration: line-through;
+	}
+}
+
+.wpitravel-calendar__day > li {
+	display: grid;
+	gap: 6px;
+	padding: 14px 16px;
+}
+
+.wpitravel-calendar__title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.wpitravel-calendar__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 4px;
+}
+
+// Phones: a compact month where a departure is a coloured bar; the words
+// are in the day panel below and in each day's label.
+@media screen and (max-width: 782px) {
+
+	.wpitravel-calendar__dow span {
+		padding: 6px 2px;
+		font-size: 10px;
+		text-align: center;
+	}
+
+	.wpitravel-calendar__cell {
+		min-height: 56px;
+		padding: 4px 3px;
+
+		.wpit-muted {
+			display: none;
+		}
+	}
+
+	.wpitravel-calendar__event {
+		height: 6px;
+		padding: 0;
+		border-left: 0;
+		background: var(--wpit-accent);
+		font-size: 0;
+
+		&.is-hot {
+			background: var(--wpit-sun);
+		}
+
+		&.is-full {
+			background: var(--wpit-bad);
+		}
+
+		&.is-off {
+			background: #9aa7b1;
+		}
+	}
+}

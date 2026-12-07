@@ -19,6 +19,7 @@ import {
 } from '@wordpress/components';
 import { TextField, TextareaField } from '../components/fields';
 import StatusBadge from './StatusBadge';
+import { Meter } from '../components/ui';
 import { BASE, formatDate, formatDateTime, money, screenUrl } from './utils';
 
 const PAYMENT_STATUSES = () => ( {
@@ -104,6 +105,52 @@ export default function BookingDetail( { id, config, navigate } ) {
 			__( 'Status updated.', 'wpinterface-travel' )
 		).then( ( ok ) => ok && setStatusNote( '' ) );
 
+	// The usual next step, as one button: confirm a booking that waits.
+	const confirm = () =>
+		run(
+			() =>
+				apiFetch( {
+					path: `${ BASE }/bookings/${ id }`,
+					method: 'PATCH',
+					data: { status: 'confirmed', note: '' },
+				} ),
+			__( 'Booking confirmed.', 'wpinterface-travel' )
+		);
+	const canConfirm =
+		config.canManage &&
+		booking.status === 'pending' &&
+		Object.keys( booking.statuses || {} ).includes( 'confirmed' );
+	const paidShare =
+		parseFloat( booking.total ) > 0
+			? ( parseFloat( booking.amount_paid ) || 0 ) /
+			  parseFloat( booking.total )
+			: 0;
+	const ended = [ 'cancelled', 'failed' ].includes( booking.status );
+	const departed = booking.date < config.today;
+	// Where the booking stands: done, now or still to come.
+	const steps = [
+		[ __( 'Booked', 'wpinterface-travel' ), 'done' ],
+		[
+			__( 'Confirmed', 'wpinterface-travel' ),
+			[ 'confirmed', 'completed' ].includes( booking.status )
+				? 'done'
+				: 'now',
+		],
+		[
+			__( 'Paid', 'wpinterface-travel' ),
+			// eslint-disable-next-line no-nested-ternary
+			paidShare >= 1 ? 'done' : paidShare > 0 ? 'now' : '',
+		],
+		[
+			__( 'Departed', 'wpinterface-travel' ),
+			departed || booking.status === 'completed' ? 'done' : '',
+		],
+		[
+			__( 'Completed', 'wpinterface-travel' ),
+			booking.status === 'completed' ? 'done' : '',
+		],
+	];
+
 	const addNote = () =>
 		run(
 			() =>
@@ -151,23 +198,85 @@ export default function BookingDetail( { id, config, navigate } ) {
 	return (
 		<div className="wpitravel-bookings wpitravel-booking-detail">
 			<BackLink navigate={ navigate } />
-			<div className="wpitravel-bookings__head">
-				<h1 className="wp-heading-inline">
-					{ sprintf(
-						/* translators: %s: booking number. */
-						__( 'Booking %s', 'wpinterface-travel' ),
-						booking.number
+			<div className="wpit-head">
+				<div>
+					<h1>
+						{ sprintf(
+							/* translators: %s: booking number. */
+							__( 'Booking %s', 'wpinterface-travel' ),
+							booking.number
+						) }{ ' ' }
+						<StatusBadge
+							status={ booking.status }
+							label={ booking.status_label }
+						/>{ ' ' }
+						<StatusBadge
+							status={ booking.payment_status }
+							label={ booking.payment_status_label }
+						/>
+					</h1>
+					<p>
+						{ booking.customer.name } · { booking.trip.title } ·{ ' ' }
+						{ formatDate( config, booking.date ) }
+					</p>
+				</div>
+				<div className="wpit-head__actions">
+					{ config.canManage && booking.voucher_url && (
+						<Button
+							variant="secondary"
+							href={ booking.voucher_url }
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{ __( 'Voucher', 'wpinterface-travel' ) }
+							<span className="screen-reader-text">
+								{ __(
+									'(opens in a new tab)',
+									'wpinterface-travel'
+								) }
+							</span>
+						</Button>
 					) }
-				</h1>
-				<StatusBadge
-					status={ booking.status }
-					label={ booking.status_label }
-				/>
-				<StatusBadge
-					status={ booking.payment_status }
-					label={ booking.payment_status_label }
-				/>
+					{ canConfirm && (
+						<Button
+							variant="primary"
+							isBusy={ busy }
+							disabled={ busy }
+							onClick={ confirm }
+						>
+							{ __( 'Confirm booking', 'wpinterface-travel' ) }
+						</Button>
+					) }
+				</div>
 			</div>
+
+			{ ! ended && (
+				<ol
+					className="wpit-card wpit-steps"
+					aria-label={ __(
+						'Progress of this booking',
+						'wpinterface-travel'
+					) }
+				>
+					{ steps.map( ( [ label, state ] ) => (
+						<li
+							key={ label }
+							className={ state ? `is-${ state }` : '' }
+							aria-current={
+								state === 'now' ? 'step' : undefined
+							}
+						>
+							{ label }
+							{ state === 'done' && (
+								<span className="screen-reader-text">
+									{ ' ' }
+									{ __( '(done)', 'wpinterface-travel' ) }
+								</span>
+							) }
+						</li>
+					) ) }
+				</ol>
+			) }
 
 			{ notice && (
 				<Notice
@@ -319,6 +428,26 @@ export default function BookingDetail( { id, config, navigate } ) {
 					<Card>
 						<CardHeader>
 							<h2>{ __( 'Payments', 'wpinterface-travel' ) }</h2>
+							<span className="wpitravel-booking-detail__paid wpitravel-muted">
+								{ sprintf(
+									/* translators: 1: amount paid, 2: total. */
+									__(
+										'%1$s of %2$s paid',
+										'wpinterface-travel'
+									),
+									fmt( booking.amount_paid ),
+									fmt( booking.total )
+								) }
+								<Meter
+									value={ paidShare }
+									max={ 1 }
+									label={ sprintf(
+										/* translators: %d: percent. */
+										__( '%d%% paid', 'wpinterface-travel' ),
+										Math.round( paidShare * 100 )
+									) }
+								/>
+							</span>
 							{ config.canManage && (
 								<Button
 									variant="secondary"

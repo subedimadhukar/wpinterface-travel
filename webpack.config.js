@@ -19,6 +19,11 @@ module.exports = {
 		emails: path.resolve( __dirname, 'assets/src/emails/index.js' ),
 		enquiries: path.resolve( __dirname, 'assets/src/enquiries/index.js' ),
 		setup: path.resolve( __dirname, 'assets/src/setup/index.js' ),
+		'admin-shell': path.resolve(
+			__dirname,
+			'assets/src/admin-shell/index.js'
+		),
+		calendar: path.resolve( __dirname, 'assets/src/calendar/index.js' ),
 		dashboard: path.resolve( __dirname, 'assets/src/dashboard/index.js' ),
 		bookings: path.resolve( __dirname, 'assets/src/bookings/index.js' ),
 		blocks: path.resolve( __dirname, 'assets/src/blocks/index.js' ),

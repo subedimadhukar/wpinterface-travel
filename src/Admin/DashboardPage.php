@@ -81,13 +81,16 @@ final class DashboardPage {
 			'dashboard',
 			'wpitravelDashboard',
 			array(
-				'currency'    => $currency + array( 'code' => $code ),
-				'symbol'      => Currencies::all()[ $code ]['symbol'] ?? $code,
-				'dateFormat'  => (string) get_option( 'date_format' ),
-				'bookingsUrl' => BookingsPage::url(),
-				'newTripUrl'  => admin_url( 'post-new.php?post_type=' . PostTypes::TRIP ),
-				'canBook'     => current_user_can( Capabilities::MANAGE_BOOKINGS ),
-				'proUrl'      => Admin::show_pro_prompts() ? Admin::pro_url( 'dashboard' ) : '',
+				'currency'     => $currency + array( 'code' => $code ),
+				'symbol'       => Currencies::all()[ $code ]['symbol'] ?? $code,
+				'dateFormat'   => (string) get_option( 'date_format' ),
+				'today'        => current_time( 'Y-m-d' ),
+				'bookingsUrl'  => BookingsPage::url(),
+				'calendarUrl'  => current_user_can( Capabilities::VIEW_BOOKINGS ) ? CalendarPage::url() : '',
+				'enquiriesUrl' => current_user_can( Capabilities::MANAGE_ENQUIRIES ) ? admin_url( 'edit.php?post_type=' . PostTypes::TRIP . '&page=wpitravel-enquiries' ) : '',
+				'newTripUrl'   => admin_url( 'post-new.php?post_type=' . PostTypes::TRIP ),
+				'canBook'      => current_user_can( Capabilities::MANAGE_BOOKINGS ),
+				'proUrl'       => Admin::show_pro_prompts() ? Admin::pro_url( 'dashboard' ) : '',
 			)
 		);
 	}
@@ -96,9 +99,10 @@ final class DashboardPage {
 	 * Page shell.
 	 */
 	public function render(): void {
-		echo '<div class="wrap"><h1>' . esc_html__( 'Travel Dashboard', 'wpinterface-travel' ) . '</h1>';
+		echo '<div class="wrap">';
 
 		if ( ! wp_script_is( 'wpitravel-dashboard', 'enqueued' ) ) {
+			echo '<h1>' . esc_html__( 'Travel Dashboard', 'wpinterface-travel' ) . '</h1>';
 			echo wp_kses_post( Assets::missing_build_notice() );
 		}
 
