@@ -38,7 +38,7 @@ final class Assets {
 			$handle,
 			WPITRAVEL_URL . 'assets/build/' . $entry . '.js',
 			$asset['dependencies'],
-			$asset['version'],
+			self::version( $asset ),
 			true
 		);
 		wp_set_script_translations( $handle, 'wpinterface-travel' );
@@ -47,7 +47,7 @@ final class Assets {
 		$css = 'assets/build/style-' . $entry . '.css';
 
 		if ( is_readable( WPITRAVEL_PATH . $css ) ) {
-			wp_enqueue_style( $handle, WPITRAVEL_URL . $css, $style_deps, $asset['version'] );
+			wp_enqueue_style( $handle, WPITRAVEL_URL . $css, $style_deps, self::version( $asset ) );
 			wp_style_add_data( $handle, 'rtl', 'replace' );
 		}
 
@@ -56,6 +56,17 @@ final class Assets {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Version for a built file's address: the plugin's version, so addresses
+	 * change with releases and not with every build. While developing
+	 * (SCRIPT_DEBUG), the build's own hash, so a rebuild is not cached.
+	 *
+	 * @param array<string, mixed> $asset Contents of the build's .asset.php file.
+	 */
+	public static function version( array $asset ): string {
+		return defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG && ! empty( $asset['version'] ) ? (string) $asset['version'] : WPITRAVEL_VERSION;
 	}
 
 	/**
@@ -74,7 +85,7 @@ final class Assets {
 
 		$asset = require $asset_file;
 
-		wp_enqueue_style( 'wpitravel-' . $entry, WPITRAVEL_URL . $css, array(), $asset['version'] );
+		wp_enqueue_style( 'wpitravel-' . $entry, WPITRAVEL_URL . $css, array(), self::version( $asset ) );
 		wp_style_add_data( 'wpitravel-' . $entry, 'rtl', 'replace' );
 	}
 

@@ -304,3 +304,9 @@
 .wpitravel-booking-detail .components-card {
 	margin-bottom: 16px;
 }
+
+// Grid children may shrink below their content's width, so a card never
+// pushes past the screen on phones.
+.wpitravel-booking-detail__grid > * {
+	min-width: 0;
+}

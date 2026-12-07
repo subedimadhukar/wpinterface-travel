@@ -67,15 +67,15 @@ final class Blocks {
 			$asset = require $asset_file;
 
 			if ( 'blocks' === $entry ) {
-				wp_register_script( $handle, WPITRAVEL_URL . 'assets/build/blocks.js', $asset['dependencies'], $asset['version'], true );
+				wp_register_script( $handle, WPITRAVEL_URL . 'assets/build/blocks.js', $asset['dependencies'], \WPInterface\Travel\Admin\Assets::version( $asset ), true );
 				wp_set_script_translations( $handle, 'wpinterface-travel' );
 				wp_add_inline_script( $handle, 'var wpitravelBlocks = ' . wp_json_encode( self::editor_data(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
-				wp_register_style( $handle, WPITRAVEL_URL . 'assets/build/blocks.css', array(), $asset['version'] );
+				wp_register_style( $handle, WPITRAVEL_URL . 'assets/build/blocks.css', array(), \WPInterface\Travel\Admin\Assets::version( $asset ) );
 				wp_style_add_data( $handle, 'rtl', 'replace' );
 				continue;
 			}
 
-			wp_register_style( $handle, WPITRAVEL_URL . 'assets/build/style-frontend.css', array(), $asset['version'] );
+			wp_register_style( $handle, WPITRAVEL_URL . 'assets/build/style-frontend.css', array(), \WPInterface\Travel\Admin\Assets::version( $asset ) );
 			wp_style_add_data( $handle, 'rtl', 'replace' );
 		}
 	}

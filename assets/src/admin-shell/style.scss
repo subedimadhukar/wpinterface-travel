@@ -424,10 +424,17 @@
 	}
 }
 
+// Below 600px WordPress stops fixing its toolbar and pads #wpbody instead
+// of the page, so the frame (which comes before #wpbody) takes that space.
 @media screen and (max-width: 600px) {
 
 	.wpit-frame {
 		position: static;
+		margin-top: 46px;
+	}
+
+	.wpitravel-admin #wpbody {
+		padding-top: 0;
 	}
 }
 
