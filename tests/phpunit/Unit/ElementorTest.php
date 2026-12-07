@@ -47,7 +47,9 @@ class ElementorTest extends WP_UnitTestCase {
 		$types = \Elementor\Plugin::$instance->widgets_manager->get_widget_types();
 
 		foreach ( Elementor::WIDGETS as $class ) {
-			$name = ( new ( 'WPInterface\\Travel\\Elementor\\' . $class )() )->get_name();
+			// PHP 7.4 cannot build a class name inside `new`.
+			$widget = 'WPInterface\\Travel\\Elementor\\' . $class;
+			$name   = ( new $widget() )->get_name();
 
 			$this->assertArrayHasKey( $name, $types, $class );
 			$this->assertSame( array( 'wpinterface-travel' ), $types[ $name ]->get_categories() );
