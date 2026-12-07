@@ -1,16 +1,43 @@
 .wpitravel-settings {
-	max-width: 860px;
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
-	margin-top: 16px;
+	display: grid;
+	grid-template-columns: 200px minmax(0, 760px);
+	align-items: start;
+	gap: 16px 24px;
+
+	&__nav {
+		position: sticky;
+		top: 140px;
+		display: grid;
+		gap: 2px;
+
+		a {
+			padding: 8px 10px;
+			border-radius: 7px;
+			color: var(--wpit-muted);
+			font-weight: 550;
+			text-decoration: none;
+
+			&:hover {
+				color: var(--wpit-ink);
+			}
+
+			&[aria-current="true"] {
+				background: var(--wpit-accent-tint);
+				color: var(--wpit-accent-ink);
+			}
+		}
+	}
+
+	&__main {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		min-width: 0;
+	}
 
 	&__section {
-
-		h2 {
-			font-size: 14px;
-			margin: 0;
-		}
+		// Below the sticky header when a link in the side list jumps to it.
+		scroll-margin-top: 140px;
 
 		.components-card__body {
 			display: flex;
@@ -25,9 +52,38 @@
 
 	&__actions {
 		position: sticky;
+		z-index: 5;
 		bottom: 0;
-		padding: 12px 0;
-		background: #f0f0f1;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0 -4px;
+		padding: 10px 14px;
+		border: 1px solid var(--wpit-line);
+		border-radius: var(--wpit-radius) var(--wpit-radius) 0 0;
+		background: rgba(255, 255, 255, 0.96);
+		box-shadow: 0 -4px 16px rgba(20, 33, 43, 0.06);
+	}
+
+	&__state {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		gap: 6px;
+		color: var(--wpit-muted);
+
+		&.is-dirty {
+			color: var(--wpit-warn);
+			font-weight: 600;
+
+			&::before {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background: var(--wpit-sun);
+				content: "";
+			}
+		}
 	}
 
 	.components-notice {
@@ -35,16 +91,37 @@
 	}
 }
 
+@media screen and (max-width: 960px) {
+
+	.wpitravel-settings {
+		grid-template-columns: minmax(0, 1fr);
+
+		&__nav {
+			position: static;
+			display: flex;
+			overflow-x: auto;
+			gap: 4px;
+			padding-bottom: 2px;
+
+			a {
+				border: 1px solid var(--wpit-line);
+				background: #fff;
+				white-space: nowrap;
+			}
+		}
+	}
+}
+
 .wpitravel-grid {
 	display: grid;
-	gap: 16px;
 	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 	align-items: start;
+	gap: 16px;
 }
 
 .wpitravel-gateway {
-	border-top: 1px solid #e0e0e0;
 	padding-top: 16px;
+	border-top: 1px solid var(--wpit-line);
 
 	&__fields {
 		display: flex;

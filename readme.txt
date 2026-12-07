@@ -105,6 +105,13 @@ Trip maps use OpenStreetMap. The map loads only when a visitor clicks "Show map"
 == Changelog ==
 
 = 0.9.0 =
+* New admin: one header on every Travel screen with a search of bookings and trips (press /), a "New booking" button and tabs; a new look for the dashboard, bookings, settings and the trip list, down to phone width.
+* Dashboard: each figure is compared with the period before; "Needs you" lists what is waiting; the next departures show how full they are; the latest activity is listed.
+* Calendar (Trips → Calendar): a month of departures across all trips, coloured by how full they are, with the day's departures and links to the traveler list and bookings.
+* Bookings: views as one row of buttons (statuses, Not paid, Departing this week), payment progress on each row, a progress line and a Confirm button on the booking.
+* Trip editor: the trip details box has its sections down the side, a mark on each section that has content and a meter of how complete the trip page is.
+* Settings: sections in a side list, and a save bar that says when there are unsaved changes.
+* Security: a lock on refunds, a cap on seats held by unpaid bookings, names typed at checkout are no longer shared between bookings with the same email, emails only link the plugin's own links, password-protected trips are left out of lists, and more limits on public forms.
 * Announcement bar (Trips → Announcement bar): up to three rotating messages with buttons, a countdown, colour schemes or custom colours, size and alignment, top or bottom and sticky, a close button remembered for a set number of days, start and end times, and page, visitor and screen rules, with a live preview. Themes can override `wpitravel/parts/announcement-bar.php`; Pro and add-ons can add bars and rules through filters.
 * Pickup points: add places and times to a trip; customers choose one when they book, and the voucher, "My bookings", emails ({pickup_point}) and the traveler list show it.
 * Day tours: each start time can have its own seats (per repeating rule or fixed date), and each time slot sells them separately.

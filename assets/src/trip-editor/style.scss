@@ -1,8 +1,105 @@
+// The trip editor is the block editor, which does not load the Travel
+// admin styles: the few colours used here are set on the box itself.
 .wpitravel-trip-editor {
+	--wpit-ink: #14212b;
+	--wpit-muted: #5b6b78;
+	--wpit-line: #e1e6ea;
+	--wpit-accent: #0f6a73;
+	--wpit-accent-ink: #0b535a;
+	--wpit-accent-tint: #e4f1f2;
+	--wpit-ok: #1c7a4e;
+	--wp-admin-theme-color: #0f6a73;
+	--wp-admin-theme-color-darker-10: #0b535a;
+	--wp-admin-theme-color-darker-20: #083f45;
+	--wp-components-color-accent: #0f6a73;
+	--wp-components-color-accent-darker-10: #0b535a;
+	--wp-components-color-accent-darker-20: #083f45;
 
-	.components-tab-panel__tabs {
-		border-bottom: 1px solid #ddd;
-		flex-wrap: wrap;
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	align-items: start;
+	gap: 8px 24px;
+	padding: 8px 0 4px;
+}
+
+.wpitravel-trip-editor__side {
+	position: sticky;
+	top: 8px;
+	display: grid;
+	gap: 12px;
+}
+
+.wpitravel-trip-editor__meter {
+	display: grid;
+	gap: 6px;
+	padding: 12px;
+	border: 1px solid var(--wpit-line);
+	border-radius: 10px;
+}
+
+.wpitravel-trip-editor__bar {
+	display: block;
+	overflow: hidden;
+	height: 8px;
+	border-radius: 4px;
+	background: #e8ecef;
+
+	span {
+		display: block;
+		height: 100%;
+		border-radius: 4px;
+		background: var(--wpit-accent);
+	}
+}
+
+.wpitravel-trip-editor__tabs {
+	display: grid;
+	gap: 2px;
+
+	button {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		min-height: 36px;
+		padding: 7px 10px;
+		border: 0;
+		border-radius: 7px;
+		background: none;
+		color: var(--wpit-muted);
+		font: inherit;
+		font-weight: 500;
+		text-align: left;
+		cursor: pointer;
+
+		&:hover {
+			color: var(--wpit-ink);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--wpit-accent);
+			outline-offset: -2px;
+		}
+
+		&[aria-selected="true"] {
+			background: var(--wpit-accent-tint);
+			color: var(--wpit-accent-ink);
+			font-weight: 600;
+		}
+	}
+}
+
+.wpitravel-trip-editor__mark {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border: 1.5px solid #b2bdc6;
+	border-radius: 50%;
+	box-sizing: border-box;
+
+	&.is-done {
+		border-color: var(--wpit-ok);
+		background: var(--wpit-ok);
 	}
 }
 
@@ -10,7 +107,42 @@
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
-	padding: 16px 0 4px;
+	min-width: 0;
+	padding: 4px 0;
+
+	&:focus-visible {
+		outline: 2px solid var(--wpit-accent);
+		outline-offset: 4px;
+	}
+}
+
+// Narrow editors (the box is under the content, next to the sidebar):
+// the sections become a row that scrolls.
+@container (max-width: 760px) {
+
+	.wpitravel-trip-editor {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.wpitravel-trip-editor__side {
+		position: static;
+	}
+
+	.wpitravel-trip-editor__tabs {
+		display: flex;
+		overflow-x: auto;
+		gap: 4px;
+		padding-bottom: 2px;
+
+		button {
+			border: 1px solid var(--wpit-line);
+			white-space: nowrap;
+		}
+	}
+}
+
+#wpitravel-trip-editor {
+	container-type: inline-size;
 }
 
 .wpitravel-grid {

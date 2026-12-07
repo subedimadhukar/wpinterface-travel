@@ -80,7 +80,7 @@ final class AnnouncementsPage {
 		// Labels and addresses are read as plain text and as addresses instead:
 		// kses writes "&" as "&amp;", which would break them.
 		$plain = $posted ? (array) map_deep( wp_unslash( $_POST['wpitravel_bar'] ), 'sanitize_text_field' ) : array();
-		$urls  = $posted ? (array) map_deep( map_deep( wp_unslash( $_POST['wpitravel_bar'] ), 'trim' ), 'esc_url_raw' ) : array();
+		$urls  = $posted ? (array) map_deep( wp_unslash( $_POST['wpitravel_bar'] ), 'esc_url_raw' ) : array();
 
 		if ( isset( $raw['count_label'] ) ) {
 			$raw['count_label'] = $plain['count_label'] ?? '';
