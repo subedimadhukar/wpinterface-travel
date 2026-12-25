@@ -4,7 +4,7 @@ Tags: travel, tour, booking, trips, travel agency
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.9.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -104,7 +104,7 @@ Trip maps use OpenStreetMap. The map loads only when a visitor clicks "Show map"
 
 == Changelog ==
 
-= 0.9.0 =
+= 1.0.0 =
 * New admin: one header on every Travel screen with a search of bookings and trips (press /), a "New booking" button and tabs; a new look for the dashboard, bookings, settings and the trip list, down to phone width.
 * Dashboard: each figure is compared with the period before; "Needs you" lists what is waiting; the next departures show how full they are; the latest activity is listed.
 * Calendar (Trips → Calendar): a month of departures across all trips, coloured by how full they are, with the day's departures and links to the traveler list and bookings.
