@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: WPInterface Travel – Tour & Trip Booking 0.9.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpinterface-travel/\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpinterface-travel\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T16:16:27+00:00\n"
+"POT-Creation-Date: 2026-12-25T18:37:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wpinterface-travel\n"
@@ -88,36 +88,38 @@ msgstr ""
 #: src/Rest/DeparturesController.php:124
 #: src/Rest/ReviewsController.php:108
 #: src/Reviews/Reviews.php:92
+#: src/Reviews/Reviews.php:98
 msgid "Trip not found."
 msgstr ""
 
 #. translators: %s: payment method, e.g. PayPal.
-#: src/Admin/Admin.php:57
+#: src/Admin/Admin.php:59
 #, php-format
 msgid "%s is in sandbox mode: bookings paid with it are test payments, not real money."
 msgstr ""
 
-#: src/Admin/Admin.php:62
+#: src/Admin/Admin.php:64
 msgid "Payment settings"
 msgstr ""
 
-#: src/Admin/Admin.php:80
+#: src/Admin/Admin.php:82
 #: src/Admin/SettingsPage.php:52
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Admin.php:89
+#: src/Admin/Admin.php:91
 msgid "Go Pro"
 msgstr ""
 
 #. translators: Accessibility text for a link opening in a new tab.
-#: src/Admin/Admin.php:91
+#: src/Admin/Admin.php:93
 #: templates/parts/announcement-bar.php:48
-#: assets/build/dashboard.js:8
+#: assets/build/bookings.js:5
+#: assets/build/dashboard.js:15
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: src/Admin/Assets.php:85
+#: src/Admin/Assets.php:96
 msgid "The plugin's scripts are missing. Reinstall the plugin, or run `npm run build` in a development copy."
 msgstr ""
 
@@ -126,10 +128,17 @@ msgstr ""
 #: src/Admin/BookingsPage.php:131
 #: src/Admin/TripList.php:55
 #: assets/build/bookings.js:1
-#: assets/build/dashboard.js:4
-#: assets/build/dashboard.js:6
+#: assets/build/bookings.js:2
+#: assets/build/calendar.js:10
 #: assets/build/setup.js:5
 msgid "Bookings"
+msgstr ""
+
+#: src/Admin/CalendarPage.php:52
+#: src/Admin/CalendarPage.php:53
+#: src/Admin/CalendarPage.php:96
+#: assets/build/calendar.js:4
+msgid "Calendar"
 msgstr ""
 
 #: src/Admin/CouponsPage.php:43
@@ -140,69 +149,68 @@ msgid "Coupons"
 msgstr ""
 
 #: src/Admin/DashboardPage.php:56
-#: src/Admin/DashboardPage.php:99
+#: src/Admin/DashboardPage.php:107
 msgid "Travel Dashboard"
 msgstr ""
 
 #: src/Admin/DashboardPage.php:57
+#: assets/build/dashboard.js:3
 msgid "Dashboard"
 msgstr ""
 
-#: src/Admin/DashboardPage.php:113
+#: src/Admin/DashboardPage.php:119
 msgid "Travel bookings"
 msgstr ""
 
 #. translators: %s: number of bookings.
-#: src/Admin/DashboardPage.php:127
-#: assets/build/dashboard.js:2
-#, php-format,js-format
+#: src/Admin/DashboardPage.php:133
+#, php-format
 msgid "%s booking awaiting confirmation"
 msgid_plural "%s bookings awaiting confirmation"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of bookings.
-#: src/Admin/DashboardPage.php:132
-#: assets/build/dashboard.js:3
-#, php-format,js-format
+#: src/Admin/DashboardPage.php:138
+#, php-format
 msgid "%s cancellation request"
 msgid_plural "%s cancellation requests"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of bookings.
-#: src/Admin/DashboardPage.php:137
-#: assets/build/dashboard.js:4
-#, php-format,js-format
+#: src/Admin/DashboardPage.php:143
+#, php-format
 msgid "%s unpaid booking leaving within a week"
 msgid_plural "%s unpaid bookings leaving within a week"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/DashboardPage.php:151
+#: src/Admin/DashboardPage.php:157
 msgid "Nothing waiting for you."
 msgstr ""
 
 #. translators: 1: number of bookings, 2: amount received.
-#: src/Admin/DashboardPage.php:158
+#: src/Admin/DashboardPage.php:164
 #, php-format
 msgid "Last 7 days: %1$s bookings, %2$s received."
 msgstr ""
 
-#: src/Admin/DashboardPage.php:166
+#: src/Admin/DashboardPage.php:172
 msgid "Open the Travel dashboard"
 msgstr ""
 
 #: src/Admin/EmailsPage.php:47
 #: src/Admin/EmailsPage.php:48
 #: src/Admin/EmailsPage.php:100
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "Emails"
 msgstr ""
 
 #: src/Admin/EnquiriesPage.php:49
 #: src/Admin/EnquiriesPage.php:50
 #: src/Admin/EnquiriesPage.php:76
+#: assets/build/dashboard.js:13
 #: assets/build/enquiries.js:2
 msgid "Enquiries"
 msgstr ""
@@ -210,7 +218,8 @@ msgstr ""
 #: src/Admin/ManifestPage.php:49
 #: src/Admin/ManifestPage.php:58
 #: src/Admin/ManifestPage.php:121
-#: assets/build/bookings.js:4
+#: assets/build/bookings.js:5
+#: assets/build/calendar.js:10
 #: assets/build/trip-editor.js:7
 msgid "Traveler list"
 msgstr ""
@@ -264,14 +273,16 @@ msgid "Travelers on this departure"
 msgstr ""
 
 #: src/Admin/ManifestPage.php:176
-#: assets/build/bookings.js:1
+#: src/Admin/Shell.php:137
+#: assets/build/bookings.js:2
 #: assets/build/settings.js:2
 msgid "Booking"
 msgstr ""
 
 #: src/Admin/ManifestPage.php:177
 #: src/Pricing/Pricing.php:195
-#: src/Privacy/PersonalData.php:161
+#: src/Privacy/PersonalData.php:166
+#: assets/build/dashboard.js:11
 msgid "Traveler"
 msgstr ""
 
@@ -280,17 +291,17 @@ msgid "Type"
 msgstr ""
 
 #: src/Admin/ManifestPage.php:179
-#: src/Emails/Tags.php:62
-#: src/Privacy/PersonalData.php:186
+#: src/Emails/Tags.php:86
+#: src/Privacy/PersonalData.php:191
 #: assets/build/booking.js:7
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "Phone"
 msgstr ""
 
 #: src/Admin/ManifestPage.php:180
 #: templates/voucher/voucher.php:73
 #: assets/build/account.js:3
-#: assets/build/bookings.js:4
+#: assets/build/bookings.js:5
 msgid "Pickup"
 msgstr ""
 
@@ -356,7 +367,77 @@ msgstr ""
 msgid "Run setup"
 msgstr ""
 
+#: src/Admin/Shell.php:138
+#: src/Elementor/Widget.php:98
+#: src/Privacy/PersonalData.php:98
+#: src/Privacy/PersonalData.php:162
+#: templates/voucher/voucher.php:55
+#: templates/voucher/voucher.php:57
+#: assets/build/blocks.js:1
+#: assets/build/bookings.js:2
+#: assets/build/bookings.js:5
+#: assets/build/bookings.js:12
+#: assets/build/enquiries.js:2
+msgid "Trip"
+msgstr ""
+
+#: src/Admin/Shell.php:139
+msgid "Go to"
+msgstr ""
+
+#: src/Admin/Shell.php:140
+msgid "Nothing found."
+msgstr ""
+
+#: src/Admin/Shell.php:141
+msgid "Searching…"
+msgstr ""
+
+#. translators: %d: number of results.
+#: src/Admin/Shell.php:143
+#, php-format
+msgid "%d results"
+msgstr ""
+
+#: src/Admin/Shell.php:322
+#: src/Privacy/PersonalData.php:357
+msgid "WPInterface Travel"
+msgstr ""
+
+#: src/Admin/Shell.php:333
+msgid "Travel sections"
+msgstr ""
+
+#: src/Admin/Shell.php:341
+msgid "Main"
+msgstr ""
+
+#: src/Admin/Shell.php:358
+msgid "Manage"
+msgstr ""
+
+#: src/Admin/Shell.php:368
+msgid "New enquiries"
+msgstr ""
+
+#: src/Admin/Shell.php:382
+msgid "Search bookings, trips and sections…"
+msgstr ""
+
+#: src/Admin/Shell.php:389
+msgid "New booking"
+msgstr ""
+
+#. translators: %s: number of things waiting.
+#: src/Admin/Shell.php:399
+#, php-format
+msgid "%s thing needs you"
+msgid_plural "%s things need you"
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/Admin/TripEditor.php:42
+#: assets/build/trip-editor.js:18
 msgid "Trip details"
 msgstr ""
 
@@ -379,13 +460,13 @@ msgid "Bookings of “%s”"
 msgstr ""
 
 #: src/Admin/TripList.php:76
-#: src/Frontend/TripData.php:153
+#: src/Frontend/TripData.php:176
 #: assets/build/trip-editor.js:9
 msgid "Trip code"
 msgstr ""
 
 #: src/Admin/TripList.php:77
-#: src/Frontend/TripData.php:133
+#: src/Frontend/TripData.php:156
 #: assets/build/trip-editor.js:9
 msgid "Duration"
 msgstr ""
@@ -415,51 +496,51 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: Countdown units, shortest form: days, hours, minutes, seconds.
-#: src/Announcements/AnnouncementBar.php:413
+#: src/Announcements/AnnouncementBar.php:423
 msgctxt "days"
 msgid "d"
 msgstr ""
 
 #. translators: Countdown units, shortest form: days, hours, minutes, seconds.
-#: src/Announcements/AnnouncementBar.php:413
+#: src/Announcements/AnnouncementBar.php:423
 msgctxt "hours"
 msgid "h"
 msgstr ""
 
 #. translators: Countdown units, shortest form: days, hours, minutes, seconds.
-#: src/Announcements/AnnouncementBar.php:413
+#: src/Announcements/AnnouncementBar.php:423
 msgctxt "minutes"
 msgid "m"
 msgstr ""
 
 #. translators: Countdown units, shortest form: days, hours, minutes, seconds.
-#: src/Announcements/AnnouncementBar.php:413
+#: src/Announcements/AnnouncementBar.php:423
 msgctxt "seconds"
 msgid "s"
 msgstr ""
 
-#: src/Announcements/AnnouncementBar.php:414
+#: src/Announcements/AnnouncementBar.php:424
 #: templates/parts/announcement-bar.php:70
 msgid "Pause messages"
 msgstr ""
 
-#: src/Announcements/AnnouncementBar.php:415
+#: src/Announcements/AnnouncementBar.php:425
 msgid "Play messages"
 msgstr ""
 
-#: src/Announcements/AnnouncementBar.php:416
+#: src/Announcements/AnnouncementBar.php:426
 #: templates/parts/announcement-bar.php:22
 msgid "Previous message"
 msgstr ""
 
-#: src/Announcements/AnnouncementBar.php:417
+#: src/Announcements/AnnouncementBar.php:427
 #: templates/parts/announcement-bar.php:66
 msgid "Next message"
 msgstr ""
 
 #: src/Announcements/AnnouncementsPage.php:37
 #: src/Announcements/AnnouncementsPage.php:38
-#: src/Announcements/AnnouncementsPage.php:102
+#: src/Announcements/AnnouncementsPage.php:122
 msgid "Announcement bar"
 msgstr ""
 
@@ -467,206 +548,206 @@ msgstr ""
 msgid "You are not allowed to change the announcement bar."
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:103
+#: src/Announcements/AnnouncementsPage.php:123
 msgid "A slim bar at the top or bottom of your site for offers, news and notices. Up to three messages take turns; visitors can pause them, step through them and close the bar."
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:106
+#: src/Announcements/AnnouncementsPage.php:126
 msgid "Announcement bar saved."
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:113
+#: src/Announcements/AnnouncementsPage.php:133
 msgid "Save announcement bar"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:152
+#: src/Announcements/AnnouncementsPage.php:172
 #: assets/build/emails.js:2
 msgid "Preview"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:169
+#: src/Announcements/AnnouncementsPage.php:189
 msgid "Show the bar"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:170
+#: src/Announcements/AnnouncementsPage.php:190
 #: assets/build/emails.js:2
 msgid "On"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:174
+#: src/Announcements/AnnouncementsPage.php:194
 msgid "Messages"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:176
+#: src/Announcements/AnnouncementsPage.php:196
 msgid "Bold, italic and links are allowed in the text. Empty messages are skipped."
 msgstr ""
 
 #. translators: %d: message number.
-#: src/Announcements/AnnouncementsPage.php:194
+#: src/Announcements/AnnouncementsPage.php:214
 #, php-format
 msgid "Message %d"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:198
-#: src/Announcements/AnnouncementsPage.php:257
+#: src/Announcements/AnnouncementsPage.php:218
+#: src/Announcements/AnnouncementsPage.php:277
 msgid "Text"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:203
-#: src/Announcements/AnnouncementsPage.php:259
+#: src/Announcements/AnnouncementsPage.php:223
+#: src/Announcements/AnnouncementsPage.php:279
 #: src/Elementor/TripSearchWidget.php:93
 #: assets/build/blocks.js:1
 msgid "Button text"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:207
+#: src/Announcements/AnnouncementsPage.php:227
 msgid "Button link"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:210
+#: src/Announcements/AnnouncementsPage.php:230
 msgid "Open in a new tab"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:217
+#: src/Announcements/AnnouncementsPage.php:237
 msgid "Seconds per message"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:220
+#: src/Announcements/AnnouncementsPage.php:240
 msgid "Messages wait while the visitor points at or focuses the bar, and never move on their own for visitors who ask for reduced motion."
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:224
+#: src/Announcements/AnnouncementsPage.php:244
 msgid "Countdown to"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:227
+#: src/Announcements/AnnouncementsPage.php:247
 msgid "Offer ends in"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:227
+#: src/Announcements/AnnouncementsPage.php:247
 msgid "Countdown label"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:228
+#: src/Announcements/AnnouncementsPage.php:248
 msgid "Shown with the first message. Leave empty for no countdown. Site time zone."
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:233
+#: src/Announcements/AnnouncementsPage.php:253
 msgid "Look"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:236
-#: src/Announcements/AnnouncementsPage.php:239
+#: src/Announcements/AnnouncementsPage.php:256
+#: src/Announcements/AnnouncementsPage.php:259
 msgid "Colours"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:242
+#: src/Announcements/AnnouncementsPage.php:262
 msgid "Dark"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:243
+#: src/Announcements/AnnouncementsPage.php:263
 msgid "Light"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:244
+#: src/Announcements/AnnouncementsPage.php:264
 msgid "Crimson"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:245
+#: src/Announcements/AnnouncementsPage.php:265
 #: assets/build/trip-editor.js:7
 msgid "Sun"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:246
+#: src/Announcements/AnnouncementsPage.php:266
 msgid "My own colours"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:256
+#: src/Announcements/AnnouncementsPage.php:276
 msgid "Background"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:258
+#: src/Announcements/AnnouncementsPage.php:278
 msgid "Button"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:274
+#: src/Announcements/AnnouncementsPage.php:294
 msgid "Size"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:276
+#: src/Announcements/AnnouncementsPage.php:296
 msgid "Small"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:277
+#: src/Announcements/AnnouncementsPage.php:297
 msgid "Medium"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:278
+#: src/Announcements/AnnouncementsPage.php:298
 msgid "Large"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:282
+#: src/Announcements/AnnouncementsPage.php:302
 msgid "Text alignment"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:284
+#: src/Announcements/AnnouncementsPage.php:304
 msgid "Centre"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:285
+#: src/Announcements/AnnouncementsPage.php:305
 msgid "Left"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:289
+#: src/Announcements/AnnouncementsPage.php:309
 msgid "Position"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:291
+#: src/Announcements/AnnouncementsPage.php:311
 msgid "Top of the page"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:292
+#: src/Announcements/AnnouncementsPage.php:312
 msgid "Bottom of the screen"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:310
+#: src/Announcements/AnnouncementsPage.php:330
 msgid "Stay on screen"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:311
+#: src/Announcements/AnnouncementsPage.php:331
 msgid "Keep the bar visible while scrolling"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:314
+#: src/Announcements/AnnouncementsPage.php:334
 msgid "Close button"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:316
+#: src/Announcements/AnnouncementsPage.php:336
 msgid "Visitors can close the bar"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:319
+#: src/Announcements/AnnouncementsPage.php:339
 msgid "Keep it closed for"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:321
+#: src/Announcements/AnnouncementsPage.php:341
 msgid "days"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:324
+#: src/Announcements/AnnouncementsPage.php:344
 msgid "0 keeps it closed until the browser closes. Changing the messages shows the bar again to everyone. The choice is kept in the visitor’s browser only."
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:329
+#: src/Announcements/AnnouncementsPage.php:349
 msgid "When and where"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:332
+#: src/Announcements/AnnouncementsPage.php:352
 #: assets/build/trip-editor.js:11
 msgid "Dates"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:334
+#: src/Announcements/AnnouncementsPage.php:354
 #: templates/parts/departures.php:44
 #: templates/parts/price.php:17
 #: templates/parts/trip-card.php:57
@@ -675,229 +756,245 @@ msgstr ""
 msgid "From"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:335
+#: src/Announcements/AnnouncementsPage.php:355
 msgid "until"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:336
+#: src/Announcements/AnnouncementsPage.php:356
 msgid "Optional. Site time zone. The bar also starts and stops on time on cached pages."
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:342
+#: src/Announcements/AnnouncementsPage.php:362
 msgid "Pages"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:344
+#: src/Announcements/AnnouncementsPage.php:364
 msgid "Every page"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:345
+#: src/Announcements/AnnouncementsPage.php:365
 msgid "Homepage only"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:346
+#: src/Announcements/AnnouncementsPage.php:366
 msgid "Trip pages and trip lists only"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:347
+#: src/Announcements/AnnouncementsPage.php:367
 msgid "Everywhere except trip pages"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:351
+#: src/Announcements/AnnouncementsPage.php:371
 msgid "Visitors"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:353
+#: src/Announcements/AnnouncementsPage.php:373
 msgid "Everyone"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:354
+#: src/Announcements/AnnouncementsPage.php:374
 msgid "Only visitors who are not logged in"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:355
+#: src/Announcements/AnnouncementsPage.php:375
 msgid "Only logged-in users"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:359
+#: src/Announcements/AnnouncementsPage.php:379
 msgid "Screens"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:361
+#: src/Announcements/AnnouncementsPage.php:381
 msgid "Phones and computers"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:362
+#: src/Announcements/AnnouncementsPage.php:382
 msgid "Computers and tablets only"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:363
+#: src/Announcements/AnnouncementsPage.php:383
 msgid "Phones only"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:381
+#: src/Announcements/AnnouncementsPage.php:401
 msgid "Hide on"
 msgstr ""
 
-#: src/Announcements/AnnouncementsPage.php:384
+#: src/Announcements/AnnouncementsPage.php:404
 msgid "IDs of pages, posts or trips where the bar should not show, separated by commas."
 msgstr ""
 
-#: src/Booking/BookingAccess.php:133
-#: assets/build/bookings.js:1
-#: assets/build/bookings.js:9
+#: src/Booking/BookingAccess.php:150
+#: assets/build/bookings.js:2
+#: assets/build/bookings.js:12
 msgid "Awaiting confirmation"
 msgstr ""
 
-#: src/Booking/BookingAccess.php:134
+#: src/Booking/BookingAccess.php:151
 #: src/Rest/EmailsController.php:182
-#: assets/build/bookings.js:1
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:2
+#: assets/build/bookings.js:4
+#: assets/build/bookings.js:12
 msgid "Confirmed"
 msgstr ""
 
-#: src/Booking/BookingAccess.php:135
-#: assets/build/bookings.js:1
-#: assets/build/bookings.js:5
+#: src/Booking/BookingAccess.php:152
+#: assets/build/bookings.js:2
+#: assets/build/bookings.js:4
+#: assets/build/bookings.js:8
 msgid "Completed"
 msgstr ""
 
-#: src/Booking/BookingAccess.php:136
-#: assets/build/bookings.js:1
+#: src/Booking/BookingAccess.php:153
+#: assets/build/bookings.js:2
 msgid "Cancellation requested"
 msgstr ""
 
-#: src/Booking/BookingAccess.php:137
-#: assets/build/bookings.js:1
-#: assets/build/bookings.js:5
+#: src/Booking/BookingAccess.php:154
+#: assets/build/bookings.js:2
+#: assets/build/bookings.js:8
+#: assets/build/calendar.js:4
 #: assets/build/trip-editor.js:7
 msgid "Cancelled"
 msgstr ""
 
-#: src/Booking/BookingAccess.php:138
-#: assets/build/bookings.js:1
-#: assets/build/bookings.js:5
+#: src/Booking/BookingAccess.php:155
+#: assets/build/bookings.js:2
+#: assets/build/bookings.js:8
 msgid "Failed"
 msgstr ""
 
-#: src/Booking/BookingAccess.php:151
+#: src/Booking/BookingAccess.php:168
 #: assets/build/bookings.js:1
+#: assets/build/bookings.js:2
 msgid "Not paid"
 msgstr ""
 
-#: src/Booking/BookingAccess.php:152
-#: assets/build/bookings.js:1
+#: src/Booking/BookingAccess.php:169
+#: assets/build/bookings.js:2
 msgid "Partly paid"
 msgstr ""
 
-#: src/Booking/BookingAccess.php:153
+#: src/Booking/BookingAccess.php:170
 #: templates/voucher/voucher.php:111
 #: assets/build/account.js:3
-#: assets/build/bookings.js:1
+#: assets/build/bookings.js:2
 #: assets/build/bookings.js:4
+#: assets/build/bookings.js:5
 msgid "Paid"
 msgstr ""
 
-#: src/Booking/BookingAccess.php:154
-#: assets/build/bookings.js:1
+#: src/Booking/BookingAccess.php:171
+#: assets/build/bookings.js:2
 msgid "Refunded"
 msgstr ""
 
-#: src/Booking/BookingAccess.php:155
+#: src/Booking/BookingAccess.php:172
 msgid "Partly refunded"
 msgstr ""
 
-#: src/Booking/BookingService.php:89
+#: src/Booking/BookingService.php:102
 msgid "Log in to book this trip."
 msgstr ""
 
-#: src/Booking/BookingService.php:93
+#: src/Booking/BookingService.php:106
 msgid "Accept the terms and conditions to book."
 msgstr ""
 
-#: src/Booking/BookingService.php:99
-#: src/Booking/BookingService.php:390
+#: src/Booking/BookingService.php:112
+#: src/Booking/BookingService.php:403
 msgid "Your reserved seats have expired. Choose your date again."
 msgstr ""
 
-#: src/Booking/BookingService.php:111
+#: src/Booking/BookingService.php:124
 #: src/Booking/Holds.php:152
 #: src/Booking/QuoteCalculator.php:115
 msgid "This date is not available. Choose another date."
 msgstr ""
 
-#: src/Booking/BookingService.php:263
+#: src/Booking/BookingService.php:276
 msgid "Confirmed when entered."
 msgstr ""
 
-#: src/Booking/BookingService.php:288
+#: src/Booking/BookingService.php:301
 msgid "Unknown booking status."
 msgstr ""
 
-#: src/Booking/BookingService.php:298
-#: src/Payments/PaymentService.php:212
-#: src/Payments/PaymentService.php:324
-#: src/Rest/BookingsAdminController.php:437
+#: src/Booking/BookingService.php:311
+#: src/Payments/PaymentService.php:217
+#: src/Payments/PaymentService.php:329
+#: src/Rest/BookingsAdminController.php:441
 #: src/Rest/EmailsController.php:127
 #: src/Rest/PaymentsController.php:149
 #: src/Rest/PaymentsController.php:257
 msgid "Booking not found."
 msgstr ""
 
-#: src/Booking/BookingService.php:334
+#: src/Booking/BookingService.php:347
 msgid "Reopened although the coupon has reached its usage limit."
 msgstr ""
 
-#: src/Booking/BookingService.php:401
-#: src/Booking/Coupons.php:172
+#: src/Booking/BookingService.php:424
 msgid "This coupon has been used up."
 msgstr ""
 
-#: src/Booking/BookingService.php:409
-#: src/Booking/Coupons.php:198
+#: src/Booking/BookingService.php:432
+#: src/Booking/Coupons.php:203
 msgid "You have already used this coupon."
 msgstr ""
 
-#: src/Booking/BookingService.php:450
+#: src/Booking/BookingService.php:485
 msgid "The booking could not be saved. Try again."
 msgstr ""
 
-#: src/Booking/BookingService.php:487
+#: src/Booking/BookingService.php:520
 msgid "Booking entered by staff."
 msgstr ""
 
-#: src/Booking/BookingService.php:487
+#: src/Booking/BookingService.php:520
 msgid "Booking created."
 msgstr ""
 
-#: src/Booking/BookingService.php:549
+#: src/Booking/BookingService.php:588
+msgid "You already have bookings waiting for payment or confirmation. Pay or cancel those first, or contact us for a group booking."
+msgstr ""
+
+#: src/Booking/BookingService.php:651
 msgid "Customer account created."
 msgstr ""
 
-#: src/Booking/BookingService.php:573
-#: src/Payments/PaymentService.php:84
+#: src/Booking/BookingService.php:675
+#: src/Payments/PaymentService.php:85
 msgid "Choose one of the available payment methods."
 msgstr ""
 
-#: src/Booking/BookingService.php:595
+#: src/Booking/BookingService.php:697
 #: src/Enquiries/Enquiries.php:57
 msgid "Enter a valid email address."
 msgstr ""
 
-#: src/Booking/BookingService.php:596
+#: src/Booking/BookingService.php:698
 msgid "Enter your first name."
 msgstr ""
 
-#: src/Booking/BookingService.php:597
+#: src/Booking/BookingService.php:699
 msgid "Enter your last name."
 msgstr ""
 
-#: src/Booking/BookingService.php:648
+#: src/Booking/BookingService.php:708
+msgid "Enter a name, not a web address."
+msgstr ""
+
+#: src/Booking/BookingService.php:766
+msgid "Enter the travelers' names, not web addresses."
+msgstr ""
+
+#: src/Booking/BookingService.php:776
 msgid "There are more traveler names than travelers."
 msgstr ""
 
 #: src/Booking/BookingView.php:56
-#: src/Rest/BookingsAdminController.php:341
+#: src/Rest/BookingsAdminController.php:342
 msgid "Recorded by staff"
 msgstr ""
 
@@ -910,49 +1007,33 @@ msgstr ""
 msgid "A coupon with this code already exists."
 msgstr ""
 
-#: src/Booking/Coupons.php:158
+#: src/Booking/Coupons.php:160
 msgid "This coupon code is not valid."
 msgstr ""
 
-#: src/Booking/Coupons.php:164
-msgid "This coupon is not valid yet."
-msgstr ""
-
-#: src/Booking/Coupons.php:168
-msgid "This coupon has expired."
-msgstr ""
-
-#: src/Booking/Coupons.php:176
-msgid "This coupon is not valid for this trip."
-msgstr ""
-
-#: src/Booking/Coupons.php:182
-msgid "This coupon is not valid in this currency."
-msgstr ""
-
 #. translators: %s: minimum amount.
-#: src/Booking/Coupons.php:191
+#: src/Booking/Coupons.php:196
 #, php-format
 msgid "This coupon needs a booking of at least %s."
 msgstr ""
 
-#: src/Booking/Coupons.php:316
+#: src/Booking/Coupons.php:321
 msgid "Use 3 to 64 letters, digits, dashes or underscores for the code."
 msgstr ""
 
-#: src/Booking/Coupons.php:322
+#: src/Booking/Coupons.php:327
 msgid "Choose a percentage or a fixed amount."
 msgstr ""
 
-#: src/Booking/Coupons.php:328
+#: src/Booking/Coupons.php:333
 msgid "Enter a discount above 0 (at most 100 for a percentage)."
 msgstr ""
 
-#: src/Booking/Coupons.php:335
+#: src/Booking/Coupons.php:340
 msgid "Use dates like 2026-12-31 or 2026-12-31 18:00."
 msgstr ""
 
-#: src/Booking/Coupons.php:339
+#: src/Booking/Coupons.php:344
 msgid "The end date must be after the start date."
 msgstr ""
 
@@ -1420,7 +1501,7 @@ msgstr ""
 
 #: src/Elementor/TripSearchWidget.php:67
 #: src/Frontend/BlockTemplates.php:64
-#: src/Frontend/TripData.php:135
+#: src/Frontend/TripData.php:158
 #: templates/parts/search-form.php:17
 #: assets/build/blocks.js:1
 msgid "Destination"
@@ -1440,7 +1521,7 @@ msgid "Trip type"
 msgstr ""
 
 #: src/Elementor/TripSearchWidget.php:70
-#: src/Frontend/TripData.php:134
+#: src/Frontend/TripData.php:157
 #: templates/parts/search-form.php:47
 #: assets/build/blocks.js:1
 #: assets/build/trip-editor.js:9
@@ -1552,10 +1633,10 @@ msgid "Top rated"
 msgstr ""
 
 #: src/Elementor/TripsWidget.php:99
-#: src/Emails/Tags.php:60
+#: src/Emails/Tags.php:84
 #: src/Frontend/Blocks.php:267
 #: src/Frontend/Parts.php:406
-#: src/Privacy/PersonalData.php:182
+#: src/Privacy/PersonalData.php:187
 #: templates/voucher/voucher.php:87
 #: assets/build/booking.js:17
 msgid "Name"
@@ -1567,7 +1648,7 @@ msgid "Destinations"
 msgstr ""
 
 #: src/Elementor/TripsWidget.php:107
-#: src/Frontend/TripData.php:136
+#: src/Frontend/TripData.php:159
 #: assets/build/settings.js:3
 msgid "Activities"
 msgstr ""
@@ -1587,7 +1668,7 @@ msgid "Apply filters from a Trip Search widget on this page."
 msgstr ""
 
 #: src/Elementor/TripsWidget.php:134
-#: src/Reviews/Reviews.php:328
+#: src/Reviews/Reviews.php:334
 #: assets/build/blocks.js:1
 msgid "Rating"
 msgstr ""
@@ -1599,20 +1680,6 @@ msgstr ""
 
 #: src/Elementor/Widget.php:85
 msgid "Shows the trip's details on a trip page, or pick a trip in the widget settings."
-msgstr ""
-
-#: src/Elementor/Widget.php:98
-#: src/Privacy/PersonalData.php:97
-#: src/Privacy/PersonalData.php:157
-#: templates/voucher/voucher.php:55
-#: templates/voucher/voucher.php:57
-#: assets/build/blocks.js:1
-#: assets/build/bookings.js:1
-#: assets/build/bookings.js:4
-#: assets/build/bookings.js:9
-#: assets/build/dashboard.js:6
-#: assets/build/enquiries.js:2
-msgid "Trip"
 msgstr ""
 
 #: src/Elementor/Widget.php:103
@@ -1635,152 +1702,152 @@ msgstr ""
 msgid "Email could not be sent: %s"
 msgstr ""
 
-#: src/Emails/Tags.php:54
+#: src/Emails/Tags.php:78
 msgid "Site name"
 msgstr ""
 
-#: src/Emails/Tags.php:55
+#: src/Emails/Tags.php:79
 msgid "Site address"
 msgstr ""
 
-#: src/Emails/Tags.php:61
+#: src/Emails/Tags.php:85
 #: assets/build/booking.js:7
 #: assets/build/booking.js:17
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "Email"
 msgstr ""
 
-#: src/Emails/Tags.php:63
-#: src/Privacy/PersonalData.php:190
+#: src/Emails/Tags.php:87
+#: src/Privacy/PersonalData.php:195
 #: assets/build/emails.js:2
 #: assets/build/enquiries.js:2
 msgid "Message"
 msgstr ""
 
-#: src/Emails/Tags.php:64
+#: src/Emails/Tags.php:88
 msgid "Trip name (or \"our trips\")"
 msgstr ""
 
-#: src/Emails/Tags.php:65
-#: src/Emails/Tags.php:87
+#: src/Emails/Tags.php:89
+#: src/Emails/Tags.php:111
 msgid "Trip page address"
 msgstr ""
 
-#: src/Emails/Tags.php:75
+#: src/Emails/Tags.php:99
 msgid "Booking number, e.g. TRV-1042"
 msgstr ""
 
-#: src/Emails/Tags.php:76
-#: assets/build/bookings.js:5
+#: src/Emails/Tags.php:100
+#: assets/build/bookings.js:8
 msgid "Booking status"
 msgstr ""
 
-#: src/Emails/Tags.php:77
+#: src/Emails/Tags.php:101
 msgid "Link to see and manage the booking"
 msgstr ""
 
-#: src/Emails/Tags.php:78
+#: src/Emails/Tags.php:102
 msgid "Link to the printable voucher"
 msgstr ""
 
-#: src/Emails/Tags.php:79
+#: src/Emails/Tags.php:103
 msgid "Link to write a review"
 msgstr ""
 
-#: src/Emails/Tags.php:80
+#: src/Emails/Tags.php:104
 msgid "Table of travelers, prices and totals"
 msgstr ""
 
-#: src/Emails/Tags.php:81
+#: src/Emails/Tags.php:105
 msgid "Customer full name"
 msgstr ""
 
-#: src/Emails/Tags.php:82
+#: src/Emails/Tags.php:106
 msgid "Customer first name"
 msgstr ""
 
-#: src/Emails/Tags.php:83
+#: src/Emails/Tags.php:107
 msgid "Customer email"
 msgstr ""
 
-#: src/Emails/Tags.php:84
+#: src/Emails/Tags.php:108
 msgid "Customer phone"
 msgstr ""
 
-#: src/Emails/Tags.php:85
-#: assets/build/bookings.js:4
+#: src/Emails/Tags.php:109
+#: assets/build/bookings.js:5
 msgid "Note from the customer"
 msgstr ""
 
-#: src/Emails/Tags.php:86
+#: src/Emails/Tags.php:110
 msgid "Trip name"
 msgstr ""
 
-#: src/Emails/Tags.php:88
+#: src/Emails/Tags.php:112
 msgid "Departure date"
 msgstr ""
 
-#: src/Emails/Tags.php:89
+#: src/Emails/Tags.php:113
 #: assets/build/booking.js:2
 msgid "Start time"
 msgstr ""
 
-#: src/Emails/Tags.php:90
+#: src/Emails/Tags.php:114
 msgid "Return date"
 msgstr ""
 
-#: src/Emails/Tags.php:91
-#: src/Frontend/TripData.php:152
+#: src/Emails/Tags.php:115
+#: src/Frontend/TripData.php:175
 #: templates/voucher/voucher.php:69
 #: assets/build/trip-editor.js:9
 msgid "Meeting point"
 msgstr ""
 
-#: src/Emails/Tags.php:92
+#: src/Emails/Tags.php:116
 msgid "Pickup point and time the customer chose"
 msgstr ""
 
-#: src/Emails/Tags.php:93
+#: src/Emails/Tags.php:117
 msgid "Number of travelers"
 msgstr ""
 
-#: src/Emails/Tags.php:94
-#: src/Emails/Tags.php:287
-#: src/Privacy/PersonalData.php:109
+#: src/Emails/Tags.php:118
+#: src/Emails/Tags.php:311
+#: src/Privacy/PersonalData.php:110
 #: templates/voucher/voucher.php:107
 #: assets/build/account.js:3
 #: assets/build/booking.js:5
-#: assets/build/bookings.js:1
-#: assets/build/bookings.js:4
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:2
+#: assets/build/bookings.js:5
+#: assets/build/bookings.js:12
 msgid "Total"
 msgstr ""
 
-#: src/Emails/Tags.php:95
+#: src/Emails/Tags.php:119
 msgid "Amount paid"
 msgstr ""
 
-#: src/Emails/Tags.php:96
+#: src/Emails/Tags.php:120
 msgid "Balance to pay"
 msgstr ""
 
-#: src/Emails/Tags.php:97
+#: src/Emails/Tags.php:121
 msgid "Amount of the payment just received"
 msgstr ""
 
-#: src/Emails/Tags.php:98
+#: src/Emails/Tags.php:122
 msgid "Payment method"
 msgstr ""
 
-#: src/Emails/Tags.php:99
+#: src/Emails/Tags.php:123
 msgid "Bank details or other payment instructions"
 msgstr ""
 
-#: src/Emails/Tags.php:100
+#: src/Emails/Tags.php:124
 msgid "Reason given for cancelling"
 msgstr ""
 
-#: src/Emails/Tags.php:196
+#: src/Emails/Tags.php:220
 msgid "our trips"
 msgstr ""
 
@@ -2057,7 +2124,11 @@ msgid ""
 "{enquiry_message}"
 msgstr ""
 
-#: src/Emails/Triggers.php:235
+#: src/Emails/Triggers.php:108
+msgid "Email not sent: this address already got several \"booking received\" emails in the last hour."
+msgstr ""
+
+#: src/Emails/Triggers.php:273
 msgid "Trip ended."
 msgstr ""
 
@@ -2135,16 +2206,16 @@ msgstr ""
 msgid "Find trips"
 msgstr ""
 
-#: src/Frontend/ReviewsDisplay.php:91
+#: src/Frontend/ReviewsDisplay.php:99
 msgid "Reviews"
 msgstr ""
 
-#: src/Frontend/ReviewsDisplay.php:93
+#: src/Frontend/ReviewsDisplay.php:101
 msgid "No reviews yet. Travelled with us? Be the first to share how it went."
 msgstr ""
 
 #. translators: 1: average rating, 2: number of reviews.
-#: src/Frontend/ReviewsDisplay.php:101
+#: src/Frontend/ReviewsDisplay.php:109
 #, php-format
 msgid "%1$s out of 5 · %2$d review"
 msgid_plural "%1$s out of 5 · %2$d reviews"
@@ -2152,107 +2223,107 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: stars out of 5.
-#: src/Frontend/ReviewsDisplay.php:112
-#: src/Reviews/Reviews.php:349
+#: src/Frontend/ReviewsDisplay.php:120
+#: src/Reviews/Reviews.php:355
 #, php-format
 msgid "%d out of 5 stars"
 msgstr ""
 
-#: src/Frontend/ReviewsDisplay.php:122
+#: src/Frontend/ReviewsDisplay.php:130
 msgid "Verified traveler"
 msgstr ""
 
-#: src/Frontend/ReviewsDisplay.php:129
+#: src/Frontend/ReviewsDisplay.php:137
 msgid "More reviews"
 msgstr ""
 
-#: src/Frontend/ReviewsDisplay.php:171
+#: src/Frontend/ReviewsDisplay.php:179
 msgid "Thank you! Your review will appear once we have checked it."
 msgstr ""
 
-#: src/Frontend/ReviewsDisplay.php:172
+#: src/Frontend/ReviewsDisplay.php:180
 msgid "Thank you! Your review is now live."
 msgstr ""
 
-#: src/Frontend/ReviewsDisplay.php:173
-#: src/Reviews/Reviews.php:100
+#: src/Frontend/ReviewsDisplay.php:181
+#: src/Reviews/Reviews.php:106
 #: assets/build/account.js:2
 msgid "Choose 1 to 5 stars."
 msgstr ""
 
-#: src/Frontend/ReviewsDisplay.php:174
+#: src/Frontend/ReviewsDisplay.php:182
 msgid "Your review could not be sent. Try again."
 msgstr ""
 
-#: src/Frontend/ReviewsDisplay.php:180
+#: src/Frontend/ReviewsDisplay.php:188
 msgid "Write a review"
 msgstr ""
 
-#: src/Frontend/ReviewsDisplay.php:183
+#: src/Frontend/ReviewsDisplay.php:191
 #: assets/build/account.js:2
 msgid "Your rating"
 msgstr ""
 
 #. translators: %d: stars out of 5.
-#: src/Frontend/ReviewsDisplay.php:187
-#: src/Frontend/ReviewsDisplay.php:189
+#: src/Frontend/ReviewsDisplay.php:195
+#: src/Frontend/ReviewsDisplay.php:197
 #, php-format
 msgid "%d star"
 msgid_plural "%d stars"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Frontend/ReviewsDisplay.php:196
+#: src/Frontend/ReviewsDisplay.php:204
 msgid "Your name"
 msgstr ""
 
-#: src/Frontend/ReviewsDisplay.php:200
+#: src/Frontend/ReviewsDisplay.php:208
 msgid "Email (not shown)"
 msgstr ""
 
-#: src/Frontend/ReviewsDisplay.php:205
+#: src/Frontend/ReviewsDisplay.php:213
 #: assets/build/account.js:3
 msgid "Title (optional)"
 msgstr ""
 
-#: src/Frontend/ReviewsDisplay.php:209
+#: src/Frontend/ReviewsDisplay.php:217
 #: assets/build/account.js:3
 msgid "Your review"
 msgstr ""
 
-#: src/Frontend/ReviewsDisplay.php:213
+#: src/Frontend/ReviewsDisplay.php:221
 msgid "Send review"
 msgstr ""
 
-#: src/Frontend/ReviewsDisplay.php:214
+#: src/Frontend/ReviewsDisplay.php:222
 msgid "Turn on JavaScript to send a review."
 msgstr ""
 
-#: src/Frontend/TripData.php:141
+#: src/Frontend/TripData.php:164
 #: assets/build/trip-editor.js:9
 msgid "Group size"
 msgstr ""
 
 #. translators: 1: minimum, 2: maximum travelers.
-#: src/Frontend/TripData.php:144
+#: src/Frontend/TripData.php:167
 #, php-format
 msgid "%1$d–%2$d people"
 msgstr ""
 
 #. translators: %d: minimum travelers.
-#: src/Frontend/TripData.php:146
+#: src/Frontend/TripData.php:169
 #, php-format
 msgid "From %d people"
 msgstr ""
 
 #. translators: %d: minimum age.
-#: src/Frontend/TripData.php:151
+#: src/Frontend/TripData.php:174
 #: assets/build/trip-editor.js:9
 msgid "Minimum age"
 msgstr ""
 
 #. translators: %d: minimum age.
-#: src/Frontend/TripData.php:151
+#: src/Frontend/TripData.php:174
 #, php-format
 msgid "%d years"
 msgstr ""
@@ -2264,6 +2335,7 @@ msgstr ""
 #: src/Frontend/Voucher.php:50
 #: src/Frontend/Voucher.php:54
 #: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "Voucher"
 msgstr ""
 
@@ -2356,19 +2428,23 @@ msgstr ""
 msgid "The unpaid booking timeout must be between 0 and 10080 minutes (one week)."
 msgstr ""
 
-#: src/Options.php:243
+#: src/Options.php:245
+msgid "Enter one valid email address to send from."
+msgstr ""
+
+#: src/Options.php:250
 msgid "Enter valid email addresses, separated by commas."
 msgstr ""
 
-#: src/Options.php:249
+#: src/Options.php:255
 msgid "Use 0 to 60 days for reminders and review requests."
 msgstr ""
 
-#: src/Options.php:256
+#: src/Options.php:262
 msgid "Permalink bases cannot be empty."
 msgstr ""
 
-#: src/Options.php:261
+#: src/Options.php:267
 msgid "Each permalink base must be different."
 msgstr ""
 
@@ -2430,56 +2506,63 @@ msgstr ""
 msgid "e.g. \"Pay in cash or by card when you arrive at our office.\""
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:63
-#: src/Payments/Gateways/PayPal.php:88
+#: src/Payments/Gateways/PayPal.php:69
+#: src/Payments/Gateways/PayPal.php:94
 msgid "PayPal"
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:89
+#: src/Payments/Gateways/PayPal.php:95
 msgid "Pay securely with PayPal or a card."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:106
+#: src/Payments/Gateways/PayPal.php:112
 msgid "Sandbox (test payments only)"
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:108
+#: src/Payments/Gateways/PayPal.php:114
 msgid "Use sandbox credentials from developer.paypal.com. Turn off before taking real bookings."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:112
+#: src/Payments/Gateways/PayPal.php:118
 msgid "Client ID"
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:117
+#: src/Payments/Gateways/PayPal.php:123
 msgid "Secret"
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:122
+#: src/Payments/Gateways/PayPal.php:128
 msgid "Webhook ID"
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:124
+#: src/Payments/Gateways/PayPal.php:130
 msgid "In your PayPal app, add a webhook for the URL below with the events Checkout order approved, Payment capture completed, denied and refunded, then paste its ID here. Without it, payments still work when customers return to your site, but closed browser tabs and refunds made at PayPal are not picked up."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:170
+#: src/Payments/Gateways/PayPal.php:176
 msgid "The payment could not be started."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:226
+#: src/Payments/Gateways/PayPal.php:232
 msgid "PayPal did not return a payment page."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:280
+#: src/Payments/Gateways/PayPal.php:286
 msgid "Webhook not configured or invalid."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:284
+#: src/Payments/Gateways/PayPal.php:301
+#: src/Rest/BookingController.php:409
+#: src/Rest/PaymentsController.php:143
+#: src/Rest/ReviewsController.php:135
+msgid "Too many requests. Wait a few minutes and try again."
+msgstr ""
+
+#: src/Payments/Gateways/PayPal.php:307
 msgid "Webhook signature could not be verified."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:383
+#: src/Payments/Gateways/PayPal.php:405
 msgid "PayPal did not accept the refund."
 msgstr ""
 
@@ -2501,187 +2584,204 @@ msgstr ""
 msgid "PayPal returned an error (%s)."
 msgstr ""
 
-#: src/Payments/PaymentService.php:78
+#: src/Payments/PaymentService.php:79
 msgid "This booking was cancelled and can no longer be paid."
 msgstr ""
 
-#: src/Payments/PaymentService.php:144
+#: src/Payments/PaymentService.php:90
+msgid "This booking has to be paid online. Choose one of the online payment methods, or contact us."
+msgstr ""
+
+#: src/Payments/PaymentService.php:149
 msgid "The payment could not be started. Try again."
 msgstr ""
 
-#: src/Payments/PaymentService.php:186
+#: src/Payments/PaymentService.php:191
 msgid "Payment rejected: wrong currency."
 msgstr ""
 
-#: src/Payments/PaymentService.php:188
+#: src/Payments/PaymentService.php:193
 msgid "The payment currency does not match the booking."
 msgstr ""
 
-#: src/Payments/PaymentService.php:196
+#: src/Payments/PaymentService.php:201
 msgid "Payment not found."
 msgstr ""
 
-#: src/Payments/PaymentService.php:234
+#: src/Payments/PaymentService.php:239
 msgid "The payment could not be saved."
 msgstr ""
 
-#: src/Payments/PaymentService.php:245
-#: src/Payments/PaymentService.php:734
+#: src/Payments/PaymentService.php:250
+#: src/Payments/PaymentService.php:868
 msgid "Money was received after this payment or booking was closed. Refund it, or reopen the booking."
 msgstr ""
 
 #. translators: 1: amount, 2: currency, 3: payment method.
-#: src/Payments/PaymentService.php:255
+#: src/Payments/PaymentService.php:260
 #, php-format
 msgid "Payment of %1$s %2$s received via %3$s."
 msgstr ""
 
-#: src/Payments/PaymentService.php:331
+#: src/Payments/PaymentService.php:336
 msgid "Enter an amount above 0."
 msgstr ""
 
-#: src/Payments/PaymentService.php:349
+#: src/Payments/PaymentService.php:354
 msgid "A payment with this reference is already recorded."
 msgstr ""
 
 #. translators: 1: amount, 2: currency.
-#: src/Payments/PaymentService.php:357
+#: src/Payments/PaymentService.php:362
 #, php-format
 msgid "Payment of %1$s %2$s recorded by staff."
 msgstr ""
 
-#: src/Payments/PaymentService.php:387
+#: src/Payments/PaymentService.php:394
+msgid "A refund of this payment is already being made. Try again in a moment."
+msgstr ""
+
+#: src/Payments/PaymentService.php:440
 msgid "Only completed payments can be refunded."
 msgstr ""
 
 #. translators: %s: refundable amount.
-#: src/Payments/PaymentService.php:399
+#: src/Payments/PaymentService.php:452
 #, php-format
 msgid "Enter an amount between 0 and %s."
 msgstr ""
 
-#: src/Payments/PaymentService.php:450
+#: src/Payments/PaymentService.php:503
 msgid "Refunded at the payment provider."
 msgstr ""
 
-#: src/Payments/PaymentService.php:528
+#: src/Payments/PaymentService.php:582
 msgid "Cancelled automatically: the online payment was not completed in time."
 msgstr ""
 
-#: src/Payments/PaymentService.php:676
+#: src/Payments/PaymentService.php:662
+msgid "Cancelled automatically: the booking was not paid or confirmed in time."
+msgstr ""
+
+#: src/Payments/PaymentService.php:810
 msgid "This payment was for several bookings, but a different amount arrived. Record each booking's share by hand."
 msgstr ""
 
 #. translators: %s: booking number.
-#: src/Payments/PaymentService.php:704
+#: src/Payments/PaymentService.php:838
 #, php-format
 msgid "Paid together with %s"
 msgstr ""
 
 #. translators: 1: amount, 2: currency, 3: booking number.
-#: src/Payments/PaymentService.php:719
+#: src/Payments/PaymentService.php:853
 #, php-format
 msgid "Payment of %1$s %2$s received, paid together with %3$s."
 msgstr ""
 
-#: src/Payments/PaymentService.php:788
+#: src/Payments/PaymentService.php:933
 msgid "The refund could not be recorded."
 msgstr ""
 
 #. translators: 1: amount, 2: currency.
-#: src/Payments/PaymentService.php:796
+#: src/Payments/PaymentService.php:941
 #, php-format
 msgid "Refund of %1$s %2$s."
 msgstr ""
 
-#: src/Payments/PaymentService.php:837
+#: src/Payments/PaymentService.php:982
 msgid "Confirmed automatically: fully paid."
 msgstr ""
 
-#: src/Privacy/PersonalData.php:43
-#: src/Privacy/PersonalData.php:59
+#: src/Privacy/PersonalData.php:44
+#: src/Privacy/PersonalData.php:60
 msgid "Travel bookings and enquiries"
 msgstr ""
 
-#: src/Privacy/PersonalData.php:89
+#: src/Privacy/PersonalData.php:90
 msgid "Trip bookings"
 msgstr ""
 
-#: src/Privacy/PersonalData.php:93
+#: src/Privacy/PersonalData.php:94
 #: assets/build/account.js:3
 #: assets/build/account.js:5
 msgid "Booking number"
 msgstr ""
 
-#: src/Privacy/PersonalData.php:101
-#: src/Privacy/PersonalData.php:178
+#: src/Privacy/PersonalData.php:102
+#: src/Privacy/PersonalData.php:183
 #: templates/voucher/voucher.php:59
 #: assets/build/account.js:3
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 #: assets/build/trip-editor.js:7
 msgid "Date"
 msgstr ""
 
-#: src/Privacy/PersonalData.php:105
-#: assets/build/bookings.js:1
-#: assets/build/bookings.js:5
-#: assets/build/bookings.js:9
+#: src/Privacy/PersonalData.php:106
+#: assets/build/bookings.js:2
+#: assets/build/bookings.js:8
+#: assets/build/bookings.js:12
 #: assets/build/coupons.js:1
 #: assets/build/coupons.js:4
+#: assets/build/dashboard.js:11
 #: assets/build/enquiries.js:2
 #: assets/build/trip-editor.js:7
 msgid "Status"
 msgstr ""
 
-#: src/Privacy/PersonalData.php:113
+#: src/Privacy/PersonalData.php:114
 #: assets/build/booking.js:7
 msgid "Contact"
 msgstr ""
 
-#: src/Privacy/PersonalData.php:117
+#: src/Privacy/PersonalData.php:118
+msgid "Name given with this booking"
+msgstr ""
+
+#: src/Privacy/PersonalData.php:122
 #: templates/voucher/voucher.php:81
 #: assets/build/account.js:3
-#: assets/build/bookings.js:1
-#: assets/build/bookings.js:4
+#: assets/build/bookings.js:2
 #: assets/build/bookings.js:5
-#: assets/build/dashboard.js:4
-#: assets/build/dashboard.js:6
+#: assets/build/bookings.js:8
+#: assets/build/dashboard.js:11
+#: assets/build/dashboard.js:13
 msgid "Travelers"
 msgstr ""
 
-#: src/Privacy/PersonalData.php:121
-#: assets/build/bookings.js:7
-#: assets/build/bookings.js:9
+#: src/Privacy/PersonalData.php:126
+#: assets/build/bookings.js:10
+#: assets/build/bookings.js:12
 #: assets/build/trip-editor.js:10
 msgid "Note"
 msgstr ""
 
-#: src/Privacy/PersonalData.php:125
+#: src/Privacy/PersonalData.php:130
 msgid "IP address"
 msgstr ""
 
-#: src/Privacy/PersonalData.php:129
+#: src/Privacy/PersonalData.php:134
 msgid "Cancellation reason"
 msgstr ""
 
-#: src/Privacy/PersonalData.php:153
+#: src/Privacy/PersonalData.php:158
 msgid "Trips as a traveler"
 msgstr ""
 
-#: src/Privacy/PersonalData.php:174
+#: src/Privacy/PersonalData.php:179
 msgid "Trip enquiries"
 msgstr ""
 
-#: src/Privacy/PersonalData.php:278
+#: src/Privacy/PersonalData.php:285
 msgid "Booking dates and amounts were kept for accounting; names and contact details were removed."
 msgstr ""
 
-#: src/Privacy/PersonalData.php:338
-msgid "WPInterface Travel"
+#: src/Privacy/PersonalData.php:360
+msgid "When you book a trip we store your name, email address, phone number, the names of the travelers, your notes and your IP address, to run the booking and prevent fraud. When you send an enquiry we store your name, email, phone number and message. When you pay online, the payment provider (for example PayPal) receives the amount, the booking number and the trip name; it does not share card details with us. We keep booking dates and amounts for as long as accounting law requires. You can ask us to export or erase your personal data."
 msgstr ""
 
-#: src/Privacy/PersonalData.php:341
-msgid "When you book a trip we store your name, email address, phone number, the names of the travelers, your notes and your IP address, to run the booking and prevent fraud. When you send an enquiry we store your name, email, phone number and message. When you pay online, the payment provider (for example PayPal) receives the amount, the booking number and the trip name; it does not share card details with us. We keep booking dates and amounts for as long as accounting law requires. You can ask us to export or erase your personal data."
+#: src/Reports/Reports.php:229
+msgid "Other"
 msgstr ""
 
 #: src/Rest/AvailabilityController.php:59
@@ -2706,22 +2806,20 @@ msgstr ""
 msgid "Ask for at most %d days at a time."
 msgstr ""
 
-#: src/Rest/BookingController.php:48
+#: src/Rest/BookingController.php:53
 msgid "Staff only: price dates past their booking cut-off, as when entering a booking by hand."
 msgstr ""
 
-#: src/Rest/BookingController.php:112
+#: src/Rest/BookingController.php:117
 msgid "Key of the chosen pickup point."
 msgstr ""
 
-#: src/Rest/BookingController.php:118
+#: src/Rest/BookingController.php:123
 msgid "Language of the page the booking was made on, e.g. fr_FR. Emails use it."
 msgstr ""
 
-#: src/Rest/BookingController.php:391
-#: src/Rest/PaymentsController.php:143
-#: src/Rest/ReviewsController.php:135
-msgid "Too many requests. Wait a few minutes and try again."
+#: src/Rest/BookingController.php:233
+msgid "Too many coupon attempts. Wait a few minutes and try again."
 msgstr ""
 
 #: src/Rest/BookingsAdminController.php:287
@@ -2733,23 +2831,27 @@ msgstr ""
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: src/Rest/CustomerController.php:106
+#: src/Rest/CustomerController.php:107
 msgid "Log in to see your bookings."
 msgstr ""
 
-#: src/Rest/CustomerController.php:146
+#: src/Rest/CustomerController.php:156
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: src/Rest/CustomerController.php:162
 msgid "This booking can no longer be cancelled online. Please contact us."
 msgstr ""
 
-#: src/Rest/CustomerController.php:193
+#: src/Rest/CustomerController.php:209
 msgid "If the booking number and email match a booking, we have emailed a link to it. Check your inbox (and spam folder)."
 msgstr ""
 
-#: src/Rest/CustomerController.php:263
+#: src/Rest/CustomerController.php:290
 msgid "We could not find a booking with these details."
 msgstr ""
 
-#: src/Rest/CustomerController.php:270
+#: src/Rest/CustomerController.php:297
 msgid "Too many attempts. Wait a few minutes and try again."
 msgstr ""
 
@@ -2835,7 +2937,11 @@ msgstr ""
 msgid "Payment not found on this booking."
 msgstr ""
 
-#: src/Rest/ReportsController.php:74
+#: src/Rest/ReportsController.php:95
+msgid "Choose a date range of up to 45 days."
+msgstr ""
+
+#: src/Rest/ReportsController.php:123
 msgid "Choose a date range of up to two years."
 msgstr ""
 
@@ -2847,40 +2953,40 @@ msgstr ""
 msgid "Unknown importer."
 msgstr ""
 
-#: src/Reviews/Reviews.php:104
+#: src/Reviews/Reviews.php:110
 msgid "Write a review of 10 to 5000 characters."
 msgstr ""
 
-#: src/Reviews/Reviews.php:151
+#: src/Reviews/Reviews.php:157
 msgid "Your review could not be saved. Try again."
 msgstr ""
 
-#: src/Reviews/Reviews.php:157
+#: src/Reviews/Reviews.php:163
 msgid "Customer wrote a review."
 msgstr ""
 
-#: src/Reviews/Reviews.php:315
+#: src/Reviews/Reviews.php:321
 #: assets/build/settings.js:3
 msgid "Trip reviews"
 msgstr ""
 
-#: src/Reviews/Reviews.php:351
+#: src/Reviews/Reviews.php:357
 msgid "Verified booking"
 msgstr ""
 
-#: src/Reviews/Reviews.php:369
+#: src/Reviews/Reviews.php:375
 msgid "We could not find your booking for this trip."
 msgstr ""
 
-#: src/Reviews/Reviews.php:373
+#: src/Reviews/Reviews.php:379
 msgid "This booking cannot be reviewed (yet), or was already reviewed."
 msgstr ""
 
-#: src/Reviews/Reviews.php:387
+#: src/Reviews/Reviews.php:393
 msgid "Only travelers who booked this trip can review it, from the link in their booking."
 msgstr ""
 
-#: src/Reviews/Reviews.php:394
+#: src/Reviews/Reviews.php:400
 msgid "Enter your name and a valid email address."
 msgstr ""
 
@@ -3596,12 +3702,15 @@ msgstr ""
 
 #: templates/parts/departures.php:35
 #: assets/build/booking.js:2
+#: assets/build/calendar.js:3
+#: assets/build/calendar.js:6
 msgid "Full"
 msgstr ""
 
 #. translators: %d: seats left.
 #: templates/parts/departures.php:38
-#, php-format
+#: assets/build/calendar.js:4
+#, php-format,js-format
 msgid "%d seat left"
 msgid_plural "%d seats left"
 msgstr[0] ""
@@ -3698,7 +3807,7 @@ msgstr ""
 
 #: templates/parts/search-form.php:36
 #: templates/parts/search-form.php:49
-#: assets/build/bookings.js:1
+#: assets/build/bookings.js:2
 msgid "Any"
 msgstr ""
 
@@ -3791,7 +3900,7 @@ msgstr ""
 
 #: templates/voucher/voucher.php:115
 #: assets/build/account.js:3
-#: assets/build/bookings.js:4
+#: assets/build/bookings.js:5
 msgid "Balance"
 msgstr ""
 
@@ -3973,10 +4082,12 @@ msgid "This page (with a Trips block that follows the search form)"
 msgstr ""
 
 #: assets/build/booking.js:1
+#: assets/build/calendar.js:6
 msgid "Previous month"
 msgstr ""
 
 #: assets/build/booking.js:1
+#: assets/build/calendar.js:6
 msgid "Next month"
 msgstr ""
 
@@ -4017,7 +4128,8 @@ msgid "Only %d seats left on this date."
 msgstr ""
 
 #: assets/build/booking.js:5
-#: assets/build/bookings.js:1
+#: assets/build/bookings.js:2
+#: assets/build/dashboard.js:11
 msgid "Payment"
 msgstr ""
 
@@ -4026,6 +4138,7 @@ msgid "Continue to payment"
 msgstr ""
 
 #: assets/build/booking.js:5
+#: assets/build/bookings.js:5
 msgid "Confirm booking"
 msgstr ""
 
@@ -4056,12 +4169,12 @@ msgid "Your seats are held for %s."
 msgstr ""
 
 #: assets/build/booking.js:7
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "First name"
 msgstr ""
 
 #: assets/build/booking.js:7
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "Last name"
 msgstr ""
 
@@ -4204,7 +4317,7 @@ msgid "Sending…"
 msgstr ""
 
 #: assets/build/booking.js:17
-#: assets/build/bookings.js:6
+#: assets/build/bookings.js:9
 msgid "Send"
 msgstr ""
 
@@ -4242,52 +4355,11 @@ msgid "Have a question? Ask us"
 msgstr ""
 
 #: assets/build/bookings.js:1
+msgid "Departing this week"
+msgstr ""
+
+#: assets/build/bookings.js:1
 msgid "Could not load bookings."
-msgstr ""
-
-#: assets/build/bookings.js:1
-#: assets/build/bookings.js:9
-msgid "Add booking"
-msgstr ""
-
-#: assets/build/bookings.js:1
-#: assets/build/enquiries.js:2
-msgid "All"
-msgstr ""
-
-#: assets/build/bookings.js:1
-#: assets/build/enquiries.js:2
-msgid "Search"
-msgstr ""
-
-#: assets/build/bookings.js:1
-msgid "Booking number, name, email or phone"
-msgstr ""
-
-#: assets/build/bookings.js:1
-msgid "All trips"
-msgstr ""
-
-#: assets/build/bookings.js:1
-msgid "Departs from"
-msgstr ""
-
-#: assets/build/bookings.js:1
-msgid "Departs until"
-msgstr ""
-
-#: assets/build/bookings.js:1
-#: assets/build/bookings.js:4
-#: assets/build/bookings.js:9
-msgid "Departure"
-msgstr ""
-
-#: assets/build/bookings.js:1
-msgid "Booked"
-msgstr ""
-
-#: assets/build/bookings.js:1
-msgid "No bookings found."
 msgstr ""
 
 #. translators: %s: number of bookings.
@@ -4299,270 +4371,426 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/build/bookings.js:2
+#: assets/build/bookings.js:12
+msgid "Add booking"
+msgstr ""
+
+#: assets/build/bookings.js:2
+msgid "Views"
+msgstr ""
+
+#: assets/build/bookings.js:2
+#: assets/build/enquiries.js:2
+msgid "All"
+msgstr ""
+
+#: assets/build/bookings.js:2
+#: assets/build/enquiries.js:2
+msgid "Search"
+msgstr ""
+
+#: assets/build/bookings.js:2
+msgid "Booking number, name, email or phone"
+msgstr ""
+
+#: assets/build/bookings.js:2
+msgid "All trips"
+msgstr ""
+
+#: assets/build/bookings.js:2
+msgid "Departs from"
+msgstr ""
+
+#: assets/build/bookings.js:2
+msgid "Departs until"
+msgstr ""
+
+#: assets/build/bookings.js:2
+#: assets/build/bookings.js:5
+#: assets/build/bookings.js:12
+msgid "Departure"
+msgstr ""
+
+#: assets/build/bookings.js:2
+#: assets/build/bookings.js:4
+msgid "Booked"
+msgstr ""
+
+#: assets/build/bookings.js:2
+msgid "No bookings found."
+msgstr ""
+
+#. translators: 1: amount paid, 2: total.
+#: assets/build/bookings.js:3
+#: assets/build/bookings.js:6
+#, js-format
+msgid "%1$s of %2$s paid"
+msgstr ""
+
+#: assets/build/bookings.js:3
 msgid "Previous"
 msgstr ""
 
 #. translators: 1: current page, 2: number of pages.
-#: assets/build/bookings.js:3
+#: assets/build/bookings.js:4
 #, js-format
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: assets/build/bookings.js:3
+#: assets/build/bookings.js:4
 msgid "Next"
 msgstr ""
 
-#. translators: %s: booking number.
 #: assets/build/bookings.js:4
+msgid "Departed"
+msgstr ""
+
+#. translators: %s: booking number.
+#: assets/build/bookings.js:5
 #, js-format
 msgid "Booking %s"
 msgstr ""
 
-#: assets/build/bookings.js:4
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:5
+msgid "Booking confirmed."
+msgstr ""
+
+#: assets/build/bookings.js:5
+msgid "Progress of this booking"
+msgstr ""
+
+#: assets/build/bookings.js:5
+msgid "(done)"
+msgstr ""
+
+#: assets/build/bookings.js:5
+#: assets/build/bookings.js:12
 msgid "Coupon"
 msgstr ""
 
-#: assets/build/bookings.js:4
+#: assets/build/bookings.js:5
 #: assets/build/settings.js:3
 #: assets/build/setup.js:5
 msgid "Payments"
 msgstr ""
 
-#: assets/build/bookings.js:4
+#. translators: %d: percent.
 #: assets/build/bookings.js:7
+#, js-format
+msgid "%d%% paid"
+msgstr ""
+
+#: assets/build/bookings.js:7
+#: assets/build/bookings.js:10
 msgid "Record payment"
 msgstr ""
 
 #. translators: %s: payment method.
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 #, js-format
 msgid "Customer chose: %s"
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "No payments yet."
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "Method"
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "Amount"
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 #: assets/build/coupons.js:4
 #: assets/build/enquiries.js:2
 #: assets/build/trip-editor.js:7
 msgid "Actions"
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "Pending"
 msgstr ""
 
-#: assets/build/bookings.js:5
 #: assets/build/bookings.js:8
+#: assets/build/bookings.js:11
 msgid "Refund"
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "No completed payments."
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "History"
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "Add a note (staff only)"
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "Note added."
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "Add note"
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "Reason (optional, staff only)"
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "The customer is emailed about this change."
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "Status updated."
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "Update status"
 msgstr ""
 
-#: assets/build/bookings.js:5
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:8
+#: assets/build/bookings.js:12
 msgid "Customer"
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "View as the customer"
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "(lead)"
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "Send again"
 msgstr ""
 
-#: assets/build/bookings.js:5
+#: assets/build/bookings.js:8
 msgid "Choose an email"
 msgstr ""
 
 #. translators: %s: email name.
-#: assets/build/bookings.js:6
+#: assets/build/bookings.js:9
 #, js-format
 msgid "%s (to staff)"
 msgstr ""
 
-#: assets/build/bookings.js:6
+#: assets/build/bookings.js:9
 msgid "Email sent."
 msgstr ""
 
-#: assets/build/bookings.js:6
+#: assets/build/bookings.js:9
 msgid "Record a payment"
 msgstr ""
 
 #. translators: %s: currency code.
-#: assets/build/bookings.js:7
-#: assets/build/bookings.js:8
+#: assets/build/bookings.js:10
+#: assets/build/bookings.js:11
 #, js-format
 msgid "Amount (%s)"
 msgstr ""
 
-#: assets/build/bookings.js:7
+#: assets/build/bookings.js:10
 msgid "Received by"
 msgstr ""
 
-#: assets/build/bookings.js:7
+#: assets/build/bookings.js:10
 msgid "Other (cash, card terminal…)"
 msgstr ""
 
-#: assets/build/bookings.js:7
+#: assets/build/bookings.js:10
 msgid "Reference"
 msgstr ""
 
-#: assets/build/bookings.js:7
+#: assets/build/bookings.js:10
 msgid "Receipt or transfer reference, if any."
 msgstr ""
 
-#: assets/build/bookings.js:7
+#: assets/build/bookings.js:10
 msgid "Payment recorded."
 msgstr ""
 
-#: assets/build/bookings.js:7
+#: assets/build/bookings.js:10
 msgid "Refund a payment"
 msgstr ""
 
-#: assets/build/bookings.js:8
+#: assets/build/bookings.js:11
 msgid "Reason"
 msgstr ""
 
-#: assets/build/bookings.js:8
+#: assets/build/bookings.js:11
 msgid "How"
 msgstr ""
 
-#: assets/build/bookings.js:8
+#: assets/build/bookings.js:11
 msgid "Refund through the payment provider"
 msgstr ""
 
-#: assets/build/bookings.js:8
+#: assets/build/bookings.js:11
 msgid "Only record it (money returned another way)"
 msgstr ""
 
-#: assets/build/bookings.js:8
+#: assets/build/bookings.js:11
 msgid "Refund recorded."
 msgstr ""
 
-#: assets/build/bookings.js:8
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:11
+#: assets/build/bookings.js:12
 msgid "← All bookings"
 msgstr ""
 
-#: assets/build/bookings.js:8
+#: assets/build/bookings.js:11
 msgid "sold out"
 msgstr ""
 
-#: assets/build/bookings.js:8
+#: assets/build/bookings.js:11
 msgid "closed"
 msgstr ""
 
-#: assets/build/bookings.js:8
+#: assets/build/bookings.js:11
 msgid "past booking cut-off"
 msgstr ""
 
-#: assets/build/bookings.js:8
+#: assets/build/bookings.js:11
 msgid "open"
 msgstr ""
 
 #. translators: %d: seats left.
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 #, js-format
 msgid "%d seats left"
 msgstr ""
 
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "Add prices to a trip before entering bookings."
 msgstr ""
 
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "Trip and date"
 msgstr ""
 
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "Price option"
 msgstr ""
 
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "This trip has no departures in the next 12 months. Add dates in the trip’s Departures tab."
 msgstr ""
 
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "Choose a date"
 msgstr ""
 
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "Country code"
 msgstr ""
 
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "Two letters, e.g. GB"
 msgstr ""
 
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "Summary"
 msgstr ""
 
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "Choose a departure to see the price."
 msgstr ""
 
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "Email the customer"
 msgstr ""
 
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "Record any payment on the booking after saving it."
 msgstr ""
 
-#: assets/build/bookings.js:9
+#: assets/build/bookings.js:12
 msgid "Save booking"
+msgstr ""
+
+#. translators: 1: seats booked, 2: capacity.
+#. translators: 1: seats booked, 2: all seats.
+#: assets/build/calendar.js:2
+#: assets/build/calendar.js:6
+#, js-format
+msgid "%1$d of %2$d seats booked"
+msgstr ""
+
+#. translators: %d: travelers.
+#: assets/build/calendar.js:3
+#: assets/build/dashboard.js:12
+#: assets/build/dashboard.js:19
+#, js-format
+msgid "%d traveler"
+msgid_plural "%d travelers"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/build/calendar.js:4
+#: assets/build/enquiries.js:1
+#: assets/build/trip-editor.js:7
+msgid "Closed"
+msgstr ""
+
+#: assets/build/calendar.js:4
+#: assets/build/calendar.js:6
+#: assets/build/trip-editor.js:7
+msgid "Open"
+msgstr ""
+
+#. translators: %d: departures.
+#: assets/build/calendar.js:5
+#: assets/build/calendar.js:7
+#, js-format
+msgid "%d departure"
+msgid_plural "%d departures"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/build/calendar.js:6
+msgid "Today"
+msgstr ""
+
+#: assets/build/calendar.js:6
+msgid "Filling (80% or more)"
+msgstr ""
+
+#. translators: %d: more departures.
+#: assets/build/calendar.js:8
+#, js-format
+msgid "+%d more"
+msgstr ""
+
+#: assets/build/calendar.js:8
+msgid "No departures on this day."
+msgstr ""
+
+#. translators: %s: date.
+#: assets/build/calendar.js:9
+#, js-format
+msgid "until %s"
+msgstr ""
+
+#: assets/build/calendar.js:9
+msgid "Private"
+msgstr ""
+
+#. translators: %d: seats.
+#: assets/build/calendar.js:10
+#, js-format
+msgid "%d on hold"
+msgstr ""
+
+#: assets/build/calendar.js:10
+msgid "Edit dates"
 msgstr ""
 
 #: assets/build/coupons.js:1
@@ -4698,112 +4926,265 @@ msgid "Coupon saved."
 msgstr ""
 
 #: assets/build/dashboard.js:1
+msgid "Same as before"
+msgstr ""
+
+#. translators: %d: percent.
+#: assets/build/dashboard.js:2
+#, js-format
+msgid "Up %d%%"
+msgstr ""
+
+#. translators: %d: percent.
+#: assets/build/dashboard.js:3
+#, js-format
+msgid "Down %d%%"
+msgstr ""
+
+#: assets/build/dashboard.js:3
 msgid "No payments in this period."
 msgstr ""
 
-#: assets/build/dashboard.js:1
+#: assets/build/dashboard.js:3
 msgid "Money received over the period"
 msgstr ""
 
-#: assets/build/dashboard.js:1
-#: assets/build/dashboard.js:6
+#: assets/build/dashboard.js:3
+#: assets/build/dashboard.js:11
+#: assets/build/dashboard.js:12
 msgid "Money received"
 msgstr ""
 
-#: assets/build/dashboard.js:4
+#: assets/build/dashboard.js:3
+msgid "7 days"
+msgstr ""
+
+#: assets/build/dashboard.js:3
+msgid "30 days"
+msgstr ""
+
+#: assets/build/dashboard.js:3
+msgid "90 days"
+msgstr ""
+
+#: assets/build/dashboard.js:3
+msgid "12 months"
+msgstr ""
+
+#: assets/build/dashboard.js:3
 msgid "Period"
 msgstr ""
 
+#. translators: %s: period, such as "30 days".
 #: assets/build/dashboard.js:4
-msgid "Last 7 days"
+#, js-format
+msgid "Last %s"
 msgstr ""
 
-#: assets/build/dashboard.js:4
-msgid "Last 30 days"
-msgstr ""
-
-#: assets/build/dashboard.js:4
-msgid "Last 90 days"
-msgstr ""
-
-#: assets/build/dashboard.js:4
-msgid "Last 12 months"
-msgstr ""
-
-#: assets/build/dashboard.js:4
-#: assets/build/enquiries.js:2
-msgid "Received"
-msgstr ""
-
-#: assets/build/dashboard.js:4
-msgid "Payments minus refunds"
-msgstr ""
-
-#: assets/build/dashboard.js:4
-msgid "Booking value"
-msgstr ""
-
-#. translators: %s: average booking value.
+#. translators: %s: number of bookings.
 #: assets/build/dashboard.js:5
 #, js-format
-msgid "Average %s"
-msgstr ""
+msgid "Confirm %s booking"
+msgid_plural "Confirm %s bookings"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of bookings.
+#: assets/build/dashboard.js:6
+#, js-format
+msgid "Answer %s cancellation request"
+msgid_plural "Answer %s cancellation requests"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of bookings.
+#: assets/build/dashboard.js:7
+#, js-format
+msgid "Collect %s balance due this week"
+msgid_plural "Collect %s balances due this week"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of enquiries.
+#: assets/build/dashboard.js:8
+#, js-format
+msgid "Reply to %s enquiry"
+msgid_plural "Reply to %s enquiries"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %s: currency codes.
-#: assets/build/dashboard.js:6
+#: assets/build/dashboard.js:9
 #, js-format
 msgid "Payments in %s are not included in these totals."
 msgstr ""
 
-#: assets/build/dashboard.js:6
-msgid "Top trips"
-msgstr ""
-
-#: assets/build/dashboard.js:6
-msgid "No bookings in this period."
-msgstr ""
-
-#: assets/build/dashboard.js:6
-#: assets/build/trip-editor.js:16
-msgid "Value"
-msgstr ""
-
-#: assets/build/dashboard.js:6
-msgid "Next 14 days"
-msgstr ""
-
-#: assets/build/dashboard.js:6
-msgid "No departures with travelers."
-msgstr ""
-
-#. translators: 1: seats booked, 2: capacity.
-#: assets/build/dashboard.js:7
+#. translators: %s: first name.
+#: assets/build/dashboard.js:10
 #, js-format
-msgid "%1$d / %2$d seats"
+msgid "Hello %s"
 msgstr ""
 
-#. translators: %d: travelers.
-#: assets/build/dashboard.js:8
+#: assets/build/dashboard.js:10
+msgid "Hello"
+msgstr ""
+
+#. translators: %d: number of bookings.
+#: assets/build/dashboard.js:11
 #, js-format
-msgid "%d traveler"
-msgid_plural "%d travelers"
+msgid "%d booking is waiting"
+msgid_plural "%d bookings are waiting"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/build/dashboard.js:8
+#: assets/build/dashboard.js:11
+msgid "Nothing is waiting for you"
+msgstr ""
+
+#: assets/build/dashboard.js:11
+msgid "New bookings"
+msgstr ""
+
+#: assets/build/dashboard.js:11
+msgid "Bookings awaiting confirmation"
+msgstr ""
+
+#: assets/build/dashboard.js:11
 msgid "Latest bookings"
 msgstr ""
 
-#: assets/build/dashboard.js:8
+#: assets/build/dashboard.js:11
+msgid "All bookings"
+msgstr ""
+
+#: assets/build/dashboard.js:11
+msgid "Trip and departure"
+msgstr ""
+
+#: assets/build/dashboard.js:11
+msgid "Group"
+msgstr ""
+
+#. translators: 1: booking value, 2: average booking.
+#: assets/build/dashboard.js:13
+#, js-format
+msgid "Booked %1$s · average %2$s"
+msgstr ""
+
+#: assets/build/dashboard.js:13
+#: assets/build/dashboard.js:19
+msgid "See all"
+msgstr ""
+
+#: assets/build/dashboard.js:13
+msgid "(new)"
+msgstr ""
+
+#: assets/build/dashboard.js:13
+msgid "Bookings by trip type"
+msgstr ""
+
+#: assets/build/dashboard.js:13
+msgid "No bookings in this period."
+msgstr ""
+
+#: assets/build/dashboard.js:13
+msgid "Travelers by country"
+msgstr ""
+
+#: assets/build/dashboard.js:13
+msgid "No travelers with a country in this period."
+msgstr ""
+
+#: assets/build/dashboard.js:13
+msgid "Country"
+msgstr ""
+
+#: assets/build/dashboard.js:13
+msgid "Change"
+msgstr ""
+
+#: assets/build/dashboard.js:13
+#: assets/build/enquiries.js:1
+msgid "New"
+msgstr ""
+
+#: assets/build/dashboard.js:13
+msgid "Top trips"
+msgstr ""
+
+#. translators: 1: bookings, 2: travelers.
+#: assets/build/dashboard.js:14
+#, js-format
+msgid "%1$d bookings · %2$d travelers"
+msgstr ""
+
+#. translators: %d: percent.
+#: assets/build/dashboard.js:15
+#, js-format
+msgid "%d%% of the booked value"
+msgstr ""
+
+#: assets/build/dashboard.js:15
+msgid "Latest activity"
+msgstr ""
+
+#: assets/build/dashboard.js:15
+msgid "Nothing yet."
+msgstr ""
+
+#: assets/build/dashboard.js:15
 msgid "WPInterface Travel Pro"
 msgstr ""
 
-#: assets/build/dashboard.js:8
+#: assets/build/dashboard.js:15
 msgid "adds card payments with Stripe and other gateways, deposits and installments, tour extras, group discounts and branded invoices."
 msgstr ""
 
-#: assets/build/dashboard.js:8
+#: assets/build/dashboard.js:15
 msgid "Learn more"
+msgstr ""
+
+#: assets/build/dashboard.js:15
+msgid "Departures"
+msgstr ""
+
+#: assets/build/dashboard.js:15
+msgid "Open calendar"
+msgstr ""
+
+#. translators: 1: percent, 2: seats booked, 3: all seats.
+#: assets/build/dashboard.js:16
+#, js-format
+msgid "%1$d%% filled, next 30 days (%2$d of %3$d seats)"
+msgstr ""
+
+#. translators: %d: percent.
+#: assets/build/dashboard.js:17
+#, js-format
+msgid "%d%% of seats booked"
+msgstr ""
+
+#: assets/build/dashboard.js:17
+msgid "No departures with travelers in the next 14 days."
+msgstr ""
+
+#. translators: 1: seats booked, 2: capacity.
+#: assets/build/dashboard.js:18
+#, js-format
+msgid "%1$d of %2$d seats"
+msgstr ""
+
+#: assets/build/dashboard.js:19
+msgid "Needs you"
+msgstr ""
+
+#: assets/build/dashboard.js:19
+msgid "Nothing is waiting for you."
+msgstr ""
+
+#: assets/build/dashboard.js:19
+msgid "Balances due"
 msgstr ""
 
 #. translators: %s: email address.
@@ -4909,16 +5290,7 @@ msgid "Save emails"
 msgstr ""
 
 #: assets/build/enquiries.js:1
-msgid "New"
-msgstr ""
-
-#: assets/build/enquiries.js:1
 msgid "Replied"
-msgstr ""
-
-#: assets/build/enquiries.js:1
-#: assets/build/trip-editor.js:7
-msgid "Closed"
 msgstr ""
 
 #. translators: %s: trip name or site name.
@@ -4929,6 +5301,10 @@ msgstr ""
 
 #: assets/build/enquiries.js:2
 msgid "No enquiries."
+msgstr ""
+
+#: assets/build/enquiries.js:2
+msgid "Received"
 msgstr ""
 
 #: assets/build/enquiries.js:2
@@ -4989,6 +5365,10 @@ msgstr ""
 
 #: assets/build/settings.js:2
 msgid "Comma (0,50)"
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Settings sections"
 msgstr ""
 
 #: assets/build/settings.js:2
@@ -5157,6 +5537,18 @@ msgstr ""
 
 #: assets/build/settings.js:3
 msgid "Removes trips, bookings, payments and settings permanently when you delete the plugin. Leave off unless you are sure."
+msgstr ""
+
+#: assets/build/settings.js:3
+msgid "You have unsaved changes"
+msgstr ""
+
+#: assets/build/settings.js:3
+msgid "All changes saved"
+msgstr ""
+
+#: assets/build/settings.js:3
+msgid "Discard"
 msgstr ""
 
 #: assets/build/settings.js:3
@@ -5403,10 +5795,6 @@ msgstr ""
 
 #: assets/build/trip-editor.js:7
 msgid "Add traveler type"
-msgstr ""
-
-#: assets/build/trip-editor.js:7
-msgid "Open"
 msgstr ""
 
 #: assets/build/trip-editor.js:7
@@ -5881,6 +6269,10 @@ msgid "e.g. Max altitude"
 msgstr ""
 
 #: assets/build/trip-editor.js:16
+msgid "Value"
+msgstr ""
+
+#: assets/build/trip-editor.js:16
 msgid "e.g. 5,364 m"
 msgstr ""
 
@@ -5926,6 +6318,26 @@ msgstr ""
 
 #: assets/build/trip-editor.js:16
 msgid "Check on OpenStreetMap"
+msgstr ""
+
+#. translators: %d: percent.
+#: assets/build/trip-editor.js:17
+#, js-format
+msgid "Trip page %d%% complete"
+msgstr ""
+
+#. translators: %s: names of sections.
+#: assets/build/trip-editor.js:18
+#, js-format
+msgid "Still empty: %s"
+msgstr ""
+
+#: assets/build/trip-editor.js:18
+msgid "(has content)"
+msgstr ""
+
+#: assets/build/trip-editor.js:18
+msgid "(empty)"
 msgstr ""
 
 #: blocks/booking-form/block.json

@@ -168,7 +168,7 @@ class AdminRevampTest extends WP_UnitTestCase {
 		$html = (string) ob_get_clean();
 
 		$this->assertStringContainsString( 'aria-current="page"', $html );
-		$this->assertStringContainsString( 'wpit-frame__count', $html );
+		$this->assertStringContainsString( 'wpit-side__count', $html );
 		$this->assertStringNotContainsString( 'Secret', $html );
 		$this->assertStringNotContainsString( 'awaiting-mod', $html, 'Menu markup is not printed.' );
 	}

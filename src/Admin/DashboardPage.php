@@ -85,6 +85,8 @@ final class DashboardPage {
 				'symbol'       => Currencies::all()[ $code ]['symbol'] ?? $code,
 				'dateFormat'   => (string) get_option( 'date_format' ),
 				'today'        => current_time( 'Y-m-d' ),
+				'userName'     => (string) ( wp_get_current_user()->first_name ? wp_get_current_user()->first_name : wp_get_current_user()->display_name ),
+				'locale'       => str_replace( '_', '-', get_user_locale() ),
 				'bookingsUrl'  => BookingsPage::url(),
 				'calendarUrl'  => current_user_can( Capabilities::VIEW_BOOKINGS ) ? CalendarPage::url() : '',
 				'enquiriesUrl' => current_user_can( Capabilities::MANAGE_ENQUIRIES ) ? admin_url( 'edit.php?post_type=' . PostTypes::TRIP . '&page=wpitravel-enquiries' ) : '',

@@ -46,13 +46,18 @@ const row = ( url, title, note, kind ) =>
  * @param {string} query Typed text.
  */
 const sections = ( query ) =>
-	[ ...document.querySelectorAll( '.wpit-frame__tabs a' ) ]
+	[ ...document.querySelectorAll( '.wpit-side__nav a' ) ]
 		.filter( ( link ) =>
 			link.textContent.toLowerCase().includes( query.toLowerCase() )
 		)
 		.slice( 0, query ? 6 : 8 )
 		.map( ( link ) =>
-			row( link.href, link.firstChild.textContent.trim(), '', text.goTo )
+			row(
+				link.href,
+				link.querySelector( '.wpit-side__label' ).textContent.trim(),
+				'',
+				text.goTo
+			)
 		);
 
 const search = ( query, list, status ) => {

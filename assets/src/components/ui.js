@@ -78,21 +78,36 @@ export function Sparkline( { points } ) {
 		return null;
 	}
 
-	const width = 84;
-	const height = 30;
+	const width = 112;
+	const height = 40;
 	const max = Math.max( ...points );
 	const min = Math.min( ...points );
 	const xy = points.map( ( point, index ) => [
-		( index * width ) / ( points.length - 1 ),
-		height - 3 - ( ( point - min ) / ( max - min || 1 ) ) * ( height - 8 ),
+		2 + ( index * ( width - 4 ) ) / ( points.length - 1 ),
+		height - 4 - ( ( point - min ) / ( max - min || 1 ) ) * ( height - 8 ),
 	] );
-	const line = xy
-		.map(
-			( [ x, y ], index ) =>
-				`${ index ? 'L' : 'M' }${ x.toFixed( 1 ) } ${ y.toFixed( 1 ) }`
-		)
-		.join( ' ' );
-	const last = xy[ xy.length - 1 ];
+	// A smooth curve through the points (Catmull-Rom as Bézier segments).
+	const at = ( index ) =>
+		xy[ Math.max( 0, Math.min( xy.length - 1, index ) ) ];
+	const line = xy.reduce( ( path, [ x, y ], index ) => {
+		if ( ! index ) {
+			return `M${ x.toFixed( 1 ) } ${ y.toFixed( 1 ) }`;
+		}
+
+		const [ x0, y0 ] = at( index - 2 );
+		const [ x1, y1 ] = at( index - 1 );
+		const [ x3, y3 ] = at( index + 1 );
+		const c = [
+			x1 + ( x - x0 ) / 6,
+			y1 + ( y - y0 ) / 6,
+			x - ( x3 - x1 ) / 6,
+			y - ( y3 - y1 ) / 6,
+		].map( ( n ) => n.toFixed( 1 ) );
+
+		return `${ path } C${ c.join( ' ' ) } ${ x.toFixed( 1 ) } ${ y.toFixed(
+			1
+		) }`;
+	}, '' );
 
 	return (
 		<svg
@@ -104,22 +119,12 @@ export function Sparkline( { points } ) {
 			focusable="false"
 		>
 			<path
-				d={ `${ line } L${ width } ${ height } L0 ${ height }Z` }
-				fill="currentColor"
-				opacity="0.12"
-			/>
-			<path
 				d={ line }
 				fill="none"
 				stroke="currentColor"
-				strokeWidth="1.8"
+				strokeWidth="2.4"
+				strokeLinecap="round"
 				strokeLinejoin="round"
-			/>
-			<circle
-				cx={ last[ 0 ] - 1.5 }
-				cy={ last[ 1 ] }
-				r="2.6"
-				fill="currentColor"
 			/>
 		</svg>
 	);
@@ -159,18 +164,17 @@ export const change = ( now, before ) => {
 
 export function Stat( { label, value, delta, note, points } ) {
 	return (
-		<div className="wpit-card wpit-stat">
+		<div
+			className={ `wpit-card wpit-stat${
+				delta?.direction ? ` is-${ delta.direction }` : ''
+			}` }
+		>
 			<span className="wpit-stat__label">{ label }</span>
-			<span className="wpit-stat__row">
-				<span className="wpit-stat__value">{ value }</span>
-				<Sparkline points={ points } />
-			</span>
-			<span
-				className={ `wpit-stat__delta${
-					delta?.direction ? ` is-${ delta.direction }` : ''
-				}` }
-			>
-				{ delta && <b>{ delta.text }</b> } { note }
+			<Sparkline points={ points } />
+			<span className="wpit-stat__value">{ value }</span>
+			<span className="wpit-stat__delta">
+				<span>{ note }</span>
+				{ delta && <b>{ delta.text }</b> }
 			</span>
 		</div>
 	);

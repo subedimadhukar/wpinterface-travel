@@ -1,5 +1,8 @@
+// Parts are grouped by what they are; several style the same plain tags.
+/* stylelint-disable no-descending-specificity */
+
 .wpitravel-dashboard {
-	max-width: 1280px;
+	max-width: 1600px;
 
 	.components-notice {
 		margin: 0 0 16px;
@@ -53,4 +56,543 @@
 .wpitravel-chart__label {
 	fill: var(--wpit-muted);
 	font-size: 11px;
+}
+
+/* Two columns: the main well, and departures, tasks and balances. */
+.wpit-dash {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	align-items: start;
+	gap: 20px;
+}
+
+.wpit-dash__well {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 20px;
+	min-width: 0;
+	padding: 20px;
+	border: 1px solid rgba(255, 255, 255, 0.5);
+	border-radius: 24px;
+	background: rgba(255, 255, 255, 0.22);
+
+	> .wpit-grid {
+		margin: 0;
+	}
+}
+
+.wpit-dash__side {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 20px;
+	min-width: 0;
+}
+
+.wpit-dash__stats {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.wpit-grid.is-2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media screen and (max-width: 1500px) {
+
+	.wpit-dash__stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media screen and (max-width: 1520px) {
+
+	.wpit-dash {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.wpit-dash__side {
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	}
+}
+
+@media screen and (max-width: 900px) {
+
+	.wpit-grid.is-2 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media screen and (max-width: 600px) {
+
+	.wpit-dash__well {
+		padding: 10px;
+		border-radius: 18px;
+	}
+
+	.wpit-dash,
+	.wpit-dash__well,
+	.wpit-dash__side,
+	.wpit-dash__stats {
+		gap: 12px;
+	}
+
+	.wpit-dash__stats {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Greeting. */
+.wpit-hello {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding: 20px 22px 18px;
+
+	.wpit-side__avatar {
+		margin-bottom: auto;
+		background: #1677ff;
+	}
+
+	strong {
+		margin-top: 22px;
+		font-size: 18px;
+		font-weight: 650;
+		letter-spacing: -0.01em;
+	}
+
+	> span:last-child {
+		color: var(--wpit-muted);
+	}
+}
+
+/* Links in card heads. */
+.wpit-card__more {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	text-decoration: none;
+
+	.wpitravel-admin & {
+		color: var(--wpit-muted);
+	}
+
+	.wpitravel-admin &:hover {
+		color: var(--wpit-ink);
+	}
+
+	&::after {
+		width: 6px;
+		height: 6px;
+		transform: rotate(-45deg);
+		border-right: 1.5px solid currentcolor;
+		border-bottom: 1.5px solid currentcolor;
+		content: "";
+	}
+}
+
+.wpit-plus {
+	display: grid;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: var(--wpit-accent);
+	box-shadow: 0 6px 14px -6px rgba(22, 119, 255, 0.85);
+	font-size: 20px;
+	line-height: 1;
+	text-decoration: none;
+	place-items: center;
+
+	.wpitravel-admin &,
+	.wpitravel-admin &:hover {
+		color: #fff;
+	}
+}
+
+/* Tables inside cards. */
+.wpit-table-wrap {
+	overflow-x: auto;
+	padding: 4px 20px 8px;
+}
+
+.wpit-table {
+	width: 100%;
+	border-collapse: collapse;
+
+	th {
+		padding: 10px 8px;
+		border-bottom: 1px solid var(--wpit-line);
+		color: var(--wpit-muted);
+		font-weight: 500;
+		text-align: left;
+		white-space: nowrap;
+	}
+
+	td {
+		padding: 13px 8px;
+		border-bottom: 1px solid var(--wpit-line);
+		vertical-align: middle;
+		white-space: nowrap;
+	}
+
+	tr:last-child td {
+		border-bottom: 0;
+	}
+
+	// The trip name may wrap, so the row fits without scrolling.
+	td:nth-child(2) {
+		min-width: 150px;
+		white-space: normal;
+	}
+
+	small {
+		display: block;
+		color: var(--wpit-muted);
+		font-size: 12px;
+	}
+}
+
+.wpit-table__title {
+	font-weight: 600;
+	text-decoration: none;
+
+	.wpitravel-admin & {
+		color: var(--wpit-ink);
+	}
+
+	.wpitravel-admin &:hover {
+		color: var(--wpit-accent);
+	}
+}
+
+.wpit-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 5px 11px;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.7);
+	color: #3b4a60;
+	font-size: 12.5px;
+}
+
+.wpit-stack {
+	display: inline-flex;
+
+	.wpit-side__avatar {
+		width: 28px;
+		height: 28px;
+		border: 2px solid #eef6fd;
+		font-size: 10px;
+
+		+ .wpit-side__avatar {
+			margin-left: -8px;
+		}
+	}
+}
+
+.wpit-trend {
+	font-weight: 600;
+
+	&.is-up {
+		color: #22b35e;
+
+		&::before {
+			content: "↑ ";
+		}
+	}
+
+	&.is-down {
+		color: #ef4444;
+
+		&::before {
+			content: "↓ ";
+		}
+	}
+}
+
+/* Enquiries. */
+.wpit-messages {
+	margin: 0;
+	padding: 0 20px 6px;
+	list-style: none;
+
+	li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 2px 20px;
+		margin: 0;
+		padding: 12px 0;
+		border-bottom: 1px solid var(--wpit-line);
+
+		&:last-child {
+			border-bottom: 0;
+		}
+	}
+
+	strong {
+		font-weight: 600;
+	}
+
+	p {
+		overflow: hidden;
+		grid-column: 1;
+		margin: 0;
+		color: var(--wpit-muted);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+.wpit-messages__time {
+	display: flex;
+	grid-row: 1 / span 2;
+	grid-column: 2;
+	align-items: center;
+	align-self: center;
+	gap: 8px;
+	font-size: 13px;
+
+	&.is-new::after {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: #ef4444;
+		content: "";
+	}
+}
+
+/* Bookings by trip type. */
+.wpit-types {
+	display: grid;
+	grid-template-columns: minmax(120px, 1fr) minmax(0, 1.2fr);
+	align-items: center;
+	gap: 22px;
+}
+
+.wpit-types__chart {
+	position: relative;
+	height: 140px;
+	margin: 8px 0 4px;
+}
+
+.wpit-types__tick {
+	position: absolute;
+	right: 0;
+	left: 0;
+	padding-right: 4px;
+	border-top: 1px solid var(--wpit-line);
+	color: var(--wpit-faint);
+	font-size: 11px;
+	line-height: 0;
+}
+
+.wpit-types__bars {
+	position: absolute;
+	inset: 0 0 0 28px;
+	display: flex;
+	align-items: flex-end;
+	gap: 9px;
+
+	i {
+		width: 6px;
+		min-height: 2px;
+		border-radius: 4px;
+	}
+}
+
+.wpit-types__legend {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0;
+		color: var(--wpit-muted);
+
+		&::before {
+			flex: none;
+			width: 8px;
+			height: 8px;
+			border-radius: 50%;
+			background: var(--c);
+			content: "";
+		}
+	}
+
+	span {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	b {
+		margin-left: auto;
+		color: var(--wpit-ink);
+		font-weight: 600;
+	}
+}
+
+/* Departures as an agenda. */
+.wpit-fill {
+	display: grid;
+	gap: 6px;
+	margin: 0 0 14px;
+}
+
+.wpit-agenda {
+
+	h3 {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 4px 0 10px;
+		color: var(--wpit-muted);
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+
+		&::after {
+			flex: 1;
+			height: 1px;
+			background: var(--wpit-line);
+			content: "";
+		}
+
+		&.is-today {
+			color: var(--wpit-accent);
+		}
+	}
+}
+
+.wpit-agenda__slot {
+	display: grid;
+	grid-template-columns: 42px 4px minmax(0, 1fr);
+	gap: 12px;
+	margin-bottom: 14px;
+
+	&::before {
+		grid-row: 1;
+		grid-column: 2;
+		border-radius: 4px;
+		background: var(--wpit-accent);
+		content: "";
+	}
+
+	time {
+		grid-row: 1;
+		grid-column: 1;
+		color: var(--wpit-muted);
+		font-size: 13px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	> span {
+		grid-column: 3;
+		min-width: 0;
+	}
+
+	b {
+		display: block;
+		overflow: hidden;
+		font-size: 13px;
+		font-weight: 600;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	small {
+		color: var(--wpit-muted);
+		font-size: 12px;
+	}
+
+	&.is-ok::before {
+		background: #22c55e;
+	}
+
+	&.is-hot::before {
+		background: #f59e0b;
+	}
+
+	&.is-full::before {
+		background: #ef4444;
+	}
+}
+
+/* Tasks and balances. */
+.wpit-todo {
+	margin: 0;
+	padding: 4px 20px 10px;
+	list-style: none;
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0;
+		padding: 11px 0;
+		border-bottom: 1px solid var(--wpit-line);
+		font-size: 13px;
+		font-weight: 600;
+
+		&:last-child {
+			border-bottom: 0;
+		}
+
+		&::before {
+			flex: none;
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			background: var(--wpit-accent);
+			content: "";
+		}
+
+		&.is-warn::before {
+			background: #f59e0b;
+		}
+
+		&.is-bad::before {
+			background: #ef4444;
+		}
+	}
+
+	a {
+		overflow: hidden;
+		min-width: 0;
+		text-decoration: none;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+
+		.wpitravel-admin & {
+			color: var(--wpit-ink);
+		}
+
+		.wpitravel-admin &:hover {
+			color: var(--wpit-accent);
+		}
+	}
+
+	&.is-due li::before {
+		background: #f59e0b;
+	}
+
+	.wpit-num {
+		flex: none;
+		margin-left: auto;
+		text-align: right;
+
+		small {
+			display: block;
+			color: var(--wpit-muted);
+			font-size: 11px;
+			font-weight: 500;
+		}
+	}
 }

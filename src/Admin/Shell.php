@@ -8,6 +8,7 @@
 namespace WPInterface\Travel\Admin;
 
 use WPInterface\Travel\Content\PostTypes;
+use WPInterface\Travel\Enquiries\Enquiries;
 use WPInterface\Travel\Support\Capabilities;
 
 defined( 'ABSPATH' ) || exit;
@@ -32,6 +33,41 @@ final class Shell {
 	private const MAIN = array( 'wpitravel-dashboard', 'wpitravel-bookings', 'wpitravel-calendar', 'edit.php?post_type=wpitravel_trip', 'wpitravel-enquiries', 'wpitravelpro-reports', 'wpitravel-settings', 'wpitravel-pro' );
 
 	/**
+	 * SVG tags and attributes the menu icons use, for wp_kses().
+	 */
+	private const SVG = array(
+		'svg'    => array(
+			'class'           => true,
+			'width'           => true,
+			'height'          => true,
+			'viewbox'         => true,
+			'fill'            => true,
+			'stroke'          => true,
+			'stroke-width'    => true,
+			'stroke-linecap'  => true,
+			'stroke-linejoin' => true,
+			'aria-hidden'     => true,
+			'focusable'       => true,
+		),
+		'path'   => array(
+			'd'                => true,
+			'stroke-dasharray' => true,
+		),
+		'rect'   => array(
+			'x'      => true,
+			'y'      => true,
+			'width'  => true,
+			'height' => true,
+			'rx'     => true,
+		),
+		'circle' => array(
+			'cx' => true,
+			'cy' => true,
+			'r'  => true,
+		),
+	);
+
+	/**
 	 * Registers hooks.
 	 */
 	public function register(): void {
@@ -46,7 +82,13 @@ final class Shell {
 	public static function is_travel_screen(): bool {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 
-		if ( ! $screen || PostTypes::TRIP !== $screen->post_type || 'post' === $screen->base ) {
+		if ( ! $screen || 'post' === $screen->base ) {
+			return false;
+		}
+
+		// A Travel menu page opened as admin.php?page=… has no post type,
+		// so it is recognised by its slug in the Travel menu.
+		if ( PostTypes::TRIP !== $screen->post_type && ! self::in_menu() ) {
 			return false;
 		}
 
@@ -61,12 +103,43 @@ final class Shell {
 	}
 
 	/**
+	 * Whether the page being shown is one of the Travel menu's own pages.
+	 */
+	private static function in_menu(): bool {
+		global $submenu, $plugin_page;
+
+		if ( ! is_string( $plugin_page ) || '' === $plugin_page ) {
+			return false;
+		}
+
+		foreach ( (array) ( $submenu[ 'edit.php?post_type=' . PostTypes::TRIP ] ?? array() ) as $item ) {
+			if ( is_array( $item ) && isset( $item[2] ) && $plugin_page === $item[2] ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
 	 * Marks the body, so styles apply to these screens only.
 	 *
 	 * @param string $classes Classes.
 	 */
 	public function body_class( $classes ): string {
-		return self::is_travel_screen() ? $classes . ' wpitravel-admin ' : (string) $classes;
+		if ( ! self::is_travel_screen() ) {
+			return (string) $classes;
+		}
+
+		/**
+		 * Filters whether WordPress's admin menu folds to icons on Travel
+		 * screens, to give the Travel frame its room.
+		 *
+		 * @param bool $fold Whether to fold it.
+		 */
+		$fold = (bool) apply_filters( 'wpitravel_fold_admin_menu', true );
+
+		return $classes . ' wpitravel-admin' . ( $fold && false === strpos( (string) $classes, 'folded' ) ? ' folded' : '' ) . ' ';
 	}
 
 	/**
@@ -139,15 +212,113 @@ final class Shell {
 	}
 
 	/**
-	 * Prints the frame.
+	 * An icon for a menu item, picked by its slug.
+	 *
+	 * @param string $slug Menu slug.
+	 */
+	private static function icon( string $slug ): string {
+		$paths = array(
+			'dashboard'   => '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+			'bookings'    => '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',
+			'calendar'    => '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+			'trip'        => '<path d="M3 20l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/>',
+			'enquiries'   => '<path d="M4 5h16v11H9l-5 4z"/>',
+			'reports'     => '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+			'settings'    => '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+			'pro'         => '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+			'coupons'     => '<path d="M3 9V5h18v4a3 3 0 000 6v4H3v-4a3 3 0 000-6z"/><path d="M14 5v14" stroke-dasharray="2 2"/>',
+			'emails'      => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+			'destination' => '<path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+			'activity'    => '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+			'trip_type'   => '<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+			'announce'    => '<path d="M3 10v4h4l7 4V6L7 10z"/><path d="M18 9a4 4 0 010 6"/>',
+			'review'      => '<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',
+			'manifest'    => '<path d="M9 4h6v3H9z"/><path d="M6 6H5v15h14V6h-1"/><path d="M9 12h6M9 16h4"/>',
+		);
+		$keys  = array(
+			'dashboard'             => 'dashboard',
+			'calendar'              => 'calendar',
+			'enquiries'             => 'enquiries',
+			'manifest'              => 'manifest',
+			'traveler'              => 'manifest',
+			'bookings'              => 'bookings',
+			'report'                => 'reports',
+			'settings'              => 'settings',
+			'setup'                 => 'settings',
+			'-pro'                  => 'pro',
+			'coupon'                => 'coupons',
+			'email'                 => 'emails',
+			'wpitravel_destination' => 'destination',
+			'wpitravel_activity'    => 'activity',
+			'wpitravel_trip_type'   => 'trip_type',
+			'announce'              => 'announce',
+			'review'                => 'review',
+			'post_type='            => 'trip',
+		);
+		$path  = '<circle cx="12" cy="12" r="3.5"/>';
+
+		foreach ( $keys as $needle => $key ) {
+			if ( false !== strpos( $slug, $needle ) ) {
+				$path = $paths[ $key ];
+				break;
+			}
+		}
+
+		return '<svg class="wpit-side__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $path . '</svg>';
+	}
+
+	/**
+	 * One link of the side menu.
+	 *
+	 * @param array{slug: string, label: string, count: int, url: string, current: bool} $item Item.
+	 * @param bool                                                                       $sub  Whether it is a sub item.
+	 */
+	private static function link( array $item, bool $sub = false ): void {
+		$alert = in_array( $item['slug'], array( 'wpitravel-bookings' ), true );
+		?>
+		<a class="wpit-side__link<?php echo $sub ? ' is-sub' : ''; ?>" href="<?php echo esc_url( $item['url'] ); ?>" <?php echo $item['current'] ? 'aria-current="page"' : ''; ?>>
+			<?php
+			if ( ! $sub ) {
+				echo wp_kses( self::icon( $item['slug'] ), self::SVG );
+			}
+			?>
+			<span class="wpit-side__label"><?php echo esc_html( $item['label'] ); ?></span>
+			<?php if ( $item['count'] > 0 ) : ?>
+				<span class="wpit-side__count<?php echo $alert ? ' is-alert' : ''; ?>"><?php echo esc_html( number_format_i18n( $item['count'] ) ); ?></span>
+			<?php endif; ?>
+		</a>
+		<?php
+	}
+
+	/**
+	 * Letters for an avatar.
+	 *
+	 * @param string $name Name.
+	 */
+	private static function initials( string $name ): string {
+		$parts = preg_split( '/\s+/u', trim( $name ), -1, PREG_SPLIT_NO_EMPTY );
+		$parts = is_array( $parts ) ? $parts : array();
+		$out   = '';
+
+		foreach ( array_slice( $parts, 0, 2 ) as $part ) {
+			$out .= function_exists( 'mb_substr' ) ? mb_substr( $part, 0, 1 ) : substr( $part, 0, 1 );
+		}
+
+		return function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $out ) : strtoupper( $out );
+	}
+
+	/**
+	 * Prints the frame: a side menu, and a bar with search, "New booking",
+	 * what needs you and who is signed in.
 	 */
 	public function render(): void {
 		if ( ! self::is_travel_screen() ) {
 			return;
 		}
 
-		$main = array();
-		$more = array();
+		$main  = array();
+		$terms = array();
+		$more  = array();
 
 		foreach ( self::items() as $item ) {
 			$place = array_search( $item['slug'], self::MAIN, true );
@@ -157,7 +328,9 @@ final class Shell {
 				continue;
 			}
 
-			if ( false === $place ) {
+			if ( 0 === strpos( $item['slug'], 'edit-tags.php' ) ) {
+				$terms[] = $item;
+			} elseif ( false === $place ) {
 				$more[] = $item;
 			} else {
 				$main[ $place ] = $item;
@@ -173,51 +346,96 @@ final class Shell {
 		 */
 		$name     = (string) apply_filters( 'wpitravel_admin_brand', __( 'WPInterface Travel', 'wpinterface-travel' ) );
 		$can_book = current_user_can( Capabilities::MANAGE_BOOKINGS );
-		$in_more  = (bool) array_filter( $more, static fn( array $item ): bool => $item['current'] );
+		$user     = wp_get_current_user();
+		$roles    = wp_roles()->role_names;
+		$role     = $user->roles ? translate_user_role( (string) ( $roles[ $user->roles[0] ] ?? '' ) ) : '';
+		$waiting  = array_sum( array_column( $main, 'count' ) ) + array_sum( array_column( $more, 'count' ) );
+		$messages = current_user_can( Capabilities::MANAGE_ENQUIRIES ) ? ( new Enquiries() )->paginate( 'new', '', 1, 3 )['items'] : array();
+		$inbox    = admin_url( 'edit.php?post_type=' . PostTypes::TRIP . '&page=wpitravel-enquiries' );
+		$tones    = array( 'is-sun', 'is-rose', 'is-violet', 'is-sea', 'is-leaf' );
 		?>
 		<div class="wpit-frame">
-			<div class="wpit-frame__top">
-				<span class="wpit-frame__mark" aria-hidden="true">
-					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 18l6-10 4 6 2-3 6 7z"/><circle cx="17" cy="6" r="2"/></svg>
-				</span>
-				<span class="wpit-frame__name"><?php echo esc_html( $name ); ?></span>
-				<span class="wpit-frame__grow"></span>
+			<aside class="wpit-side" aria-label="<?php esc_attr_e( 'Travel sections', 'wpinterface-travel' ); ?>">
+				<a class="wpit-side__brand" href="<?php echo esc_url( DashboardPage::url() ); ?>">
+					<span class="wpit-side__mark" aria-hidden="true">
+						<svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><path d="M3 19l6-10 4 6 2.5-3.5L21 19z" fill="#fff"/><circle cx="17" cy="6.5" r="2.2" fill="#ffd166"/></svg>
+					</span>
+					<span><?php echo esc_html( $name ); ?></span>
+				</a>
+				<nav class="wpit-side__nav">
+					<p class="wpit-side__group"><?php esc_html_e( 'Main', 'wpinterface-travel' ); ?></p>
+					<?php
+					foreach ( $main as $item ) {
+						self::link( $item );
+
+						if ( 0 === strpos( $item['slug'], 'edit.php' ) && $terms ) {
+							echo '<div class="wpit-side__sub">';
+
+							foreach ( $terms as $term ) {
+								self::link( $term, true );
+							}
+
+							echo '</div>';
+						}
+					}
+					?>
+					<?php if ( $more ) : ?>
+						<p class="wpit-side__group"><?php esc_html_e( 'Manage', 'wpinterface-travel' ); ?></p>
+						<?php
+						foreach ( $more as $item ) {
+							self::link( $item );
+						}
+						?>
+					<?php endif; ?>
+				</nav>
+				<?php if ( $messages ) : ?>
+					<div class="wpit-side__people">
+						<p class="wpit-side__group"><?php esc_html_e( 'New enquiries', 'wpinterface-travel' ); ?></p>
+						<?php foreach ( $messages as $index => $message ) : ?>
+							<a class="wpit-side__link" href="<?php echo esc_url( $inbox ); ?>">
+								<span class="wpit-side__avatar <?php echo esc_attr( $tones[ $index % count( $tones ) ] ); ?>" aria-hidden="true"><?php echo esc_html( self::initials( (string) $message['name'] ) ); ?></span>
+								<span class="wpit-side__label"><?php echo esc_html( '' !== $message['name'] ? (string) $message['name'] : (string) $message['email'] ); ?></span>
+							</a>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+			</aside>
+			<div class="wpit-bar">
 				<?php if ( current_user_can( Capabilities::VIEW_BOOKINGS ) || current_user_can( 'edit_posts' ) ) : ?>
-					<button type="button" class="wpit-frame__search" data-wpit-search aria-haspopup="dialog">
-						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-						<span><?php esc_html_e( 'Search bookings and trips', 'wpinterface-travel' ); ?></span>
+					<button type="button" class="wpit-bar__search" data-wpit-search aria-haspopup="dialog">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+						<span><?php esc_html_e( 'Search bookings, trips and sections…', 'wpinterface-travel' ); ?></span>
 						<kbd aria-hidden="true">/</kbd>
 					</button>
 				<?php endif; ?>
 				<?php if ( $can_book ) : ?>
-					<a class="wpit-btn is-primary" href="<?php echo esc_url( BookingsPage::url( array( 'action' => 'new' ) ) ); ?>"><?php esc_html_e( 'New booking', 'wpinterface-travel' ); ?></a>
-				<?php endif; ?>
-			</div>
-			<nav class="wpit-frame__tabs" aria-label="<?php esc_attr_e( 'Travel sections', 'wpinterface-travel' ); ?>">
-				<?php foreach ( $main as $item ) : ?>
-					<a href="<?php echo esc_url( $item['url'] ); ?>" <?php echo $item['current'] ? 'aria-current="page"' : ''; ?>>
-						<?php echo esc_html( $item['label'] ); ?>
-						<?php if ( $item['count'] > 0 ) : ?>
-							<span class="wpit-frame__count"><?php echo esc_html( number_format_i18n( $item['count'] ) ); ?></span>
-						<?php endif; ?>
+					<a class="wpit-btn is-primary wpit-bar__new" href="<?php echo esc_url( BookingsPage::url( array( 'action' => 'new' ) ) ); ?>">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+						<span><?php esc_html_e( 'New booking', 'wpinterface-travel' ); ?></span>
 					</a>
-				<?php endforeach; ?>
-				<?php if ( $more ) : ?>
-					<details class="wpit-frame__more">
-						<summary <?php echo $in_more ? 'aria-current="page"' : ''; ?>><?php esc_html_e( 'More', 'wpinterface-travel' ); ?></summary>
-						<div class="wpit-frame__menu">
-							<?php foreach ( $more as $item ) : ?>
-								<a href="<?php echo esc_url( $item['url'] ); ?>" <?php echo $item['current'] ? 'aria-current="page"' : ''; ?>>
-									<?php echo esc_html( $item['label'] ); ?>
-									<?php if ( $item['count'] > 0 ) : ?>
-										<span class="wpit-frame__count"><?php echo esc_html( number_format_i18n( $item['count'] ) ); ?></span>
-									<?php endif; ?>
-								</a>
-							<?php endforeach; ?>
-						</div>
-					</details>
 				<?php endif; ?>
-			</nav>
+				<a class="wpit-bar__bell<?php echo $waiting > 0 ? ' has-dot' : ''; ?>" href="<?php echo esc_url( DashboardPage::url() ); ?>">
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg>
+					<span class="screen-reader-text">
+						<?php
+						echo esc_html(
+							sprintf(
+								/* translators: %s: number of things waiting. */
+								_n( '%s thing needs you', '%s things need you', $waiting, 'wpinterface-travel' ),
+								number_format_i18n( $waiting )
+							)
+						);
+						?>
+					</span>
+				</a>
+				<a class="wpit-bar__me" href="<?php echo esc_url( get_edit_profile_url() ); ?>">
+					<span class="wpit-bar__who">
+						<small><?php echo esc_html( $role ); ?></small>
+						<b><?php echo esc_html( $user->display_name ); ?></b>
+					</span>
+					<span class="wpit-side__avatar is-sun is-large" aria-hidden="true"><?php echo esc_html( self::initials( $user->display_name ) ); ?></span>
+				</a>
+			</div>
 		</div>
 		<?php
 	}

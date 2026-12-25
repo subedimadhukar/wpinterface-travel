@@ -195,6 +195,120 @@ final class Reports {
 	}
 
 	/**
+	 * Bookings of a range by trip type, and travelers by country with the
+	 * change against the period of the same length before it.
+	 *
+	 * @param string $from From (Y-m-d, site time).
+	 * @param string $to   To (Y-m-d, site time, inclusive).
+	 * @return array{by_type: list<array{name: string, bookings: int}>, by_country: list<array{country: string, pax: int, before: int}>}
+	 */
+	public static function mix( string $from, string $to ): array {
+		$trips = array();
+
+		foreach ( self::bookings( $from, $to ) as $row ) {
+			$trip           = (int) $row['trip_id'];
+			$trips[ $trip ] = ( $trips[ $trip ] ?? 0 ) + 1;
+		}
+
+		$types = array();
+		$named = array();
+
+		// One query fills the term cache for every trip.
+		update_object_term_cache( array_keys( $trips ), PostTypes::TRIP );
+
+		foreach ( array_keys( $trips ) as $trip ) {
+			$terms = get_the_terms( $trip, PostTypes::TRIP_TYPE );
+
+			// A trip with several types counts under its first one.
+			if ( is_array( $terms ) && $terms ) {
+				$named[ $trip ] = html_entity_decode( $terms[0]->name, ENT_QUOTES, 'UTF-8' );
+			}
+		}
+
+		foreach ( $trips as $trip => $count ) {
+			$name           = $named[ $trip ] ?? __( 'Other', 'wpinterface-travel' );
+			$types[ $name ] = ( $types[ $name ] ?? 0 ) + $count;
+		}
+
+		arsort( $types );
+
+		$by_type = array();
+
+		foreach ( array_slice( $types, 0, 5, true ) as $name => $count ) {
+			$by_type[] = array(
+				'name'     => (string) $name,
+				'bookings' => $count,
+			);
+		}
+
+		$days    = (int) round( ( strtotime( $to ) - strtotime( $from ) ) / DAY_IN_SECONDS ) + 1;
+		$prev_to = gmdate( 'Y-m-d', (int) strtotime( $from . ' -1 day' ) );
+		$prev    = gmdate( 'Y-m-d', (int) strtotime( $prev_to . ' -' . ( $days - 1 ) . ' days' ) );
+		$now     = self::countries( $from, $to );
+		$before  = self::countries( $prev, $prev_to );
+		$country = array();
+
+		foreach ( array_slice( $now, 0, 5, true ) as $code => $pax ) {
+			$country[] = array(
+				'country' => (string) $code,
+				'pax'     => $pax,
+				'before'  => $before[ $code ] ?? 0,
+			);
+		}
+
+		return array(
+			'by_type'    => $by_type,
+			'by_country' => $country,
+		);
+	}
+
+	/**
+	 * Open bookings with money still to pay, soonest departure first.
+	 *
+	 * @param int $limit Rows.
+	 * @return list<array<string, mixed>>
+	 */
+	public static function due( int $limit = 4 ): array {
+		global $wpdb;
+
+		$repository = new BookingRepository();
+		$ids        = (array) $wpdb->get_col( $wpdb->prepare( "SELECT id FROM %i WHERE status IN ('pending','confirmed') AND payment_status IN ('unpaid','partial') AND start_date >= %s ORDER BY start_date ASC, id ASC LIMIT %d", Schema::table( 'bookings' ), current_time( 'Y-m-d' ), $limit ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table.
+		$rows       = array();
+
+		foreach ( $ids as $id ) {
+			$booking = $repository->find( (int) $id );
+
+			if ( $booking ) {
+				$rows[] = BookingSearch::summary( $booking, $repository->customer( $booking ) );
+			}
+		}
+
+		return $rows;
+	}
+
+	/**
+	 * Travelers per customer country for bookings made in a range.
+	 *
+	 * @param string $from From (site date).
+	 * @param string $to   To (site date).
+	 * @return array<string, int> Country code => travelers, most first.
+	 */
+	private static function countries( string $from, string $to ): array {
+		global $wpdb;
+
+		list( $start, $end ) = self::utc_bounds( $from, $to );
+		$released            = BookingRepository::RELEASED_STATUSES;
+		$rows                = (array) $wpdb->get_results( $wpdb->prepare( "SELECT c.country, SUM(b.pax) AS pax FROM %i b INNER JOIN %i c ON c.id = b.customer_id WHERE b.created >= %s AND b.created < %s AND b.status NOT IN (%s, %s) AND c.country <> '' GROUP BY c.country ORDER BY pax DESC LIMIT 20", Schema::table( 'bookings' ), Schema::table( 'customers' ), $start, $end, $released[0], $released[1] ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom tables.
+		$out                 = array();
+
+		foreach ( $rows as $row ) {
+			$out[ (string) $row['country'] ] = (int) $row['pax'];
+		}
+
+		return $out;
+	}
+
+	/**
 	 * How full the departures of the next days are: seats booked out of
 	 * the seats of departures that have a limit.
 	 *

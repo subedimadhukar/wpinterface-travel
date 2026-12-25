@@ -123,18 +123,39 @@ final class ReportsController extends Controller {
 			return new WP_Error( 'wpitravel_invalid_range', __( 'Choose a date range of up to two years.', 'wpinterface-travel' ), array( 'status' => 400 ) );
 		}
 
-		$recent = current_user_can( Capabilities::VIEW_BOOKINGS ) ? BookingSearch::run( array( 'per_page' => 6 ) )['items'] : array();
+		$staff     = current_user_can( Capabilities::VIEW_BOOKINGS );
+		$recent    = $staff ? BookingSearch::run( array( 'per_page' => 6 ) )['items'] : array();
+		$enquiries = current_user_can( Capabilities::MANAGE_ENQUIRIES ) ? new Enquiries() : null;
 
 		return new WP_REST_Response(
 			Reports::summary( $from, $to ) + array(
 				'previous'  => Reports::previous( $from, $to ),
 				'fill'      => Reports::fill(),
 				'attention' => Reports::attention() + array(
-					'enquiries' => current_user_can( Capabilities::MANAGE_ENQUIRIES ) ? ( new Enquiries() )->count_new() : 0,
+					'enquiries' => $enquiries ? $enquiries->count_new() : 0,
 				),
+				'mix'       => Reports::mix( $from, $to ),
 				'upcoming'  => Reports::upcoming(),
-				'activity'  => current_user_can( Capabilities::VIEW_BOOKINGS ) ? Reports::activity() : array(),
+				'activity'  => $staff ? Reports::activity() : array(),
 				'recent'    => $recent,
+				'waiting'   => $staff ? BookingSearch::run(
+					array(
+						'status'   => 'pending',
+						'per_page' => 4,
+					)
+				)['items'] : array(),
+				'due'       => $staff ? Reports::due() : array(),
+				'messages'  => $enquiries ? array_map(
+					static fn( array $row ): array => array(
+						'id'      => $row['id'],
+						'name'    => $row['name'],
+						'message' => wp_html_excerpt( (string) $row['message'], 160, '…' ),
+						'trip'    => $row['trip_title'],
+						'status'  => $row['status'],
+						'created' => $row['created'],
+					),
+					$enquiries->paginate( '', '', 1, 3 )['items']
+				) : array(),
 			)
 		);
 	}

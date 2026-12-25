@@ -10,42 +10,52 @@
 /* stylelint-disable no-descending-specificity */
 
 .wpitravel-admin {
-	--wpit-ink: #14212b;
-	--wpit-muted: #5b6b78;
-	--wpit-page: #f3f5f7;
-	--wpit-card: #fff;
-	--wpit-line: #e1e6ea;
-	--wpit-line-strong: #c9d1d7;
-	--wpit-accent: #0f6a73;
-	--wpit-accent-ink: #0b535a;
-	--wpit-accent-tint: #e4f1f2;
-	--wpit-sun: #f2a33a;
-	--wpit-ok: #1c7a4e;
-	--wpit-ok-bg: #e4f3ea;
-	--wpit-warn: #8a5a00;
-	--wpit-warn-bg: #fbf0d9;
-	--wpit-bad: #b3261e;
-	--wpit-bad-bg: #fbe6e4;
-	--wpit-info: #2a5db0;
-	--wpit-info-bg: #e6eefb;
-	--wpit-mute-bg: #eef1f3;
-	--wpit-radius: 10px;
-	--wpit-shadow: 0 1px 2px rgba(20, 33, 43, 0.06), 0 1px 1px rgba(20, 33, 43, 0.04);
+	--wpit-ink: #0f1b2d;
+	--wpit-muted: #5d6b80;
+	--wpit-faint: #8794a8;
+	--wpit-page: rgba(255, 255, 255, 0.55);
+	--wpit-card: rgba(243, 249, 255, 0.74);
+	--wpit-solid: #f7fbff;
+	--wpit-edge: rgba(255, 255, 255, 0.8);
+	--wpit-line: rgba(15, 27, 45, 0.08);
+	--wpit-line-strong: rgba(15, 27, 45, 0.16);
+	--wpit-accent: #1677ff;
+	--wpit-accent-ink: #0b5ed7;
+	--wpit-accent-tint: rgba(22, 119, 255, 0.1);
+	--wpit-sun: #f59e0b;
+	--wpit-ok: #16a34a;
+	--wpit-ok-bg: rgba(34, 197, 94, 0.12);
+	--wpit-warn: #b45309;
+	--wpit-warn-bg: rgba(245, 158, 11, 0.14);
+	--wpit-bad: #dc2626;
+	--wpit-bad-bg: rgba(239, 68, 68, 0.12);
+	--wpit-info: #1677ff;
+	--wpit-info-bg: rgba(22, 119, 255, 0.1);
+	--wpit-mute-bg: rgba(15, 27, 45, 0.06);
+	--wpit-radius: 18px;
+	--wpit-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 30px -22px rgba(30, 90, 160, 0.55);
+	--wpit-menu: 160px;
 	// WordPress components (buttons, toggles, focus rings) follow the accent.
-	--wp-admin-theme-color: #0f6a73;
-	--wp-admin-theme-color--rgb: 15, 106, 115;
-	--wp-admin-theme-color-darker-10: #0b535a;
-	--wp-admin-theme-color-darker-10--rgb: 11, 83, 90;
-	--wp-admin-theme-color-darker-20: #083f45;
-	--wp-admin-theme-color-darker-20--rgb: 8, 63, 69;
-	--wp-components-color-accent: #0f6a73;
-	--wp-components-color-accent-darker-10: #0b535a;
-	--wp-components-color-accent-darker-20: #083f45;
+	--wp-admin-theme-color: #1677ff;
+	--wp-admin-theme-color--rgb: 22, 119, 255;
+	--wp-admin-theme-color-darker-10: #0b5ed7;
+	--wp-admin-theme-color-darker-10--rgb: 11, 94, 215;
+	--wp-admin-theme-color-darker-20: #0a4fb5;
+	--wp-admin-theme-color-darker-20--rgb: 10, 79, 181;
+	--wp-components-color-accent: #1677ff;
+	--wp-components-color-accent-darker-10: #0b5ed7;
+	--wp-components-color-accent-darker-20: #0a4fb5;
 
-	background: var(--wpit-page);
+	// A soft sky behind everything. No blur filters: over a smooth gradient
+	// they look the same and cost a repaint on every scroll.
+	background:
+		radial-gradient(1100px 600px at 0% 100%, rgba(91, 184, 240, 0.9), transparent 60%),
+		radial-gradient(900px 500px at 100% 0%, #e6f3fc, transparent 60%),
+		linear-gradient(160deg, #d9ecf8 0%, #c2e1f6 45%, #93cff3 100%);
+	background-attachment: fixed;
 
-	#wpcontent {
-		padding-left: 0;
+	#wpwrap {
+		background: none;
 	}
 
 	#wpbody-content > .wrap,
@@ -53,12 +63,12 @@
 	#wpbody-content > .updated,
 	#wpbody-content > .error,
 	#screen-meta-links {
-		margin-right: 20px;
-		margin-left: 20px;
+		margin-right: 26px;
+		margin-left: 26px;
 	}
 
 	#wpbody-content > .wrap {
-		margin-top: 16px;
+		margin-top: 20px;
 		color: var(--wpit-ink);
 	}
 
@@ -67,7 +77,7 @@
 	.wpit-head h1 {
 		padding: 0;
 		color: var(--wpit-ink);
-		font-size: 21px;
+		font-size: 22px;
 		font-weight: 650;
 		letter-spacing: -0.015em;
 		line-height: 1.3;
@@ -75,6 +85,8 @@
 
 	#wpfooter {
 		position: static;
+		margin-left: calc(var(--wpit-menu) + 24px);
+		color: var(--wpit-muted);
 	}
 
 	a {
@@ -96,9 +108,9 @@
 	// WordPress's own buttons and tables on these screens.
 	.wrap .page-title-action,
 	.wrap .button:not(.button-primary):not(.button-link) {
-		border-color: var(--wpit-line-strong);
-		border-radius: 8px;
-		background: #fff;
+		border-color: var(--wpit-edge);
+		border-radius: 10px;
+		background: rgba(255, 255, 255, 0.7);
 		color: var(--wpit-ink);
 		font-weight: 500;
 
@@ -110,7 +122,7 @@
 
 	.wrap .button-primary {
 		border-color: var(--wpit-accent);
-		border-radius: 8px;
+		border-radius: 10px;
 		background: var(--wpit-accent);
 
 		&:hover,
@@ -123,8 +135,9 @@
 	.wp-list-table,
 	.widefat {
 		overflow: hidden;
-		border-color: var(--wpit-line);
+		border-color: var(--wpit-edge);
 		border-radius: var(--wpit-radius);
+		background: var(--wpit-card);
 		box-shadow: var(--wpit-shadow);
 
 		thead th,
@@ -132,10 +145,10 @@
 		tfoot th,
 		tfoot td {
 			border-color: var(--wpit-line);
-			background: #fafbfc;
+			background: transparent;
 			color: var(--wpit-muted);
-			font-size: 12px;
-			font-weight: 600;
+			font-size: 12.5px;
+			font-weight: 500;
 		}
 
 		td,
@@ -143,8 +156,10 @@
 			color: var(--wpit-ink);
 		}
 
-		&.striped > tbody > :nth-child(odd) {
-			background: #fff;
+		&.striped > tbody > :nth-child(odd),
+		&.striped > tbody > :nth-child(even),
+		tbody tr {
+			background: transparent;
 		}
 
 		tbody tr + tr > * {
@@ -152,7 +167,7 @@
 		}
 
 		tbody tr:hover {
-			background: #f8fafb;
+			background: rgba(255, 255, 255, 0.5);
 		}
 	}
 
@@ -161,8 +176,9 @@
 	}
 
 	.components-card {
-		border: 1px solid var(--wpit-line);
+		border: 1px solid var(--wpit-edge);
 		border-radius: var(--wpit-radius);
+		background: var(--wpit-card);
 		box-shadow: var(--wpit-shadow);
 
 		> div:first-child {
@@ -174,93 +190,306 @@
 		border-color: var(--wpit-line);
 
 		h2 {
-			color: var(--wpit-ink);
-			font-size: 13.5px;
-			font-weight: 650;
+			color: var(--wpit-muted);
+			font-size: 12px;
+			font-weight: 600;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
 		}
 	}
 
 	.components-button.is-primary,
 	.components-button.is-secondary,
 	.components-button.is-tertiary {
-		border-radius: 8px;
+		border-radius: 10px;
+	}
+
+	.components-button.is-primary {
+		box-shadow: 0 8px 18px -10px rgba(22, 119, 255, 0.8);
+	}
+
+	.postbox,
+	.stuffbox {
+		border-color: var(--wpit-edge);
+		border-radius: 16px;
+		background: var(--wpit-card);
+		box-shadow: var(--wpit-shadow);
 	}
 }
 
-@media screen and (max-width: 782px) {
+/*
+ * The glass panel: WordPress's #wpcontent becomes one rounded panel with
+ * the side menu, the top bar and the page in a grid. The frame element
+ * (printed by PHP before #wpbody) is "display: contents", so its side menu
+ * and bar are grid items next to #wpbody.
+ */
+body.wpitravel-admin {
 
-	.wpitravel-admin {
+	&.folded {
+		--wpit-menu: 36px;
+	}
 
-		.auto-fold #wpcontent {
-			padding-left: 0;
-		}
+	#wpcontent {
+		display: grid;
+		grid-template-columns: 244px minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+		min-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - 44px);
+		margin: 20px 24px 0 calc(var(--wpit-menu) + 24px);
+		padding: 0;
+		border: 1px solid var(--wpit-edge);
+		border-radius: 28px;
+		background: rgba(255, 255, 255, 0.4);
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 30px 60px -30px rgba(30, 90, 160, 0.4);
+	}
 
-		#wpbody-content > .wrap,
-		#wpbody-content > .notice,
-		#screen-meta-links {
-			margin-right: 12px;
-			margin-left: 12px;
-		}
+	#wpbody {
+		grid-column: 2;
+		grid-row: 2;
+		min-width: 0;
+	}
+
+	// Anything another plugin prints at the top goes above the page.
+	#wpcontent > :not(.wpit-frame):not(#wpbody):not(#wpadminbar) {
+		grid-column: 2;
 	}
 }
 
-/* Header frame. */
+@media screen and (max-width: 960px) {
+
+	body.wpitravel-admin.auto-fold {
+		--wpit-menu: 36px;
+	}
+}
+
 .wpit-frame {
-	position: sticky;
-	z-index: 30;
-	top: var(--wp-admin--admin-bar--height, 32px);
-	padding: 12px 20px 0;
-	border-bottom: 1px solid var(--wpit-line);
-	background: var(--wpit-card);
+	display: contents;
 	color: var(--wpit-ink);
-	font-size: 13px;
+	font-size: 13.5px;
 }
 
-.wpit-frame__top {
+/* Side menu. */
+.wpit-side {
+	grid-column: 1;
+	grid-row: 1 / span 2;
+	padding: 24px 16px;
+	border-right: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.wpit-side__brand {
 	display: flex;
-	flex-wrap: wrap;
 	align-items: center;
-	gap: 10px 12px;
-}
-
-.wpit-frame__mark {
-	display: grid;
-	flex: none;
-	width: 34px;
-	height: 34px;
-	border-radius: 9px;
-	background: var(--wpit-accent);
-	color: #fff;
-	place-items: center;
-}
-
-.wpit-frame__name {
+	gap: 10px;
+	margin: 0 0 18px;
+	padding: 2px 10px 20px;
+	border-bottom: 1px solid var(--wpit-line);
+	color: var(--wpit-ink);
 	font-size: 15px;
 	font-weight: 650;
 	letter-spacing: -0.01em;
+	line-height: 1.25;
+	text-decoration: none;
+
+	.wpitravel-admin &:hover {
+		color: var(--wpit-ink);
+	}
 }
 
-.wpit-frame__grow {
-	flex: 1;
-	min-width: 4px;
+.wpit-side__mark {
+	display: grid;
+	flex: none;
+	width: 36px;
+	height: 36px;
+	border-radius: 11px;
+	background: linear-gradient(135deg, #3b8cff, #1677ff);
+	box-shadow: 0 8px 16px -8px rgba(22, 119, 255, 0.9);
+	place-items: center;
 }
 
-.wpit-frame__search {
+.wpit-side__group {
+	margin: 18px 12px 8px;
+	color: var(--wpit-faint);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.wpit-side__link {
 	display: flex;
 	align-items: center;
-	gap: 8px;
-	min-width: 240px;
-	min-height: 34px;
-	padding: 6px 10px;
-	border: 1px solid var(--wpit-line);
-	border-radius: 8px;
-	background: var(--wpit-page);
-	color: var(--wpit-muted);
+	gap: 12px;
+	margin: 2px 0;
+	padding: 9px 12px;
+	border-radius: 12px;
+	color: var(--wpit-ink);
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color 0.15s ease;
+
+	.wpitravel-admin & {
+		color: var(--wpit-ink);
+	}
+
+	.wpitravel-admin &:hover {
+		background: rgba(255, 255, 255, 0.5);
+		color: var(--wpit-ink);
+	}
+
+	.wpitravel-admin &:focus-visible {
+		border-radius: 12px;
+		outline-offset: 0;
+	}
+
+	&[aria-current="page"] {
+		background: rgba(255, 255, 255, 0.72);
+		box-shadow: inset 0 1px 0 #fff, 0 6px 16px -10px rgba(30, 90, 160, 0.5);
+		font-weight: 600;
+	}
+
+	&.is-sub {
+		padding: 7px 12px;
+		font-size: 13px;
+
+		.wpitravel-admin & {
+			color: var(--wpit-muted);
+		}
+
+		.wpitravel-admin &[aria-current="page"] {
+			color: var(--wpit-ink);
+		}
+	}
+}
+
+.wpit-side__icon {
+	flex: none;
+	color: #3b4a60;
+
+	[aria-current="page"] > & {
+		color: var(--wpit-accent);
+	}
+}
+
+.wpit-side__label {
+	overflow: hidden;
+	flex: 1;
+	min-width: 0;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.wpit-side__count {
+	display: grid;
+	flex: none;
+	min-width: 22px;
+	height: 22px;
+	padding: 0 7px;
+	border-radius: 7px;
+	background: var(--wpit-accent-tint);
+	color: var(--wpit-accent);
+	font-size: 12px;
+	font-weight: 600;
+	box-sizing: border-box;
+	place-items: center;
+
+	&.is-alert {
+		background: #ef4444;
+		color: #fff;
+	}
+}
+
+.wpit-side__sub {
+	margin: 2px 0 8px 21px;
+	padding-left: 12px;
+	border-left: 1px solid rgba(15, 27, 45, 0.12);
+}
+
+.wpit-side__people {
+	margin-top: 18px;
+	padding-top: 6px;
+	border-top: 1px solid var(--wpit-line);
+}
+
+.wpit-side__avatar {
+	position: relative;
+	display: grid;
+	flex: none;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: #6366f1;
+	color: #fff;
+	font-size: 10.5px;
+	font-weight: 700;
+	place-items: center;
+
+	&.is-sun {
+		background: linear-gradient(135deg, #f59e0b, #ef4444);
+	}
+
+	&.is-rose {
+		background: #ec4899;
+	}
+
+	&.is-violet {
+		background: #8b5cf6;
+	}
+
+	&.is-sea {
+		background: #0ea5e9;
+	}
+
+	&.is-leaf {
+		background: #22c55e;
+	}
+
+	&.is-large {
+		width: 40px;
+		height: 40px;
+		font-size: 14px;
+	}
+}
+
+/* Top bar. */
+.wpit-bar {
+	display: flex;
+	grid-column: 2;
+	grid-row: 1;
+	align-items: center;
+	gap: 16px;
+	min-width: 0;
+	padding: 22px 26px 0;
+}
+
+.wpit-bar__search {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+	height: 48px;
+	padding: 0 16px 0 18px;
+	border: 1px solid var(--wpit-edge);
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.6);
+	color: var(--wpit-faint);
 	font: inherit;
+	text-align: left;
 	cursor: pointer;
+	transition: background-color 0.15s ease;
+
+	svg {
+		flex: none;
+		color: #3b4a60;
+	}
+
+	span {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
 
 	&:hover {
-		border-color: var(--wpit-line-strong);
+		background: rgba(255, 255, 255, 0.8);
 	}
 
 	&:focus-visible {
@@ -270,133 +499,136 @@
 
 	kbd {
 		margin-left: auto;
-		padding: 0 6px;
-		border: 1px solid var(--wpit-line);
-		border-radius: 4px;
-		background: #fff;
+		padding: 4px 8px;
+		border-radius: 6px;
+		background: rgba(255, 255, 255, 0.85);
+		color: var(--wpit-muted);
 		font: inherit;
 		font-size: 11px;
+		font-weight: 600;
 	}
 }
 
-.wpit-frame__tabs {
-	display: flex;
-	gap: 2px;
-	margin-top: 10px;
+.wpit-bar__new {
 
-	> a,
-	summary {
-		display: flex;
-		align-items: center;
-		gap: 6px;
-		padding: 9px 12px 10px;
-		border-bottom: 2px solid transparent;
-		color: var(--wpit-muted);
-		font-weight: 550;
-		text-decoration: none;
-		white-space: nowrap;
-		cursor: pointer;
-
-		&:hover {
-			color: var(--wpit-ink);
-		}
-
-		&:focus-visible {
-			border-radius: 4px;
-			outline: 2px solid var(--wpit-accent);
-			outline-offset: -2px;
-			box-shadow: none;
-		}
-
-		&[aria-current="page"] {
-			border-bottom-color: var(--wpit-accent);
-			color: var(--wpit-ink);
-		}
-	}
-
-	summary {
-		list-style: none;
-
-		&::-webkit-details-marker {
-			display: none;
-		}
-
-		&::after {
-			width: 6px;
-			height: 6px;
-			margin: -3px 0 0 2px;
-			transform: rotate(45deg);
-			border-right: 1.5px solid currentcolor;
-			border-bottom: 1.5px solid currentcolor;
-			content: "";
-		}
+	&.wpit-btn {
+		min-height: 44px;
+		padding: 0 18px;
+		border-radius: 13px;
 	}
 }
 
-.wpit-frame__count {
-	padding: 0 6px;
-	border-radius: 9px;
-	background: var(--wpit-accent-tint);
-	color: var(--wpit-accent-ink);
-	font-size: 11px;
-	font-weight: 600;
-	line-height: 17px;
-}
-
-.wpit-frame__more {
+.wpit-bar__bell {
 	position: relative;
-}
-
-.wpit-frame__menu {
-	position: absolute;
-	z-index: 5;
-	top: 100%;
-	right: 0;
 	display: grid;
-	min-width: 200px;
-	padding: 6px;
-	border: 1px solid var(--wpit-line);
-	border-radius: var(--wpit-radius);
-	background: #fff;
-	box-shadow: 0 8px 24px rgba(20, 33, 43, 0.14);
+	flex: none;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	place-items: center;
 
-	a {
-		display: flex;
-		justify-content: space-between;
-		gap: 8px;
-		padding: 7px 10px;
-		border-radius: 6px;
+	.wpitravel-admin & {
+		color: #3b4a60;
+	}
+
+	.wpitravel-admin &:hover {
+		background: rgba(255, 255, 255, 0.5);
 		color: var(--wpit-ink);
-		text-decoration: none;
+	}
 
-		&:hover,
-		&[aria-current="page"] {
-			background: var(--wpit-accent-tint);
-			color: var(--wpit-accent-ink);
-		}
+	&.has-dot::after {
+		position: absolute;
+		top: 8px;
+		right: 9px;
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: #ef4444;
+		content: "";
 	}
 }
 
+.wpit-bar__me {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 12px;
+	text-decoration: none;
+
+	.wpitravel-admin &,
+	.wpitravel-admin &:hover {
+		color: var(--wpit-ink);
+	}
+}
+
+.wpit-bar__who {
+	text-align: right;
+
+	small {
+		display: block;
+		color: var(--wpit-faint);
+		font-size: 10px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	b {
+		font-weight: 600;
+	}
+}
+
+@media screen and (max-width: 1180px) {
+
+	.wpit-bar__who {
+		display: none;
+	}
+}
+
+// Tablets and phones: one column. The side menu turns into a row of
+// sections that scrolls sideways.
 @media screen and (max-width: 782px) {
 
-	.wpit-frame {
-		top: var(--wp-admin--admin-bar--height, 46px);
-		padding: 10px 12px 0;
-	}
+	body.wpitravel-admin {
 
-	// The mobile admin bar is not fixed below 600px.
-	.wpit-frame__search {
-		flex: 1 1 100%;
-		order: 5;
-		min-width: 0;
+		#wpcontent {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto auto 1fr;
+			min-height: 0;
+			margin: 12px 10px 0;
+			border-radius: 20px;
+		}
 
-		kbd {
-			display: none;
+		#wpbody {
+			grid-column: 1;
+			grid-row: 3;
+		}
+
+		#wpcontent > :not(.wpit-frame):not(#wpbody):not(#wpadminbar) {
+			grid-column: 1;
+		}
+
+		#wpfooter {
+			margin-left: 10px;
+		}
+
+		#wpbody-content > .wrap,
+		#wpbody-content > .notice,
+		#screen-meta-links {
+			margin-right: 12px;
+			margin-left: 12px;
 		}
 	}
 
-	.wpit-frame__tabs {
+	.wpit-side {
+		grid-row: 1;
+		display: flex;
 		overflow-x: auto;
+		align-items: center;
+		gap: 4px;
+		padding: 10px;
+		border-right: 0;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.6);
 		scrollbar-width: none;
 
 		&::-webkit-scrollbar {
@@ -404,37 +636,81 @@
 		}
 	}
 
-	// A menu cannot hang out of a scrolling row: on phones "More" opens in place.
-	.wpit-frame__more[open] {
-		display: flex;
-	}
-
-	.wpit-frame__menu {
-		position: static;
-		display: flex;
+	.wpit-side__brand {
+		margin: 0 6px 0 0;
 		padding: 0;
 		border: 0;
-		box-shadow: none;
 
-		a {
-			padding: 9px 12px 10px;
-			color: var(--wpit-muted);
-			white-space: nowrap;
+		> span:last-child {
+			display: none;
 		}
+	}
+
+	.wpit-side__nav {
+		display: flex;
+		gap: 4px;
+	}
+
+	.wpit-side__group,
+	.wpit-side__people,
+	.wpit-side__sub {
+		display: none;
+	}
+
+	.wpit-side__link {
+		margin: 0;
+		white-space: nowrap;
+	}
+
+	.wpit-side__label {
+		overflow: visible;
+	}
+
+	.wpit-bar {
+		grid-column: 1;
+		grid-row: 2;
+		flex-wrap: wrap;
+		gap: 10px;
+		padding: 12px 12px 0;
+	}
+
+	.wpit-bar__search {
+		flex: 1 1 100%;
+		order: 5;
+		height: 44px;
+
+		kbd {
+			display: none;
+		}
+	}
+
+	.wpit-bar__new {
+		margin-right: auto;
 	}
 }
 
-// Below 600px WordPress stops fixing its toolbar and pads #wpbody instead
-// of the page, so the frame (which comes before #wpbody) takes that space.
+// Below 600px WordPress stops fixing its toolbar: it sits at the top of
+// #wpcontent (which WordPress positions on phones) and pads #wpbody
+// instead. The panel starts before #wpbody, so it takes that space itself
+// and runs edge to edge under the toolbar.
 @media screen and (max-width: 600px) {
 
-	.wpit-frame {
-		position: static;
-		margin-top: 46px;
-	}
+	body.wpitravel-admin {
 
-	.wpitravel-admin #wpbody {
-		padding-top: 0;
+		#wpcontent {
+			margin: 0;
+			padding-top: 46px;
+			border-width: 0 0 1px;
+			border-radius: 0 0 20px 20px;
+		}
+
+		#wpfooter {
+			margin-left: 0;
+		}
+
+		#wpbody {
+			padding-top: 0;
+		}
 	}
 }
 
@@ -446,8 +722,8 @@
 	min-height: 34px;
 	padding: 6px 12px;
 	border: 1px solid var(--wpit-line-strong);
-	border-radius: 8px;
-	background: #fff;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.7);
 	color: var(--wpit-ink);
 	font: inherit;
 	font-weight: 550;
@@ -561,7 +837,7 @@
 }
 
 .wpit-card {
-	border: 1px solid var(--wpit-line);
+	border: 1px solid var(--wpit-edge);
 	border-radius: var(--wpit-radius);
 	background: var(--wpit-card);
 	box-shadow: var(--wpit-shadow);
@@ -573,14 +849,16 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px;
-	padding: 12px 16px;
-	border-bottom: 1px solid var(--wpit-line);
+	padding: 18px 20px 6px;
 
 	h2,
 	.wpitravel-admin & h2 {
 		margin: 0;
-		font-size: 13.5px;
-		font-weight: 650;
+		color: var(--wpit-muted);
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
 	}
 
 	> :last-child:not(:first-child) {
@@ -589,7 +867,7 @@
 }
 
 .wpit-card__body {
-	padding: 14px 16px;
+	padding: 14px 20px 18px;
 }
 
 .wpit-muted {
@@ -601,105 +879,116 @@
 	font-variant-numeric: tabular-nums;
 }
 
-/* Stat tile. */
+/* Stat tile: label, a trend line top right, the number, then the change. */
 .wpit-stat {
+	position: relative;
 	display: grid;
-	gap: 2px;
-	padding: 14px 16px 12px;
+	align-content: start;
+	gap: 4px;
+	padding: 20px 22px 18px;
 }
 
 .wpit-stat__label {
+	padding-right: 120px;
 	color: var(--wpit-muted);
 	font-size: 12px;
-}
-
-.wpit-stat__row {
-	display: flex;
-	align-items: flex-end;
-	justify-content: space-between;
-	gap: 8px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
 }
 
 .wpit-stat__value {
-	font-size: 25px;
-	font-weight: 650;
+	margin-top: 26px;
+	font-size: 30px;
+	font-weight: 600;
 	font-variant-numeric: tabular-nums;
 	letter-spacing: -0.02em;
-	line-height: 1.2;
+	line-height: 1.15;
 }
 
 .wpit-stat__delta {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
 	color: var(--wpit-muted);
-	font-size: 12px;
+	font-size: 13px;
 
 	b {
+		flex: none;
 		font-weight: 600;
 	}
 
-	&.is-up b {
-		color: var(--wpit-ok);
+	.is-up & b {
+		color: #22b35e;
 	}
 
-	&.is-down b {
-		color: var(--wpit-bad);
+	.is-down & b {
+		color: #ef4444;
 	}
 }
 
 .wpit-spark {
-	flex: none;
+	position: absolute;
+	top: 18px;
+	right: 20px;
 	color: var(--wpit-accent);
+
+	.is-up > & {
+		color: #22c55e;
+	}
+
+	.is-down > & {
+		color: #ef4444;
+	}
 }
 
 @media screen and (max-width: 420px) {
 
 	.wpit-stat__value {
-		font-size: 21px;
+		font-size: 24px;
 	}
 
 	.wpit-spark {
 		display: none;
 	}
+
+	.wpit-stat__label {
+		padding-right: 0;
+	}
 }
 
 /* Pills: state in words and colour. */
+// Outlined, like a tag on glass.
 .wpit-pill {
 	display: inline-flex;
 	align-items: center;
-	gap: 5px;
-	padding: 0 9px;
-	border-radius: 99px;
-	background: var(--wpit-mute-bg);
+	padding: 2px 10px;
+	border: 1.5px solid rgba(93, 107, 128, 0.45);
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.55);
 	color: var(--wpit-muted);
-	font-size: 11.5px;
+	font-size: 12px;
 	font-weight: 600;
-	line-height: 21px;
+	line-height: 19px;
 	white-space: nowrap;
 
-	&::before {
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background: currentcolor;
-		content: "";
-	}
-
 	&.is-ok {
-		background: var(--wpit-ok-bg);
+		border-color: #4ade80;
 		color: var(--wpit-ok);
 	}
 
 	&.is-warn {
-		background: var(--wpit-warn-bg);
+		border-color: #fbbf24;
 		color: var(--wpit-warn);
 	}
 
 	&.is-bad {
-		background: var(--wpit-bad-bg);
+		border-color: #f87171;
 		color: var(--wpit-bad);
 	}
 
 	&.is-info {
-		background: var(--wpit-info-bg);
+		border-color: #60a5fa;
 		color: var(--wpit-info);
 	}
 }
@@ -711,7 +1000,7 @@
 	min-width: 44px;
 	height: 6px;
 	border-radius: 3px;
-	background: #e8ecef;
+	background: rgba(15, 27, 45, 0.08);
 
 	> span {
 		display: block;
@@ -740,7 +1029,7 @@
 		align-items: center;
 		gap: 10px;
 		margin: 0;
-		padding: 10px 16px;
+		padding: 12px 20px;
 		border-top: 1px solid var(--wpit-line);
 
 		&:first-child {
@@ -807,8 +1096,8 @@
 	flex: none;
 	width: 42px;
 	padding: 3px 0 4px;
-	border-radius: 8px;
-	background: var(--wpit-page);
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.7);
 	line-height: 1.15;
 	text-align: center;
 
@@ -826,11 +1115,11 @@
 	}
 
 	&.is-today {
-		background: var(--wpit-sun);
-		color: #3b2500;
+		background: var(--wpit-accent);
+		color: #fff;
 
 		small {
-			color: #3b2500;
+			color: rgba(255, 255, 255, 0.85);
 		}
 	}
 }
@@ -845,11 +1134,11 @@
 }
 
 .wpit-chip {
-	min-height: 30px;
-	padding: 3px 11px;
-	border: 1px solid var(--wpit-line);
-	border-radius: 99px;
-	background: #fff;
+	min-height: 32px;
+	padding: 3px 13px;
+	border: 1px solid var(--wpit-edge);
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.55);
 	color: var(--wpit-muted);
 	font: inherit;
 	font-weight: 550;
@@ -866,8 +1155,9 @@
 	}
 
 	&[aria-pressed="true"] {
-		border-color: var(--wpit-ink);
-		background: var(--wpit-ink);
+		border-color: var(--wpit-accent);
+		background: var(--wpit-accent);
+		box-shadow: 0 6px 14px -8px rgba(22, 119, 255, 0.9);
 		color: #fff;
 	}
 
@@ -880,14 +1170,16 @@
 
 .wpit-seg {
 	display: inline-flex;
-	overflow: hidden;
-	border: 1px solid var(--wpit-line);
-	border-radius: 8px;
-	background: #fff;
+	gap: 2px;
+	padding: 3px;
+	border: 1px solid var(--wpit-edge);
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.45);
 
 	button {
 		min-height: 32px;
-		padding: 5px 11px;
+		padding: 5px 12px;
+		border-radius: 9px;
 		border: 0;
 		background: none;
 		color: var(--wpit-muted);
@@ -901,8 +1193,9 @@
 		}
 
 		&[aria-pressed="true"] {
-			background: var(--wpit-accent-tint);
-			color: var(--wpit-accent-ink);
+			background: rgba(255, 255, 255, 0.9);
+			box-shadow: 0 4px 10px -6px rgba(30, 90, 160, 0.6);
+			color: var(--wpit-ink);
 		}
 	}
 }
@@ -1016,12 +1309,16 @@
 	margin-top: 12vh;
 	padding: 0;
 	border: 0;
-	border-radius: 12px;
-	box-shadow: 0 20px 60px rgba(20, 33, 43, 0.35);
-	color: #14212b;
+	border: 1px solid rgba(255, 255, 255, 0.8);
+	border-radius: 20px;
+	background: rgba(246, 251, 255, 0.92);
+	box-shadow: 0 30px 80px -20px rgba(15, 50, 100, 0.45);
+	color: #0f1b2d;
 
 	&::backdrop {
-		background: rgba(20, 33, 43, 0.45);
+		background: rgba(30, 70, 120, 0.28);
+		-webkit-backdrop-filter: blur(6px);
+		backdrop-filter: blur(6px);
 	}
 
 	input[type="search"] {
@@ -1030,8 +1327,9 @@
 		margin: 0;
 		padding: 12px 16px;
 		border: 0;
-		border-bottom: 1px solid #e1e6ea;
+		border-bottom: 1px solid rgba(15, 27, 45, 0.08);
 		border-radius: 0;
+		background: transparent;
 		font-size: 15px;
 		box-shadow: none;
 	}
@@ -1057,7 +1355,7 @@
 
 		&:hover,
 		&:focus {
-			background: #e4f1f2;
+			background: rgba(22, 119, 255, 0.1);
 			outline: none;
 			box-shadow: none;
 		}
