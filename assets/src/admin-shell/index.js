@@ -236,3 +236,23 @@ if ( document.readyState === 'loading' ) {
 } else {
 	init();
 }
+
+// The phone sheet is a native popover. Browsers without popovers (Safari
+// before 17) get the same open and close from these few lines.
+const sheet = document.getElementById( 'wpit-sheet' );
+
+if (
+	sheet &&
+	! Object.prototype.hasOwnProperty.call(
+		window.HTMLElement.prototype,
+		'popover'
+	)
+) {
+	sheet.hidden = true;
+	document.querySelectorAll( '[data-wpit-sheet]' ).forEach( ( button ) =>
+		button.addEventListener( 'click', () => {
+			sheet.hidden = ! sheet.hidden;
+			sheet.classList.toggle( 'is-open', ! sheet.hidden );
+		} )
+	);
+}

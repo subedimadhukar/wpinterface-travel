@@ -305,6 +305,16 @@ body.wpitravel-admin {
 	place-items: center;
 }
 
+.wpit-side__nav {
+	position: sticky;
+	top: calc(var(--wp-admin--admin-bar--height, 32px) + 16px);
+	overflow-y: auto;
+	max-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - 32px);
+	margin: 0 -6px;
+	padding: 0 6px 8px;
+	scrollbar-width: thin;
+}
+
 .wpit-side__group {
 	margin: 18px 12px 8px;
 	color: var(--wpit-faint);
@@ -585,23 +595,25 @@ body.wpitravel-admin {
 	}
 }
 
-// Tablets and phones: one column. The side menu turns into a row of
-// sections that scrolls sideways.
+// Tablets and phones: one column with the top bar first. The side menu
+// gives way to a tab bar at the bottom of the screen, within thumb reach,
+// and "More" opens a sheet with every section.
 @media screen and (max-width: 782px) {
 
 	body.wpitravel-admin {
 
 		#wpcontent {
 			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: auto auto 1fr;
+			grid-template-rows: auto 1fr;
 			min-height: 0;
 			margin: 12px 10px 0;
+			padding-bottom: calc(92px + env(safe-area-inset-bottom));
 			border-radius: 20px;
 		}
 
 		#wpbody {
 			grid-column: 1;
-			grid-row: 3;
+			grid-row: 2;
 		}
 
 		#wpcontent > :not(.wpit-frame):not(#wpbody):not(#wpadminbar) {
@@ -609,7 +621,7 @@ body.wpitravel-admin {
 		}
 
 		#wpfooter {
-			margin-left: 10px;
+			display: none;
 		}
 
 		#wpbody-content > .wrap,
@@ -621,57 +633,20 @@ body.wpitravel-admin {
 	}
 
 	.wpit-side {
-		grid-row: 1;
-		display: flex;
-		overflow-x: auto;
-		align-items: center;
-		gap: 4px;
-		padding: 10px;
-		border-right: 0;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.6);
-		scrollbar-width: none;
-
-		&::-webkit-scrollbar {
-			display: none;
-		}
-	}
-
-	.wpit-side__brand {
-		margin: 0 6px 0 0;
-		padding: 0;
-		border: 0;
-
-		> span:last-child {
-			display: none;
-		}
-	}
-
-	.wpit-side__nav {
-		display: flex;
-		gap: 4px;
-	}
-
-	.wpit-side__group,
-	.wpit-side__people,
-	.wpit-side__sub {
 		display: none;
-	}
-
-	.wpit-side__link {
-		margin: 0;
-		white-space: nowrap;
-	}
-
-	.wpit-side__label {
-		overflow: visible;
 	}
 
 	.wpit-bar {
 		grid-column: 1;
-		grid-row: 2;
+		grid-row: 1;
 		flex-wrap: wrap;
 		gap: 10px;
 		padding: 12px 12px 0;
+	}
+
+	.wpit-bar__brand {
+		display: flex;
+		margin-right: auto;
 	}
 
 	.wpit-bar__search {
@@ -684,8 +659,274 @@ body.wpitravel-admin {
 		}
 	}
 
-	.wpit-bar__new {
-		margin-right: auto;
+	.wpit-bar__new.wpit-btn {
+		min-height: 40px;
+		padding: 0 14px;
+	}
+
+	.wpit-bar__me .wpit-side__avatar.is-large {
+		width: 36px;
+		height: 36px;
+	}
+
+	/* Tab bar: a floating glass dock. */
+	.wpit-tabbar {
+		position: fixed;
+		z-index: 9990;
+		right: 10px;
+		bottom: calc(10px + env(safe-area-inset-bottom));
+		left: 10px;
+		display: flex;
+		padding: 6px;
+		border: 1px solid rgba(255, 255, 255, 0.85);
+		border-radius: 24px;
+		background: rgba(246, 251, 255, 0.78);
+		box-shadow: inset 0 1px 0 #fff, 0 18px 40px -16px rgba(15, 50, 100, 0.45);
+		-webkit-backdrop-filter: blur(20px) saturate(170%);
+		backdrop-filter: blur(20px) saturate(170%);
+	}
+
+	.wpit-tabbar__item {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		align-items: center;
+		gap: 3px;
+		min-width: 0;
+		min-height: 54px;
+		padding: 7px 2px 6px;
+		border: 0;
+		border-radius: 18px;
+		background: none;
+		color: var(--wpit-muted);
+		font: inherit;
+		font-size: 11px;
+		font-weight: 600;
+		text-decoration: none;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+		transition: background-color 0.2s ease, color 0.2s ease;
+
+		.wpitravel-admin & {
+			color: var(--wpit-muted);
+		}
+
+		.wpitravel-admin &:focus-visible {
+			outline: 2px solid var(--wpit-accent);
+			outline-offset: -2px;
+		}
+
+		.wpitravel-admin &[aria-current="page"] {
+			background: rgba(22, 119, 255, 0.12);
+			color: var(--wpit-accent);
+		}
+
+		.wpit-side__icon {
+			color: inherit;
+		}
+	}
+
+	.wpit-tabbar__icon {
+		position: relative;
+		display: grid;
+		place-items: center;
+	}
+
+	.wpit-tabbar__label {
+		overflow: hidden;
+		max-width: 100%;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.wpit-tabbar__badge {
+		position: absolute;
+		top: -6px;
+		left: calc(50% + 5px);
+		min-width: 16px;
+		height: 16px;
+		padding: 0 4px;
+		border: 2px solid #f6fbff;
+		border-radius: 9px;
+		background: #ef4444;
+		color: #fff;
+		font-size: 10px;
+		font-weight: 700;
+		line-height: 16px;
+		text-align: center;
+	}
+
+	/* "More": a sheet that slides up from the bottom. */
+	.wpit-sheet {
+		position: fixed;
+		inset: auto 0 0;
+		overflow-y: auto;
+		width: 100%;
+		max-width: none;
+		max-height: 82vh;
+		margin: 0;
+		padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
+		border: 1px solid rgba(255, 255, 255, 0.85);
+		border-radius: 26px 26px 0 0;
+		background: rgba(244, 250, 255, 0.94);
+		box-shadow: 0 -20px 60px -20px rgba(15, 50, 100, 0.45);
+		color: var(--wpit-ink);
+		box-sizing: border-box;
+		-webkit-backdrop-filter: blur(24px) saturate(170%);
+		backdrop-filter: blur(24px) saturate(170%);
+		transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.2s ease, overlay 0.28s allow-discrete, display 0.28s allow-discrete;
+		transform: translateY(100%);
+		opacity: 0;
+
+		&:popover-open,
+		&.is-open {
+			display: block;
+			transform: none;
+			opacity: 1;
+
+			@starting-style {
+				transform: translateY(100%);
+				opacity: 0;
+			}
+		}
+
+		&::backdrop {
+			background: rgba(15, 40, 80, 0.3);
+			-webkit-backdrop-filter: blur(3px);
+			backdrop-filter: blur(3px);
+		}
+
+		.wpit-side__group {
+			margin: 18px 4px 6px;
+		}
+	}
+
+	.wpit-sheet__head {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 14px 4px 12px;
+
+		strong {
+			font-size: 16px;
+			font-weight: 650;
+		}
+	}
+
+	.wpit-sheet__grip {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		width: 38px;
+		height: 5px;
+		margin-left: -19px;
+		border-radius: 3px;
+		background: rgba(15, 27, 45, 0.18);
+	}
+
+	.wpit-sheet__close {
+		display: grid;
+		width: 34px;
+		height: 34px;
+		border: 0;
+		border-radius: 50%;
+		background: rgba(15, 27, 45, 0.07);
+		color: var(--wpit-ink);
+		cursor: pointer;
+		place-items: center;
+	}
+
+	.wpit-sheet__grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 10px;
+	}
+
+	.wpit-sheet__tile {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		padding: 14px 6px 12px;
+		border: 1px solid rgba(255, 255, 255, 0.9);
+		border-radius: 18px;
+		background: rgba(255, 255, 255, 0.7);
+		box-shadow: 0 8px 20px -16px rgba(30, 90, 160, 0.6);
+		font-size: 12px;
+		font-weight: 600;
+		line-height: 1.25;
+		text-align: center;
+		text-decoration: none;
+		-webkit-tap-highlight-color: transparent;
+
+		.wpitravel-admin &,
+		.wpitravel-admin &:hover {
+			color: var(--wpit-ink);
+		}
+
+		.wpitravel-admin &[aria-current="page"] {
+			border-color: rgba(22, 119, 255, 0.4);
+			background: rgba(22, 119, 255, 0.1);
+			color: var(--wpit-accent);
+		}
+	}
+
+	.wpit-sheet__icon {
+		position: relative;
+		display: grid;
+		width: 42px;
+		height: 42px;
+		border-radius: 14px;
+		background: linear-gradient(135deg, rgba(22, 119, 255, 0.14), rgba(22, 119, 255, 0.06));
+		color: var(--wpit-accent);
+		place-items: center;
+
+		.wpit-side__icon {
+			color: inherit;
+		}
+
+		.wpit-tabbar__badge {
+			top: -5px;
+			right: -6px;
+			left: auto;
+		}
+	}
+}
+
+@media screen and (max-width: 400px) {
+
+	// Only the plus shows; the words stay for screen readers.
+	.wpit-bar__new.wpit-btn span {
+		position: absolute;
+		overflow: hidden;
+		width: 1px;
+		height: 1px;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
+
+@media screen and (max-width: 330px) {
+
+	.wpit-sheet__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media screen and (min-width: 783px) {
+
+	.wpit-tabbar,
+	.wpit-sheet,
+	.wpit-bar__brand {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wpit-sheet {
+		transition: none;
 	}
 }
 

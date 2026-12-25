@@ -387,20 +387,26 @@ final class Shell {
 						}
 						?>
 					<?php endif; ?>
+					<?php if ( $messages ) : ?>
+						<div class="wpit-side__people">
+							<p class="wpit-side__group"><?php esc_html_e( 'New enquiries', 'wpinterface-travel' ); ?></p>
+							<?php foreach ( $messages as $index => $message ) : ?>
+								<a class="wpit-side__link" href="<?php echo esc_url( $inbox ); ?>">
+									<span class="wpit-side__avatar <?php echo esc_attr( $tones[ $index % count( $tones ) ] ); ?>" aria-hidden="true"><?php echo esc_html( self::initials( (string) $message['name'] ) ); ?></span>
+									<span class="wpit-side__label"><?php echo esc_html( '' !== $message['name'] ? (string) $message['name'] : (string) $message['email'] ); ?></span>
+								</a>
+							<?php endforeach; ?>
+						</div>
+					<?php endif; ?>
 				</nav>
-				<?php if ( $messages ) : ?>
-					<div class="wpit-side__people">
-						<p class="wpit-side__group"><?php esc_html_e( 'New enquiries', 'wpinterface-travel' ); ?></p>
-						<?php foreach ( $messages as $index => $message ) : ?>
-							<a class="wpit-side__link" href="<?php echo esc_url( $inbox ); ?>">
-								<span class="wpit-side__avatar <?php echo esc_attr( $tones[ $index % count( $tones ) ] ); ?>" aria-hidden="true"><?php echo esc_html( self::initials( (string) $message['name'] ) ); ?></span>
-								<span class="wpit-side__label"><?php echo esc_html( '' !== $message['name'] ? (string) $message['name'] : (string) $message['email'] ); ?></span>
-							</a>
-						<?php endforeach; ?>
-					</div>
-				<?php endif; ?>
 			</aside>
 			<div class="wpit-bar">
+				<a class="wpit-bar__brand" href="<?php echo esc_url( DashboardPage::url() ); ?>">
+					<span class="wpit-side__mark" aria-hidden="true">
+						<svg width="18" height="18" viewBox="0 0 24 24" focusable="false"><path d="M3 19l6-10 4 6 2.5-3.5L21 19z" fill="#fff"/><circle cx="17" cy="6.5" r="2.2" fill="#ffd166"/></svg>
+					</span>
+					<span class="screen-reader-text"><?php echo esc_html( $name ); ?></span>
+				</a>
 				<?php if ( current_user_can( Capabilities::VIEW_BOOKINGS ) || current_user_can( 'edit_posts' ) ) : ?>
 					<button type="button" class="wpit-bar__search" data-wpit-search aria-haspopup="dialog">
 						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -436,6 +442,89 @@ final class Shell {
 					<span class="wpit-side__avatar is-sun is-large" aria-hidden="true"><?php echo esc_html( self::initials( $user->display_name ) ); ?></span>
 				</a>
 			</div>
+			<?php $this->phone_nav( $main, $terms, $more, $messages, $inbox, $name ); ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Phones and small tablets: a tab bar at the bottom with the first
+	 * sections and "More", which opens a sheet with every section. The
+	 * sheet is a native popover, so it opens, closes on Escape or a tap
+	 * outside, and keeps focus right without any script.
+	 *
+	 * @param array<int, array{slug: string, label: string, count: int, url: string, current: bool}> $main     Main sections.
+	 * @param list<array{slug: string, label: string, count: int, url: string, current: bool}>       $terms    Trip taxonomies.
+	 * @param list<array{slug: string, label: string, count: int, url: string, current: bool}>       $more     Other sections.
+	 * @param list<array<string, mixed>>                                                             $messages New enquiries.
+	 * @param string                                                                                 $inbox    Enquiries page.
+	 * @param string                                                                                 $name     Brand name.
+	 */
+	private function phone_nav( array $main, array $terms, array $more, array $messages, string $inbox, string $name ): void {
+		$tabs    = array_slice( array_values( $main ), 0, 4 );
+		$all     = array_merge( array_values( $main ), $terms, $more );
+		$in_more = (bool) array_filter( array_slice( $all, count( $tabs ) ), static fn( array $item ): bool => $item['current'] );
+		$extra   = array_sum( array_column( array_slice( $all, count( $tabs ) ), 'count' ) );
+		?>
+		<nav class="wpit-tabbar" aria-label="<?php esc_attr_e( 'Travel sections', 'wpinterface-travel' ); ?>">
+			<?php foreach ( $tabs as $item ) : ?>
+				<a class="wpit-tabbar__item" href="<?php echo esc_url( $item['url'] ); ?>" <?php echo $item['current'] ? 'aria-current="page"' : ''; ?>>
+					<span class="wpit-tabbar__icon">
+						<?php echo wp_kses( self::icon( $item['slug'] ), self::SVG ); ?>
+						<?php if ( $item['count'] > 0 ) : ?>
+							<span class="wpit-tabbar__badge" aria-hidden="true"><?php echo esc_html( number_format_i18n( $item['count'] ) ); ?></span>
+						<?php endif; ?>
+					</span>
+					<span class="wpit-tabbar__label"><?php echo esc_html( $item['label'] ); ?></span>
+					<?php if ( $item['count'] > 0 ) : ?>
+						<span class="screen-reader-text"><?php echo esc_html( '(' . number_format_i18n( $item['count'] ) . ')' ); ?></span>
+					<?php endif; ?>
+				</a>
+			<?php endforeach; ?>
+			<button type="button" class="wpit-tabbar__item" popovertarget="wpit-sheet" data-wpit-sheet aria-haspopup="dialog" <?php echo $in_more ? 'aria-current="page"' : ''; ?>>
+				<span class="wpit-tabbar__icon">
+					<svg class="wpit-side__icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+					<?php if ( $extra > 0 ) : ?>
+						<span class="wpit-tabbar__badge" aria-hidden="true"><?php echo esc_html( number_format_i18n( $extra ) ); ?></span>
+					<?php endif; ?>
+				</span>
+				<span class="wpit-tabbar__label"><?php esc_html_e( 'More', 'wpinterface-travel' ); ?></span>
+			</button>
+		</nav>
+		<div class="wpit-sheet" id="wpit-sheet" popover role="dialog" aria-label="<?php esc_attr_e( 'All Travel sections', 'wpinterface-travel' ); ?>">
+			<div class="wpit-sheet__head">
+				<span class="wpit-sheet__grip" aria-hidden="true"></span>
+				<strong><?php echo esc_html( $name ); ?></strong>
+				<button type="button" class="wpit-sheet__close" popovertarget="wpit-sheet" popovertargetaction="hide" data-wpit-sheet>
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+					<span class="screen-reader-text"><?php esc_html_e( 'Close', 'wpinterface-travel' ); ?></span>
+				</button>
+			</div>
+			<div class="wpit-sheet__grid">
+				<?php foreach ( $all as $item ) : ?>
+					<a class="wpit-sheet__tile" href="<?php echo esc_url( $item['url'] ); ?>" <?php echo $item['current'] ? 'aria-current="page"' : ''; ?>>
+						<span class="wpit-sheet__icon">
+							<?php echo wp_kses( self::icon( $item['slug'] ), self::SVG ); ?>
+							<?php if ( $item['count'] > 0 ) : ?>
+								<span class="wpit-tabbar__badge" aria-hidden="true"><?php echo esc_html( number_format_i18n( $item['count'] ) ); ?></span>
+							<?php endif; ?>
+						</span>
+						<span><?php echo esc_html( $item['label'] ); ?></span>
+						<?php if ( $item['count'] > 0 ) : ?>
+							<span class="screen-reader-text"><?php echo esc_html( '(' . number_format_i18n( $item['count'] ) . ')' ); ?></span>
+						<?php endif; ?>
+					</a>
+				<?php endforeach; ?>
+			</div>
+			<?php if ( $messages ) : ?>
+				<p class="wpit-side__group"><?php esc_html_e( 'New enquiries', 'wpinterface-travel' ); ?></p>
+				<?php foreach ( $messages as $message ) : ?>
+					<a class="wpit-side__link" href="<?php echo esc_url( $inbox ); ?>">
+						<span class="wpit-side__avatar is-violet" aria-hidden="true"><?php echo esc_html( self::initials( (string) $message['name'] ) ); ?></span>
+						<span class="wpit-side__label"><?php echo esc_html( '' !== $message['name'] ? (string) $message['name'] : (string) $message['email'] ); ?></span>
+					</a>
+				<?php endforeach; ?>
+			<?php endif; ?>
 		</div>
 		<?php
 	}
