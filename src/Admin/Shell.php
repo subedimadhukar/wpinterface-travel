@@ -224,7 +224,7 @@ final class Shell {
 			'trip'        => '<path d="M3 20l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/>',
 			'enquiries'   => '<path d="M4 5h16v11H9l-5 4z"/>',
 			'reports'     => '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
-			'settings'    => '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+			'settings'    => '<path d="M9.2 5.3 L10.2 2.6 L13.8 2.6 L14.8 5.3 L14.8 5.3 L17.4 4.0 L20.0 6.6 L18.7 9.2 L18.7 9.2 L21.4 10.2 L21.4 13.8 L18.7 14.8 L18.7 14.8 L20.0 17.4 L17.4 20.0 L14.8 18.7 L14.8 18.7 L13.8 21.4 L10.2 21.4 L9.2 18.7 L9.2 18.7 L6.6 20.0 L4.0 17.4 L5.3 14.8 L5.3 14.8 L2.6 13.8 L2.6 10.2 L5.3 9.2 L5.3 9.2 L4.0 6.6 L6.6 4.0 L9.2 5.3z"/><circle cx="12" cy="12" r="3"/>',
 			'pro'         => '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
 			'coupons'     => '<path d="M3 9V5h18v4a3 3 0 000 6v4H3v-4a3 3 0 000-6z"/><path d="M14 5v14" stroke-dasharray="2 2"/>',
 			'emails'      => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
@@ -358,7 +358,7 @@ final class Shell {
 			<aside class="wpit-side" aria-label="<?php esc_attr_e( 'Travel sections', 'wpinterface-travel' ); ?>">
 				<a class="wpit-side__brand" href="<?php echo esc_url( DashboardPage::url() ); ?>">
 					<span class="wpit-side__mark" aria-hidden="true">
-						<svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><path d="M3 19l6-10 4 6 2.5-3.5L21 19z" fill="#fff"/><circle cx="17" cy="6.5" r="2.2" fill="#ffd166"/></svg>
+						<svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><path d="M12.4 10.2c-.5 3.8.1 7.6 1.6 10.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12.4 10.2C10.6 6.6 6.9 5.6 4 7.2c3.1 0 5.9 1 8.4 3z" fill="#fff"/><path d="M12.4 10.2c1.9-3.6 5.6-4.5 8.5-2.9-3.1 0-5.9 1-8.5 2.9z" fill="#fff"/><path d="M12.4 10.2c-2.7-1.2-6.4.1-7.4 3.3 1.9-1.8 4.5-2.8 7.4-3.3z" fill="#fff"/><path d="M12.4 10.2c2.7-1.2 6.4.1 7.4 3.3-1.9-1.8-4.5-2.8-7.4-3.3z" fill="#fff"/><path d="M5 21h14" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/><circle cx="19" cy="3.8" r="1.7" fill="#ffd166"/></svg>
 					</span>
 					<span><?php echo esc_html( $name ); ?></span>
 				</a>
@@ -403,7 +403,7 @@ final class Shell {
 			<div class="wpit-bar">
 				<a class="wpit-bar__brand" href="<?php echo esc_url( DashboardPage::url() ); ?>">
 					<span class="wpit-side__mark" aria-hidden="true">
-						<svg width="18" height="18" viewBox="0 0 24 24" focusable="false"><path d="M3 19l6-10 4 6 2.5-3.5L21 19z" fill="#fff"/><circle cx="17" cy="6.5" r="2.2" fill="#ffd166"/></svg>
+						<svg width="18" height="18" viewBox="0 0 24 24" focusable="false"><path d="M12.4 10.2c-.5 3.8.1 7.6 1.6 10.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12.4 10.2C10.6 6.6 6.9 5.6 4 7.2c3.1 0 5.9 1 8.4 3z" fill="#fff"/><path d="M12.4 10.2c1.9-3.6 5.6-4.5 8.5-2.9-3.1 0-5.9 1-8.5 2.9z" fill="#fff"/><path d="M12.4 10.2c-2.7-1.2-6.4.1-7.4 3.3 1.9-1.8 4.5-2.8 7.4-3.3z" fill="#fff"/><path d="M12.4 10.2c2.7-1.2 6.4.1 7.4 3.3-1.9-1.8-4.5-2.8-7.4-3.3z" fill="#fff"/><path d="M5 21h14" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/><circle cx="19" cy="3.8" r="1.7" fill="#ffd166"/></svg>
 					</span>
 					<span class="screen-reader-text"><?php echo esc_html( $name ); ?></span>
 				</a>

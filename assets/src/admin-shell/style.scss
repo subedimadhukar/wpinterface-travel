@@ -72,6 +72,112 @@
 		color: var(--wpit-ink);
 	}
 
+	// Screen Options sits at the end of the title row, as a small glass
+	// button, instead of hanging between the top bar and the page.
+	#screen-meta-links {
+		position: relative;
+		z-index: 2;
+		float: right;
+		height: 0;
+		margin-top: 20px;
+
+		.show-settings {
+			height: 34px;
+			margin: 0;
+			padding: 0 30px 0 14px;
+			border: 1px solid var(--wpit-edge);
+			border-radius: 11px;
+			background: rgba(255, 255, 255, 0.7);
+			box-shadow: var(--wpit-shadow);
+			color: var(--wpit-ink);
+			font-size: 13px;
+			font-weight: 500;
+			line-height: 32px;
+
+			&::after {
+				top: 2px;
+				right: 6px;
+				color: var(--wpit-muted);
+			}
+
+			&:hover,
+			&:focus {
+				background: #fff;
+				color: var(--wpit-ink);
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--wpit-accent);
+				outline-offset: 2px;
+				box-shadow: none;
+			}
+		}
+	}
+
+	#screen-meta {
+		margin: 20px 26px 0;
+		border: 1px solid var(--wpit-edge);
+		border-radius: var(--wpit-radius);
+		background: var(--wpit-card);
+		box-shadow: var(--wpit-shadow);
+		color: var(--wpit-ink);
+
+		.metabox-prefs label {
+			color: var(--wpit-ink);
+		}
+	}
+
+	// Notices from WordPress and other plugins, in the same glass as the
+	// cards.
+	.notice,
+	div.updated,
+	div.error,
+	.update-nag {
+		margin: 14px 0 18px;
+		padding: 12px 18px;
+		border: 1px solid var(--wpit-edge);
+		border-radius: 14px;
+		background: rgba(255, 255, 255, 0.72);
+		box-shadow: var(--wpit-shadow);
+		color: var(--wpit-ink);
+
+		p {
+			margin: 4px 0;
+			font-size: 13.5px;
+			line-height: 1.55;
+		}
+
+		.button,
+		.button-primary {
+			vertical-align: middle;
+		}
+
+		&.is-dismissible {
+			padding-right: 44px;
+		}
+
+		.notice-dismiss {
+			top: 50%;
+			right: 8px;
+			border-radius: 8px;
+			transform: translateY(-50%);
+
+			&::before {
+				color: var(--wpit-muted);
+			}
+
+			&:hover::before {
+				color: var(--wpit-ink);
+			}
+		}
+	}
+
+	.update-nag {
+		display: block;
+		margin-right: 26px;
+		margin-left: 26px;
+	}
+
 	.wrap > h1,
 	.wrap > h1.wp-heading-inline,
 	.wpit-head h1 {
@@ -629,6 +735,23 @@ body.wpitravel-admin {
 		#screen-meta-links {
 			margin-right: 12px;
 			margin-left: 12px;
+		}
+
+		// No room beside the title: Screen Options gets its own row.
+		#screen-meta-links {
+			display: flow-root;
+			float: none;
+			height: auto;
+			margin-top: 14px;
+
+			.screen-meta-toggle {
+				float: right;
+			}
+		}
+
+		#screen-meta-links + .wrap,
+		#screen-meta-links ~ .wrap {
+			margin-top: 8px;
 		}
 	}
 
