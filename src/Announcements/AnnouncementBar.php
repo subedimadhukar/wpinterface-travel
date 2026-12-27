@@ -65,7 +65,7 @@ final class AnnouncementBar {
 			'dismissible'  => true,
 			'dismiss_days' => 7,
 			'pages'        => 'all',
-			'exclude'      => '',
+			'exclude'      => '', // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- A setting (page IDs that hide the bar), not a query argument.
 			'audience'     => 'all',
 			'devices'      => 'all',
 			'start'        => '',
@@ -190,6 +190,7 @@ final class AnnouncementBar {
 		$clean['dismissible']  = ! empty( $raw['dismissible'] );
 		$clean['dismiss_days'] = min( 365, absint( $raw['dismiss_days'] ?? 7 ) );
 		$clean['pages']        = self::pick( $raw['pages'] ?? '', array( 'all', 'front', 'trips', 'not_trips' ), 'all' );
+		// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- A setting, not a query argument.
 		$clean['exclude']      = implode( ',', array_filter( array_map( 'absint', preg_split( '/[\s,]+/', self::text( $raw['exclude'] ?? '' ) ) ) ) );
 		$clean['audience']     = self::pick( $raw['audience'] ?? '', array( 'all', 'guests', 'members' ), 'all' );
 		$clean['devices']      = self::pick( $raw['devices'] ?? '', array( 'all', 'desktop', 'mobile' ), 'all' );

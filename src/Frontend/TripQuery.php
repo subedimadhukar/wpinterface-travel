@@ -196,11 +196,11 @@ final class TripQuery {
 		}
 
 		if ( $tax_query ) {
-			$args['tax_query'] = array_merge( array( 'relation' => 'AND' ), $tax_query ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_tax_query -- Listing filters.
+			$args['tax_query'] = array_merge( array( 'relation' => 'AND' ), $tax_query ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Listing filters.
 		}
 
 		if ( $meta_query ) {
-			$args['meta_query'] = array_merge( array( 'relation' => 'AND' ), $meta_query ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_query -- Listing filters on indexed numeric meta.
+			$args['meta_query'] = array_merge( array( 'relation' => 'AND' ), $meta_query ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Listing filters on indexed numeric meta.
 		}
 
 		$args['orderby'] = $sort['orderby'];

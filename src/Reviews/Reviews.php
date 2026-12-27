@@ -68,8 +68,8 @@ final class Reviews {
 			array(
 				'type'       => self::TYPE,
 				'post_id'    => (int) $booking['trip_id'],
-				'meta_key'   => 'booking_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key -- One lookup when a customer opens a booking.
-				'meta_value' => (string) $booking['id'], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_value -- See above.
+				'meta_key'   => 'booking_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- One lookup when a customer opens a booking.
+				'meta_value' => (string) $booking['id'], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- See above.
 				'count'      => true,
 				'status'     => 'all',
 			)
