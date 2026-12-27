@@ -27,11 +27,6 @@ final class Pickups {
 	public const META = 'pickup';
 
 	/**
-	 * Most points per trip.
-	 */
-	private const MAX = 50;
-
-	/**
 	 * Registers hooks.
 	 */
 	public function register(): void {
@@ -49,7 +44,7 @@ final class Pickups {
 		$points = array();
 		$keys   = array();
 
-		foreach ( array_slice( is_array( $value ) ? $value : array(), 0, self::MAX ) as $point ) {
+		foreach ( is_array( $value ) ? $value : array() as $point ) {
 			if ( ! is_array( $point ) ) {
 				continue;
 			}

@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Trips → Announcement bar: messages, look, timing and where it shows, with
- * a live preview. The form is reusable: Pro edits its extra bars with it.
+ * a live preview. The form is reusable: add-ons can edit their own bars with it.
  */
 final class AnnouncementsPage {
 
@@ -120,7 +120,7 @@ final class AnnouncementsPage {
 		?>
 		<div class="wrap wpitravel-bar-admin">
 			<h1><?php esc_html_e( 'Announcement bar', 'wpinterface-travel' ); ?></h1>
-			<p class="description"><?php esc_html_e( 'A slim bar at the top or bottom of your site for offers, news and notices. Up to three messages take turns; visitors can pause them, step through them and close the bar.', 'wpinterface-travel' ); ?></p>
+			<p class="description"><?php esc_html_e( 'A slim bar at the top or bottom of your site for offers, news and notices. Messages take turns; visitors can pause them, step through them and close the bar.', 'wpinterface-travel' ); ?></p>
 
 			<?php if ( isset( $_GET['updated'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only shows a notice. ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Announcement bar saved.', 'wpinterface-travel' ); ?></p></div>
@@ -135,7 +135,7 @@ final class AnnouncementsPage {
 
 			<?php
 			/**
-			 * Fires under the announcement bar form, for Pro.
+			 * Fires under the announcement bar form, for add-ons.
 			 */
 			do_action( 'wpitravel_announcement_page_end' );
 			?>
@@ -156,14 +156,13 @@ final class AnnouncementsPage {
 			return $name . '[' . $key . ']';
 		};
 
-		for ( $i = count( $messages ); $i < AnnouncementBar::MAX_MESSAGES; $i++ ) {
-			$messages[] = array(
-				'text'    => '',
-				'label'   => '',
-				'url'     => '',
-				'new_tab' => false,
-			);
-		}
+		// The saved messages plus one empty row; "Add a message" adds more.
+		$messages[] = array(
+			'text'    => '',
+			'label'   => '',
+			'url'     => '',
+			'new_tab' => false,
+		);
 		?>
 		<div class="wpitravel-bar-editor" data-bar-editor>
 			<input type="hidden" name="<?php echo esc_attr( $field( 'id' ) ); ?>" value="<?php echo esc_attr( (string) $bar['id'] ); ?>">
@@ -196,7 +195,7 @@ final class AnnouncementsPage {
 				<?php esc_html_e( 'Bold, italic and links are allowed in the text. Empty messages are skipped.', 'wpinterface-travel' ); ?>
 				<?php
 				/**
-				 * Filters help shown under the Messages heading (Pro lists its tokens here).
+				 * Filters help shown under the Messages heading (an add-on lists its tokens here).
 				 *
 				 * @param string $help Plain text.
 				 */
@@ -231,6 +230,8 @@ final class AnnouncementsPage {
 					</p>
 				</fieldset>
 			<?php endforeach; ?>
+
+			<p><button type="button" class="button" data-add-message><?php esc_html_e( 'Add a message', 'wpinterface-travel' ); ?></button></p>
 
 			<table class="form-table" role="presentation">
 				<tr>
@@ -406,7 +407,7 @@ final class AnnouncementsPage {
 				</tr>
 				<?php
 				/**
-				 * Fires at the end of a bar's fields, for Pro's targeting.
+				 * Fires at the end of a bar's fields, for an add-on's targeting.
 				 *
 				 * @param array<string, mixed> $bar  Bar.
 				 * @param string               $name Field name prefix.

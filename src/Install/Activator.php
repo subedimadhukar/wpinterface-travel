@@ -53,7 +53,7 @@ final class Activator {
 	 * Installs on the current site.
 	 */
 	public static function activate_site(): void {
-		Upgrader::maybe_upgrade();
+		Upgrader::maybe_upgrade( true );
 		Capabilities::add_to_roles();
 		update_option( 'wpitravel_flush_rewrite_rules', 1, true );
 	}

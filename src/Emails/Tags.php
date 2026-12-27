@@ -90,7 +90,7 @@ final class Tags {
 			);
 		}
 
-		// Add-on contexts (e.g. Pro's waitlist) list only their own tags.
+		// Add-on contexts (e.g. an add-on's waitlist) list only their own tags.
 		if ( 'booking' !== $context ) {
 			return $common + $added;
 		}
@@ -183,7 +183,7 @@ final class Tags {
 			)
 		);
 
-		// Other values the sender passed (plain text, e.g. Pro's {amount_due}).
+		// Other values the sender passed (plain text, e.g. an add-on's {amount_due}).
 		foreach ( $extra as $key => $value ) {
 			if ( is_string( $key ) && ! isset( $values[ $key ] ) && is_scalar( $value ) && preg_match( '/^[a-z_]+\z/', $key ) ) {
 				$values[ $key ] = (string) $value;

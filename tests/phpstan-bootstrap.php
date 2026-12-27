@@ -6,7 +6,7 @@
  */
 
 define( 'WPITRAVEL_VERSION', '0.0.0' );
-define( 'WPITRAVEL_DB_VERSION', 8 );
+define( 'WPITRAVEL_DB_VERSION', 9 );
 define( 'WPITRAVEL_FILE', __DIR__ . '/../wpinterface-travel.php' );
 define( 'WPITRAVEL_PATH', dirname( __DIR__ ) . '/' );
 define( 'WPITRAVEL_URL', 'https://example.org/wp-content/plugins/wpinterface-travel/' );

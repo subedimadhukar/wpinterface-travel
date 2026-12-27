@@ -7,7 +7,7 @@ import PayAgain from './PayAgain';
 
 export default function PaymentResult( { result, config, onDone } ) {
 	const [ instructions, setInstructions ] = useState( '' );
-	const { status, number, bookingKey } = result;
+	const { status, number, bookingKey, token } = result;
 
 	const messages = {
 		paid: sprintf(
@@ -48,6 +48,7 @@ export default function PaymentResult( { result, config, onDone } ) {
 			{ kind === 'unpaid' && ! instructions && (
 				<PayAgain
 					bookingKey={ bookingKey }
+					token={ token }
 					gateways={ config.gateways }
 					onInstructions={ setInstructions }
 				/>

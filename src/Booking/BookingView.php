@@ -119,7 +119,7 @@ final class BookingView {
 			'amount_due'           => ( new PaymentService() )->amount_due( $booking ),
 			/**
 			 * Filters short notes shown to the customer on their booking
-			 * (e.g. Pro's payment plan: "Balance due on 1 March").
+			 * (e.g. an add-on's payment plan: "Balance due on 1 March").
 			 *
 			 * @param string[] $notes   Notes (plain text).
 			 * @param array    $booking Booking.
@@ -138,7 +138,7 @@ final class BookingView {
 	private static function links( array $booking ): array {
 		/**
 		 * Filters files and links shown to the customer on their booking
-		 * (e.g. Pro's downloads: itineraries, souvenirs).
+		 * (e.g. an add-on's downloads: itineraries, souvenirs).
 		 *
 		 * @param array<int, array{label: string, url: string, note?: string}> $links   Links.
 		 * @param array                                                        $booking Booking.

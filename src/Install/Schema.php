@@ -27,10 +27,21 @@ final class Schema {
 	public const PREFIX = 'wpitravel_';
 
 	/**
+	 * Length of provider IDs (payments.transaction_id and .reference).
+	 *
+	 * Each is indexed together with the 40-character gateway: (40 + 150) x 4
+	 * bytes stays under the 767-byte InnoDB key limit of MySQL 5.6 and older
+	 * MariaDB with utf8mb4.
+	 */
+	public const ID_LENGTH = 150;
+
+	/**
 	 * Table definitions: key => column/index SQL (dbDelta format).
 	 *
 	 * Format rules for dbDelta(): one column per line, two spaces after
-	 * PRIMARY KEY, use KEY not INDEX, lowercase types.
+	 * PRIMARY KEY, use KEY not INDEX, lowercase types. Every key must fit in
+	 * 767 bytes with utf8mb4 (4 bytes a character): 191 characters for one
+	 * text column, less when a key joins several.
 	 *
 	 * @return array<string, string>
 	 */
@@ -136,8 +147,8 @@ KEY booking_id (booking_id)",
 			'payments'      => "id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 booking_id bigint(20) unsigned NOT NULL,
 gateway varchar(40) NOT NULL,
-transaction_id varchar(191) DEFAULT NULL,
-reference varchar(191) DEFAULT NULL,
+transaction_id varchar(150) DEFAULT NULL,
+reference varchar(150) DEFAULT NULL,
 parent_id bigint(20) unsigned NOT NULL DEFAULT 0,
 payment_type varchar(10) NOT NULL DEFAULT 'payment',
 status varchar(20) NOT NULL DEFAULT 'pending',
@@ -248,18 +259,34 @@ KEY booking_id (booking_id,created)',
 
 	/**
 	 * Creates or updates all tables for the current site.
+	 *
+	 * @return list<string> Database errors, empty when every table is fine.
 	 */
-	public static function install(): void {
+	public static function install(): array {
 		global $wpdb;
 
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
 		$charset_collate = $wpdb->get_charset_collate();
+		$errors          = array();
+
+		// Activation must print nothing: a failed query is kept and reported
+		// on the Plugins screen instead of being printed.
+		$suppress = $wpdb->suppress_errors( true );
 
 		foreach ( self::table_names() as $key => $table ) {
-			$columns = self::definitions()[ $key ];
+			$columns          = self::definitions()[ $key ];
+			$wpdb->last_error = '';
 			dbDelta( "CREATE TABLE {$table} (\n{$columns}\n) {$charset_collate};" );
+
+			if ( '' !== $wpdb->last_error ) {
+				$errors[] = $table . ': ' . $wpdb->last_error;
+			}
 		}
+
+		$wpdb->suppress_errors( $suppress );
+
+		return $errors;
 	}
 
 	/**

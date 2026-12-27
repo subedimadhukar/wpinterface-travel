@@ -11,6 +11,7 @@ use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
+use WPInterface\Travel\Booking\BookingAccess;
 use WPInterface\Travel\Booking\BookingRepository;
 use WPInterface\Travel\Payments\Gateways;
 use WPInterface\Travel\Payments\PaymentRepository;
@@ -36,12 +37,17 @@ final class PaymentsController extends Controller {
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'pay' ),
-				'permission_callback' => '__return_true',
+				'permission_callback' => array( $this, 'can_pay' ),
 				'args'                => array(
 					'gateway' => array(
 						'type'              => 'string',
 						'sanitize_callback' => 'sanitize_key',
 						'required'          => true,
+					),
+					'token'   => array(
+						'type'              => 'string',
+						'sanitize_callback' => 'sanitize_key',
+						'default'           => '',
 					),
 				),
 			)
@@ -130,10 +136,31 @@ final class PaymentsController extends Controller {
 	}
 
 	/**
-	 * Starts paying a booking's balance (e.g. after a cancelled PayPal attempt).
+	 * Permission for POST /bookings/{key}/pay: the booking's customer (logged-in
+	 * owner, or the signed token from the checkout answer and our emails), or
+	 * staff who manage bookings. The booking key alone is not enough: staff
+	 * who only view bookings can see it.
 	 *
-	 * The booking key is the customer's proof of the booking; paying it
-	 * cannot change anything except adding money.
+	 * @param WP_REST_Request $request Request.
+	 * @return true|WP_Error
+	 */
+	public function can_pay( WP_REST_Request $request ) {
+		$booking = ( new BookingRepository() )->find_by_key( (string) $request['key'] );
+
+		if ( $booking && BookingAccess::may_act( $booking, (string) $request['token'] ) ) {
+			return true;
+		}
+
+		// Only failed guesses count towards the limit.
+		if ( ! RateLimiter::hit( 'booking_access', 20, 10 * MINUTE_IN_SECONDS ) ) {
+			return new WP_Error( 'wpitravel_rate_limited', __( 'Too many requests. Wait a few minutes and try again.', 'wpinterface-travel' ), array( 'status' => 429 ) );
+		}
+
+		return new WP_Error( 'wpitravel_booking_not_found', __( 'Booking not found.', 'wpinterface-travel' ), array( 'status' => 404 ) );
+	}
+
+	/**
+	 * Starts paying a booking's balance (e.g. after a cancelled PayPal attempt).
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|WP_Error

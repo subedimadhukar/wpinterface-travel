@@ -109,15 +109,33 @@ final class PaymentRepository {
 			$data
 		);
 
-		if ( isset( $data['gateway_data'] ) && is_array( $data['gateway_data'] ) ) {
-			$data['gateway_data'] = wp_json_encode( $data['gateway_data'] );
-		}
+		$data = self::fit( $data );
 
 		$wpdb->suppress_errors( true );
 		$inserted = $wpdb->insert( Schema::table( 'payments' ), $data ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table.
 		$wpdb->suppress_errors( false );
 
 		return $inserted ? (int) $wpdb->insert_id : 0;
+	}
+
+	/**
+	 * Encodes gateway data and cuts provider IDs to the column length.
+	 *
+	 * @param array<string, mixed> $data Columns.
+	 * @return array<string, mixed>
+	 */
+	private static function fit( array $data ): array {
+		if ( isset( $data['gateway_data'] ) && is_array( $data['gateway_data'] ) ) {
+			$data['gateway_data'] = wp_json_encode( $data['gateway_data'] );
+		}
+
+		foreach ( array( 'transaction_id', 'reference' ) as $column ) {
+			if ( isset( $data[ $column ] ) && is_string( $data[ $column ] ) ) {
+				$data[ $column ] = substr( $data[ $column ], 0, Schema::ID_LENGTH );
+			}
+		}
+
+		return $data;
 	}
 
 	/**
@@ -129,10 +147,7 @@ final class PaymentRepository {
 	public function update( int $id, array $data ): bool {
 		global $wpdb;
 
-		if ( isset( $data['gateway_data'] ) && is_array( $data['gateway_data'] ) ) {
-			$data['gateway_data'] = wp_json_encode( $data['gateway_data'] );
-		}
-
+		$data            = self::fit( $data );
 		$data['updated'] = Db::now();
 
 		$wpdb->suppress_errors( true );

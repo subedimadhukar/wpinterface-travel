@@ -11,6 +11,7 @@ use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
+use WPInterface\Travel\Booking\BookingAccess;
 use WPInterface\Travel\Booking\BookingService;
 use WPInterface\Travel\Booking\Holds;
 use WPInterface\Travel\Booking\QuoteCalculator;
@@ -138,7 +139,7 @@ final class BookingController extends Controller {
 						'sanitize_callback' => 'sanitize_key',
 						'default'           => '',
 					),
-					// Extra checkout answers (Pro), checked by `wpitravel_validate_booking`.
+					// Extra checkout answers (an add-on), checked by `wpitravel_validate_booking`.
 					'fields'         => array(
 						'type'              => 'object',
 						'sanitize_callback' => array( Controller::class, 'sanitize_object' ),
@@ -186,7 +187,7 @@ final class BookingController extends Controller {
 					'minimum' => 0,
 				),
 			),
-			// Optional add-ons by key => quantity (Pro's tour extras).
+			// Optional add-ons by key => quantity (an add-on's tour extras).
 			'extras'       => array(
 				'type'                 => 'object',
 				'sanitize_callback'    => array( Controller::class, 'sanitize_counts' ),
@@ -366,6 +367,7 @@ final class BookingController extends Controller {
 		return new WP_REST_Response(
 			array(
 				'booking_key' => $booking['booking_key'],
+				'token'       => BookingAccess::token( $booking ),
 				'number'      => $booking['number'],
 				'status'      => $booking['status'],
 				'total'       => $booking['total'],

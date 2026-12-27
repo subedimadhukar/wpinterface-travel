@@ -84,7 +84,7 @@ final class BookingWidget {
 		$this->print_page_data();
 
 		return sprintf(
-			'<div class="wpitravel-booking wpitravel-enquiry" data-trip-id="%1$d"><noscript>%2$s</noscript></div>',
+			'<div class="wpitravel-booking wpitravel-enquiry" data-trip-id="%1$d"><p class="wpitravel-nojs">%2$s</p></div>',
 			$trip,
 			esc_html__( 'Turn on JavaScript to send us a message.', 'wpinterface-travel' )
 		);
@@ -157,7 +157,7 @@ final class BookingWidget {
 		}
 
 		return sprintf(
-			'<div id="wpitravel-booking" class="wpitravel-booking" data-trip-id="%1$d"><noscript>%2$s</noscript></div>',
+			'<div id="wpitravel-booking" class="wpitravel-booking" data-trip-id="%1$d"><p class="wpitravel-nojs">%2$s</p></div>',
 			$trip_id,
 			esc_html__( 'Turn on JavaScript to book this trip.', 'wpinterface-travel' )
 		);
@@ -251,7 +251,7 @@ final class BookingWidget {
 		}
 
 		/**
-		 * Filters a trip's data for the booking form (Pro adds its extras).
+		 * Filters a trip's data for the booking form (an add-on adds its extras).
 		 *
 		 * @param array   $data Data: id, title, options.
 		 * @param WP_Post $trip Trip.

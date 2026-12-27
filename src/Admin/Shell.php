@@ -340,7 +340,7 @@ final class Shell {
 		ksort( $main );
 
 		/**
-		 * Filters the name shown in the Travel admin header (Pro: white label).
+		 * Filters the name shown in the Travel admin header (an add-on: white label).
 		 *
 		 * @param string $name Name.
 		 */

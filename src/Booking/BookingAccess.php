@@ -17,9 +17,10 @@ defined( 'ABSPATH' ) || exit;
  * A customer proves a booking with any of:
  * - being logged in as its owner;
  * - the signed token in links we email (HMAC of booking key + email, keyed
- *   with the site's secret salt, so it cannot be guessed or forged);
- * - the booking email address, together with the booking key.
- * Staff with "view bookings" can see every booking.
+ *   with the site's secret salt, so it cannot be guessed or forged).
+ * The booking key and the email are not proof: staff who may view bookings
+ * see both. Staff with "view bookings" can see every booking, but only the
+ * customer (or staff who manage bookings) may act on it.
  */
 final class BookingAccess {
 
@@ -35,44 +36,39 @@ final class BookingAccess {
 	}
 
 	/**
-	 * Whether the current visitor may see the booking.
+	 * Whether the current visitor may see the booking: its owner, someone
+	 * holding the signed link, or staff who view bookings.
 	 *
 	 * @param array<string, mixed> $booking Booking.
-	 * @param string               $email   Email typed by the visitor ('' for none).
+	 * @param string               $email   Not used any more: an email address is not proof. Kept for add-ons.
 	 * @param string               $token   Token from a link ('' for none).
 	 */
 	public static function can_access( array $booking, string $email = '', string $token = '' ): bool {
-		$user_id = get_current_user_id();
+		unset( $email );
 
-		if ( $user_id > 0 && (int) $booking['user_id'] === $user_id ) {
-			return true;
-		}
-
-		if ( current_user_can( Capabilities::VIEW_BOOKINGS ) ) {
-			return true;
-		}
-
-		return self::has_proof( $booking, $email, $token );
+		return self::is_customer( $booking, $token ) || current_user_can( Capabilities::VIEW_BOOKINGS );
 	}
 
 	/**
-	 * Whether the visitor proved the booking is theirs: the logged-in owner,
-	 * the signed link, or the booking's email address. Staff do not count.
-	 *
-	 * Seeing a booking and acting as its customer are different things:
-	 * staff who may only view bookings must not cancel or review in the
-	 * customer's name, so customer actions ask for this instead of
-	 * can_access().
+	 * Whether the visitor may act on the booking (pay, ask to cancel): its
+	 * customer, or staff who manage bookings. Staff who may only view
+	 * bookings may not act in the customer's name.
 	 *
 	 * @param array<string, mixed> $booking Booking.
-	 * @param string               $email   Email typed by the visitor ('' for none).
 	 * @param string               $token   Token from a link ('' for none).
 	 */
-	public static function has_proof( array $booking, string $email = '', string $token = '' ): bool {
-		if ( self::is_customer( $booking, $token ) ) {
-			return true;
-		}
+	public static function may_act( array $booking, string $token = '' ): bool {
+		return self::is_customer( $booking, $token ) || current_user_can( Capabilities::MANAGE_BOOKINGS );
+	}
 
+	/**
+	 * Whether a typed email address is the booking's. Only for asking us to
+	 * email the booking link to that same address; never proof on its own.
+	 *
+	 * @param array<string, mixed> $booking Booking.
+	 * @param string               $email   Email typed by the visitor.
+	 */
+	public static function email_matches( array $booking, string $email ): bool {
 		$stored = strtolower( (string) ( ( new BookingRepository() )->customer( $booking )['email'] ?? '' ) );
 
 		return '' !== $email && '' !== $stored && hash_equals( $stored, strtolower( trim( $email ) ) );

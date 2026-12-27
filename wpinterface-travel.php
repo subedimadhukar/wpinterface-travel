@@ -3,7 +3,7 @@
  * Plugin Name:       WPInterface Travel – Tour & Trip Booking
  * Plugin URI:        https://wpinterface.com/plugins/wpinterface-travel/
  * Description:       Tour and trip booking for travel agencies: itineraries, departures, pricing, online booking and payments.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Author:            WPInterface
@@ -19,8 +19,8 @@
 defined( 'ABSPATH' ) || exit;
 
 // This file must stay parseable by old PHP versions so the requirements notice can render.
-define( 'WPITRAVEL_VERSION', '1.0.0' );
-define( 'WPITRAVEL_DB_VERSION', 8 );
+define( 'WPITRAVEL_VERSION', '1.0.1' );
+define( 'WPITRAVEL_DB_VERSION', 9 );
 define( 'WPITRAVEL_FILE', __FILE__ );
 define( 'WPITRAVEL_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WPITRAVEL_URL', plugin_dir_url( __FILE__ ) );

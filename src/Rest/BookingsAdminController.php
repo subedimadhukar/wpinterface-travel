@@ -312,7 +312,7 @@ final class BookingsAdminController extends Controller {
 	 */
 	public static function detail( array $booking ): array {
 		/**
-		 * Filters a booking as the admin screen gets it (Pro adds its
+		 * Filters a booking as the admin screen gets it (an add-on adds its
 		 * payment plan and invoice).
 		 *
 		 * @param array $detail  Detail.
@@ -376,7 +376,9 @@ final class BookingsAdminController extends Controller {
 		return array_merge(
 			BookingSearch::summary( $booking, $customer ),
 			array(
-				'booking_key'    => $booking['booking_key'],
+				// The key is not proof of the booking any more, but staff who
+				// only view bookings have no use for it either.
+				'booking_key'    => $can_manage ? $booking['booking_key'] : '',
 				'price_option'   => $booking['price_option'],
 				'payment_method' => $booking['payment_method'],
 				'payment_label'  => $methods[ (string) $booking['payment_method'] ] ?? '',
@@ -416,10 +418,9 @@ final class BookingsAdminController extends Controller {
 					array_map( array( BookingAccess::class, 'status_label' ), BookingRepository::STATUSES )
 				),
 				// The signed token in these links lets its holder act as the
-				// customer, so staff who only view bookings get them without it
-				// (they open both pages with their own login).
-				'manage_url'     => $can_manage ? BookingAccess::manage_url( $booking ) : remove_query_arg( 'token', BookingAccess::manage_url( $booking ) ),
-				'voucher_url'    => $can_manage ? BookingAccess::voucher_url( $booking ) : remove_query_arg( 'token', BookingAccess::voucher_url( $booking ) ),
+				// customer, so only staff who manage bookings get them.
+				'manage_url'     => $can_manage ? BookingAccess::manage_url( $booking ) : '',
+				'voucher_url'    => $can_manage ? BookingAccess::voucher_url( $booking ) : '',
 				'gateways'       => array_values(
 					array_map(
 						static fn( Gateway $gateway ): array => array(

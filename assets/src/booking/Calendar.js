@@ -307,7 +307,7 @@ export default function Calendar( {
 			) }
 			{
 				/**
-				 * Lets Pro add something under the calendar, e.g. a waitlist
+				 * Lets add-ons add something under the calendar, e.g. a waitlist
 				 * for full departures. Return an element (or null).
 				 */
 				applyFilters( 'wpitravel.calendar.after', null, {

@@ -172,7 +172,7 @@ export default function CheckoutForm( {
 				fields,
 			} );
 
-			// For add-ons such as analytics (Pro: GA4 purchase). Runs before
+			// For add-ons such as analytics (an add-on: GA4 purchase). Runs before
 			// any redirect to the payment provider.
 			doAction( 'wpitravel.booking.created', {
 				booking: result,
@@ -490,7 +490,7 @@ export default function CheckoutForm( {
 
 			{
 				/**
-				 * Lets Pro add checkout choices, e.g. "pay a deposit". Values set
+				 * Lets add-ons add checkout choices, e.g. "pay a deposit". Values set
 				 * with setFields are sent as `fields` with the booking.
 				 */
 				applyFilters( 'wpitravel.checkout.beforePayment', null, {

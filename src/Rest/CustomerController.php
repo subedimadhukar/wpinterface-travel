@@ -25,8 +25,9 @@ defined( 'ABSPATH' ) || exit;
  * GET /bookings/{key}, POST /bookings/{key}/cancel-request,
  * POST /bookings/lookup and GET /my/bookings.
  *
- * Guests prove a booking with the token from our emails or the booking email
- * (see BookingAccess). Failed attempts are rate-limited per IP.
+ * Guests prove a booking with the signed token from our emails (see
+ * BookingAccess); an email address alone only gets the link emailed to that
+ * address. Failed attempts are rate-limited per IP.
  */
 final class CustomerController extends Controller {
 
@@ -35,11 +36,6 @@ final class CustomerController extends Controller {
 	 */
 	public function register_routes(): void {
 		$proof = array(
-			'email' => array(
-				'type'              => 'string',
-				'sanitize_callback' => 'sanitize_email',
-				'default'           => '',
-			),
 			'token' => array(
 				'type'              => 'string',
 				'sanitize_callback' => 'sanitize_key',
@@ -53,7 +49,7 @@ final class CustomerController extends Controller {
 			array(
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'get_booking' ),
-				'permission_callback' => '__return_true',
+				'permission_callback' => array( $this, 'can_view' ),
 				'args'                => $proof,
 			)
 		);
@@ -64,7 +60,7 @@ final class CustomerController extends Controller {
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'request_cancellation' ),
-				'permission_callback' => '__return_true',
+				'permission_callback' => array( $this, 'can_act' ),
 				'args'                => $proof + array(
 					'reason' => array(
 						'type'              => 'string',
@@ -127,9 +123,9 @@ final class CustomerController extends Controller {
 
 		$view = BookingView::for_customer( $booking );
 
-		// The signed token lets its holder act as the customer (cancel, review).
-		// Staff who only view bookings see the booking without it.
-		if ( ! self::may_act( $booking, $request ) ) {
+		// The signed token lets its holder act as the customer (pay, cancel,
+		// review). Staff see the booking without it.
+		if ( ! BookingAccess::is_customer( $booking, (string) $request['token'] ) ) {
 			$view['token']       = '';
 			$view['voucher_url'] = '' !== $view['voucher_url'] ? remove_query_arg( 'token', $view['voucher_url'] ) : '';
 		}
@@ -152,7 +148,7 @@ final class CustomerController extends Controller {
 
 		// Asking to cancel changes the booking: that is the customer's call,
 		// or that of staff who manage bookings, not of staff who only view them.
-		if ( ! self::may_act( $booking, $request ) ) {
+		if ( ! BookingAccess::may_act( $booking, (string) $request['token'] ) ) {
 			return new WP_Error( 'wpitravel_forbidden', __( 'You are not allowed to do this.', 'wpinterface-travel' ), array( 'status' => 403 ) );
 		}
 
@@ -193,7 +189,8 @@ final class CustomerController extends Controller {
 		$id      = 0 === strpos( $number, $prefix ) ? substr( $number, strlen( $prefix ) ) : $number;
 		$booking = ctype_digit( $id ) ? ( new BookingRepository() )->find( (int) $id ) : null;
 
-		if ( $booking && BookingAccess::can_access( $booking, (string) $request['email'] ) ) {
+		// The link only ever goes to the booking's own address.
+		if ( $booking && BookingAccess::email_matches( $booking, (string) $request['email'] ) ) {
 			// One email per booking every 5 minutes.
 			$key = 'wpitravel_link_' . $booking['id'];
 
@@ -236,10 +233,9 @@ final class CustomerController extends Controller {
 	 */
 	private function authorized_booking( WP_REST_Request $request ) {
 		$booking = ( new BookingRepository() )->find_by_key( (string) $request['key'] );
-		$email   = (string) $request['email'];
 		$token   = (string) $request['token'];
 
-		if ( $booking && BookingAccess::can_access( $booking, $email, $token ) ) {
+		if ( $booking && BookingAccess::can_access( $booking, '', $token ) ) {
 			return $booking;
 		}
 
@@ -252,14 +248,37 @@ final class CustomerController extends Controller {
 	}
 
 	/**
-	 * Whether the visitor may act on the booking: its customer (owner, signed
-	 * link or booking email), or staff who manage bookings.
+	 * Permission for GET /bookings/{key}: the customer (owner or signed
+	 * link) or staff who view bookings.
 	 *
-	 * @param array<string, mixed> $booking Booking.
-	 * @param WP_REST_Request      $request Request.
+	 * @param WP_REST_Request $request Request.
+	 * @return true|WP_Error
 	 */
-	private static function may_act( array $booking, WP_REST_Request $request ): bool {
-		return BookingAccess::has_proof( $booking, (string) $request['email'], (string) $request['token'] ) || current_user_can( Capabilities::MANAGE_BOOKINGS );
+	public function can_view( WP_REST_Request $request ) {
+		$booking = $this->authorized_booking( $request );
+
+		return is_wp_error( $booking ) ? $booking : true;
+	}
+
+	/**
+	 * Permission for POST /bookings/{key}/cancel-request: the customer
+	 * (owner or signed link) or staff who manage bookings.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return true|WP_Error
+	 */
+	public function can_act( WP_REST_Request $request ) {
+		$booking = $this->authorized_booking( $request );
+
+		if ( is_wp_error( $booking ) ) {
+			return $booking;
+		}
+
+		if ( ! BookingAccess::may_act( $booking, (string) $request['token'] ) ) {
+			return new WP_Error( 'wpitravel_forbidden', __( 'You are not allowed to do this.', 'wpinterface-travel' ), array( 'status' => 403 ) );
+		}
+
+		return true;
 	}
 
 	/**

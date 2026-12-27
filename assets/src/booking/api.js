@@ -31,9 +31,9 @@ export const deleteHold = ( key ) =>
 export const postBooking = ( data ) =>
 	apiFetch( { path: `${ BASE }/bookings`, method: 'POST', data } );
 
-export const postPay = ( bookingKey, gateway ) =>
+export const postPay = ( bookingKey, gateway, token = '' ) =>
 	apiFetch( {
 		path: `${ BASE }/bookings/${ bookingKey }/pay`,
 		method: 'POST',
-		data: { gateway },
+		data: { gateway, token },
 	} );

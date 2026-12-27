@@ -145,7 +145,7 @@ final class Availability {
 			);
 
 			/**
-			 * Filters one departure, e.g. for seasonal pricing (Pro).
+			 * Filters one departure, e.g. for seasonal pricing (an add-on).
 			 *
 			 * @param array $item    Departure.
 			 * @param int   $trip_id Trip ID.

@@ -341,7 +341,7 @@ final class PaymentService {
 			array(
 				'booking_id'     => $booking_id,
 				'gateway'        => $method,
-				'transaction_id' => '' !== $transaction_id ? substr( $transaction_id, 0, 191 ) : null,
+				'transaction_id' => '' !== $transaction_id ? substr( $transaction_id, 0, Schema::ID_LENGTH ) : null,
 				'amount'         => $amount,
 				'currency'       => $booking['currency'],
 				'status'         => 'completed',
@@ -714,7 +714,7 @@ final class PaymentService {
 		$decimals = Currencies::decimals( (string) $booking['currency'] );
 
 		/**
-		 * Filters how much this payment asks for (Pro: a deposit or the next
+		 * Filters how much this payment asks for (an add-on: a deposit or the next
 		 * installment). Kept between 0.01 and the balance.
 		 *
 		 * @param string $amount     Amount due now (default: the balance).
@@ -735,7 +735,7 @@ final class PaymentService {
 	private static function group_ids( array $booking ): array {
 		/**
 		 * Filters the other bookings that are paid together with this one,
-		 * in one charge (Pro: a multi-trip cart). Bookings that are
+		 * in one charge (an add-on: a multi-trip cart). Bookings that are
 		 * cancelled, paid, or in another currency are left out.
 		 *
 		 * @param int[] $ids     Booking IDs.
@@ -970,7 +970,7 @@ final class PaymentService {
 
 		/**
 		 * Filters whether this payment confirms a pending booking (default:
-		 * when fully paid). Pro confirms on a paid deposit.
+		 * when fully paid). An add-on can confirm on a paid deposit.
 		 *
 		 * @param bool  $confirm Whether to confirm.
 		 * @param array $booking Booking after the payment.

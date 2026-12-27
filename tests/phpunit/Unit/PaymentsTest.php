@@ -9,6 +9,7 @@ namespace WPInterface\Travel\Tests\Unit;
 
 use WP_REST_Request;
 use WP_UnitTestCase;
+use WPInterface\Travel\Booking\BookingAccess;
 use WPInterface\Travel\Booking\BookingRepository;
 use WPInterface\Travel\Departures\DepartureRepository;
 use WPInterface\Travel\Install\Schema;
@@ -413,7 +414,17 @@ class PaymentsTest extends WP_UnitTestCase {
 		list( $booking ) = $this->book_with( 'paypal' );
 
 		$this->paypal_order_created( 'ORDER-2' );
-		$retry = $this->api( 'POST', "/bookings/{$booking['booking_key']}/pay", array( 'gateway' => 'paypal' ) );
+		$this->assertSame( 404, $this->api( 'POST', "/bookings/{$booking['booking_key']}/pay", array( 'gateway' => 'paypal' ) )->get_status(), 'The key alone is not enough.' );
+
+		$token = BookingAccess::token( $booking );
+		$retry = $this->api(
+			'POST',
+			"/bookings/{$booking['booking_key']}/pay",
+			array(
+				'gateway' => 'paypal',
+				'token'   => $token,
+			)
+		);
 
 		$this->assertSame( 200, $retry->get_status() );
 		$this->assertSame( 'https://www.sandbox.paypal.com/checkoutnow?token=ORDER-2', $retry->get_data()['payment']['url'] );
@@ -421,14 +432,28 @@ class PaymentsTest extends WP_UnitTestCase {
 
 		// An unpaid online booking cannot move to an offline method: that would
 		// take it out of the automatic cancellation and keep its seats for free.
-		$bank = $this->api( 'POST', "/bookings/{$booking['booking_key']}/pay", array( 'gateway' => 'bank_transfer' ) );
+		$bank = $this->api(
+			'POST',
+			"/bookings/{$booking['booking_key']}/pay",
+			array(
+				'gateway' => 'bank_transfer',
+				'token'   => $token,
+			)
+		);
 		$this->assertSame( 400, $bank->get_status() );
 		$this->assertSame( 'wpitravel_gateway_unavailable', $bank->get_data()['code'] );
 		$this->assertSame( 'paypal', ( new BookingRepository() )->find( $booking['id'] )['payment_method'] );
 
 		// A site can allow it.
 		add_filter( 'wpitravel_allow_payment_method_change', '__return_true' );
-		$bank = $this->api( 'POST', "/bookings/{$booking['booking_key']}/pay", array( 'gateway' => 'bank_transfer' ) );
+		$bank = $this->api(
+			'POST',
+			"/bookings/{$booking['booking_key']}/pay",
+			array(
+				'gateway' => 'bank_transfer',
+				'token'   => $token,
+			)
+		);
 		remove_filter( 'wpitravel_allow_payment_method_change', '__return_true' );
 		$this->assertSame( 'none', $bank->get_data()['payment']['action'] );
 		$this->assertSame( 'bank_transfer', ( new BookingRepository() )->find( $booking['id'] )['payment_method'] );

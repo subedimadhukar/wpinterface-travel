@@ -7,6 +7,7 @@
 
 namespace WPInterface\Travel\Frontend;
 
+use WPInterface\Travel\Booking\BookingAccess;
 use WPInterface\Travel\Booking\BookingRepository;
 use WPInterface\Travel\Payments\Gateways;
 use WPInterface\Travel\Support\Multilingual;
@@ -59,6 +60,15 @@ final class PaymentReturn {
 
 			$args['wpitravel_booking'] = $booking['booking_key'];
 			$args['wpitravel_number']  = $booking['number'];
+
+			// Passed on only when the return address carried the booking's
+			// signed token (gateways add it when they start the payment): the
+			// key alone proves nothing, as staff who view bookings see it.
+			$token = (string) ( $params['wpitravel_token'] ?? '' );
+
+			if ( '' !== $token && hash_equals( BookingAccess::token( $booking ), $token ) ) {
+				$args['wpitravel_token'] = $token;
+			}
 		}
 
 		nocache_headers();

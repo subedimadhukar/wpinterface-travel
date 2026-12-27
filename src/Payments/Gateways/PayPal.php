@@ -10,6 +10,7 @@ namespace WPInterface\Travel\Payments\Gateways;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
+use WPInterface\Travel\Booking\BookingAccess;
 use WPInterface\Travel\Booking\BookingRepository;
 use WPInterface\Travel\Payments\Gateway;
 use WPInterface\Travel\Payments\PaymentRepository;
@@ -180,6 +181,7 @@ class PayPal extends Gateway {
 			array(
 				'wpitravel_payment_return' => $this->id(),
 				'booking'                  => $booking['booking_key'],
+				'wpitravel_token'          => BookingAccess::token( $booking ),
 			),
 			home_url( '/' )
 		);

@@ -2,9 +2,9 @@
 Contributors: wpinterface
 Tags: travel, tour, booking, trips, travel agency
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Staff manage everything from Travel → Bookings: search and filter bookings, se
 
 Trip pages, the trip list and destination pages work with any theme. Block themes get templates you can edit in the Site Editor, built from 14 Travel blocks (Trips, Trip Search, Price, Facts, Itinerary, Departures, Gallery, Map, Booking Form, Reviews and more). Classic themes get ready-made page templates that themes can override. Every block is also a shortcode and, with Elementor, an Elementor widget. Visitors can search trips and filter them by destination, activity, trip type, difficulty, length and price, and sort them by price, length or rating. Trip pages include TouristTrip structured data for search engines, with prices and availability from the coming year's departures.
 
-An announcement bar (Trips → Announcement bar) shows offers and news at the top or bottom of every page: up to three messages that take turns, each with a button, an optional countdown, colour schemes or your own colours, three sizes, a close button that remembers the visitor's choice for as many days as you like, start and end times that also work on cached pages, and rules for which pages, visitors (logged in or not) and screens (phones or computers) see it. Visitors can pause the messages or step through them, and messages never move on their own for visitors who ask for reduced motion.
+An announcement bar (Trips → Announcement bar) shows offers and news at the top or bottom of every page: as many messages as you like, taking turns, each with a button, an optional countdown, colour schemes or your own colours, three sizes, a close button that remembers the visitor's choice for as many days as you like, start and end times that also work on cached pages, and rules for which pages, visitors (logged in or not) and screens (phones or computers) see it. Visitors can pause the messages or step through them, and messages never move on their own for visitors who ask for reduced motion.
 
 Multilingual sites work with WPML and Polylang: each translation of a trip shows its own text and shares the original trip's departures, seats, prices, bookings and reviews, and booking emails use the customer's language.
 
@@ -104,6 +104,13 @@ Trip maps use OpenStreetMap. The map loads only when a visitor clicks "Show map"
 
 == Changelog ==
 
+= 1.0.1 =
+* Announcement bar: as many messages as you like (an "Add a message" button), instead of three.
+* Trips: no limit on price options, traveler types, pickup points, departure rules, excluded dates or list rows.
+* Customer links: only the signed link from our emails, or being logged in as the customer, lets someone pay or ask to cancel a booking. The booking key and email address alone no longer do, and staff who may only view bookings no longer see the key.
+* Install: the payments table now installs on MySQL 5.6 and older MariaDB. If a table cannot be created, the plugin tries again and says why on the Plugins screen, instead of carrying on without it.
+* The sandbox-mode warning shows on the plugin's own screens only.
+
 = 1.0.0 =
 * New admin: one header on every Travel screen with a search of bookings and trips (press /), a "New booking" button and tabs; a new look for the dashboard, bookings, settings and the trip list, down to phone width.
 * Dashboard: each figure is compared with the period before; "Needs you" lists what is waiting; the next departures show how full they are; the latest activity is listed.
@@ -112,7 +119,7 @@ Trip maps use OpenStreetMap. The map loads only when a visitor clicks "Show map"
 * Trip editor: the trip details box has its sections down the side, a mark on each section that has content and a meter of how complete the trip page is.
 * Settings: sections in a side list, and a save bar that says when there are unsaved changes.
 * Security: a lock on refunds, a cap on seats held by unpaid bookings, names typed at checkout are no longer shared between bookings with the same email, emails only link the plugin's own links, password-protected trips are left out of lists, and more limits on public forms.
-* Announcement bar (Trips → Announcement bar): up to three rotating messages with buttons, a countdown, colour schemes or custom colours, size and alignment, top or bottom and sticky, a close button remembered for a set number of days, start and end times, and page, visitor and screen rules, with a live preview. Themes can override `wpitravel/parts/announcement-bar.php`; Pro and add-ons can add bars and rules through filters.
+* Announcement bar (Trips → Announcement bar): rotating messages with buttons, a countdown, colour schemes or custom colours, size and alignment, top or bottom and sticky, a close button remembered for a set number of days, start and end times, and page, visitor and screen rules, with a live preview. Themes can override `wpitravel/parts/announcement-bar.php`; add-ons can add bars and rules through filters.
 * Pickup points: add places and times to a trip; customers choose one when they book, and the voucher, "My bookings", emails ({pickup_point}) and the traveler list show it.
 * Day tours: each start time can have its own seats (per repeating rule or fixed date), and each time slot sells them separately.
 * Private departures: a trip setting where each date is booked by one group only; the date closes for everyone else once it is held or booked, and opens again if that booking is cancelled.

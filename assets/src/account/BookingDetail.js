@@ -280,6 +280,7 @@ export default function BookingDetail( {
 					</h3>
 					<PayAgain
 						bookingKey={ booking.booking_key }
+						token={ booking.token }
 						gateways={ config.gateways }
 						onInstructions={ setInstructions }
 					/>

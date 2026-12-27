@@ -29,12 +29,28 @@ final class Upgrader {
 	private const LOCK_TTL         = 600;
 
 	/**
-	 * Upgrades the current site when needed.
+	 * Why the tables could not be made: list of missing tables and errors.
 	 */
-	public static function maybe_upgrade(): void {
+	public const ERROR_OPTION = 'wpitravel_install_error';
+
+	/**
+	 * Waits between attempts after tables could not be made.
+	 */
+	private const RETRY_TRANSIENT = 'wpitravel_install_retry';
+
+	/**
+	 * Upgrades the current site when needed.
+	 *
+	 * @param bool $now Try again at once, even right after a failed attempt.
+	 */
+	public static function maybe_upgrade( bool $now = false ): void {
 		$installed = (int) get_option( self::DB_VERSION_OPTION, 0 );
 
-		if ( $installed < WPITRAVEL_DB_VERSION && self::acquire_lock() ) {
+		if ( $now ) {
+			delete_transient( self::RETRY_TRANSIENT );
+		}
+
+		if ( $installed < WPITRAVEL_DB_VERSION && ! get_transient( self::RETRY_TRANSIENT ) && self::acquire_lock() ) {
 			try {
 				self::upgrade( $installed );
 			} finally {
@@ -53,7 +69,26 @@ final class Upgrader {
 	 * @param int $from Installed DB version (0 on a fresh install).
 	 */
 	private static function upgrade( int $from ): void {
-		Schema::install();
+		$errors  = Schema::install();
+		$missing = Schema::missing_tables();
+
+		// Without every table nothing else can run. Keep the old version so
+		// the next request tries again (after a pause), and say why.
+		if ( array() !== $missing ) {
+			update_option(
+				self::ERROR_OPTION,
+				array(
+					'tables' => $missing,
+					'errors' => array_slice( $errors, 0, 5 ),
+				),
+				false
+			);
+			set_transient( self::RETRY_TRANSIENT, 1, 10 * MINUTE_IN_SECONDS );
+
+			return;
+		}
+
+		delete_option( self::ERROR_OPTION );
 
 		foreach ( self::migrations() as $version => $callback ) {
 			if ( $version > $from && $version <= WPITRAVEL_DB_VERSION ) {
@@ -87,12 +122,20 @@ final class Upgrader {
 			6 => array( self::class, 'migrate_6' ),
 			7 => array( self::class, 'migrate_7' ),
 			8 => array( self::class, 'migrate_8' ),
+			9 => array( self::class, 'migrate_9' ),
 		);
 	}
 
 	/**
+	 * DB version 9: shorter provider ID columns on payments, so their keys
+	 * fit MySQL 5.6's 767-byte limit (changed by Schema::install()).
+	 */
+	public static function migrate_9(): void {
+	}
+
+	/**
 	 * DB version 8: a `meta` column on bookings (added by Schema::install())
-	 * for data added by Pro and add-ons (deposit plan, invoice number…).
+	 * for data added by add-ons (deposit plan, invoice number…).
 	 */
 	public static function migrate_8(): void {
 	}
@@ -152,6 +195,35 @@ final class Upgrader {
 		}
 
 		update_option( 'wpitravel_flush_rewrite_rules', 1, true );
+	}
+
+	/**
+	 * Says on the Plugins screen when the plugin's tables could not be made.
+	 */
+	public static function notice(): void {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		$error  = get_option( self::ERROR_OPTION );
+
+		if ( ! $screen || 'plugins' !== $screen->id || ! is_array( $error ) || ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+
+		$tables = array_map( 'strval', (array) ( $error['tables'] ?? array() ) );
+		$errors = array_map( 'strval', (array) ( $error['errors'] ?? array() ) );
+		?>
+		<div class="notice notice-error">
+			<p>
+				<strong><?php esc_html_e( 'WPInterface Travel could not create its database tables.', 'wpinterface-travel' ); ?></strong>
+				<?php
+				/* translators: %s: comma-separated table names. */
+				echo esc_html( sprintf( __( 'Missing: %s. Bookings and payments cannot be saved until they exist. The plugin tries again every few minutes; deactivating and activating it tries at once.', 'wpinterface-travel' ), implode( ', ', $tables ) ) );
+				?>
+			</p>
+			<?php foreach ( $errors as $message ) : ?>
+				<p><code><?php echo esc_html( $message ); ?></code></p>
+			<?php endforeach; ?>
+		</div>
+		<?php
 	}
 
 	/**

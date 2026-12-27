@@ -1,6 +1,6 @@
 /**
  * Prices shown while choosing a trip. Add-ons may change how they read
- * (Pro: the visitor's own currency), never what is charged.
+ * (an add-on: the visitor's own currency), never what is charged.
  */
 import { applyFilters } from '@wordpress/hooks';
 import formatPrice from '../components/formatPrice';

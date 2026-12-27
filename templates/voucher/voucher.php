@@ -123,7 +123,7 @@ wp_print_styles( 'wpitravel-voucher' );
 
 	<?php
 	/**
-	 * Fires at the end of the voucher, e.g. for Pro's check-in QR code.
+	 * Fires at the end of the voucher, e.g. for an add-on's check-in QR code.
 	 * Print escaped HTML.
 	 *
 	 * @param array<string, mixed> $view    BookingView::for_customer().

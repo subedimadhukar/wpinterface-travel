@@ -219,7 +219,7 @@ final class ReviewsDisplay {
 				</p>
 				<p class="wpitravel-review-form__message" role="status" aria-live="polite"></p>
 				<p><button type="submit" class="wp-element-button"><?php esc_html_e( 'Send review', 'wpinterface-travel' ); ?></button></p>
-				<noscript><p><?php esc_html_e( 'Turn on JavaScript to send a review.', 'wpinterface-travel' ); ?></p></noscript>
+				<p class="wpitravel-nojs" data-wpitravel-nojs><?php esc_html_e( 'Turn on JavaScript to send a review.', 'wpinterface-travel' ); ?></p>
 			</form>
 		</details>
 		<?php

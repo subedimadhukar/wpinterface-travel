@@ -115,6 +115,7 @@ final class AccountPage {
 			'before'
 		);
 
-		return '<div class="wpitravel-account"><noscript>' . esc_html__( 'Turn on JavaScript to see your bookings.', 'wpinterface-travel' ) . '</noscript></div>';
+		// A note, not <noscript> (kses drops what follows one); the app replaces it.
+		return '<div class="wpitravel-account"><p class="wpitravel-nojs">' . esc_html__( 'Turn on JavaScript to see your bookings.', 'wpinterface-travel' ) . '</p></div>';
 	}
 }

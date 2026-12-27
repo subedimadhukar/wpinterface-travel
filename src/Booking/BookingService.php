@@ -162,7 +162,7 @@ final class BookingService {
 		}
 
 		/**
-		 * Lets Pro and add-ons check extra checkout answers (`fields`) before
+		 * Lets add-ons check extra checkout answers (`fields`) before
 		 * any seats are taken. Return a WP_Error to refuse the booking.
 		 *
 		 * @param true|WP_Error $valid True to allow.

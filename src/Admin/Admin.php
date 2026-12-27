@@ -7,7 +7,6 @@
 
 namespace WPInterface\Travel\Admin;
 
-use WPInterface\Travel\Content\PostTypes;
 use WPInterface\Travel\Payments\Gateways;
 use WPInterface\Travel\Support\Capabilities;
 
@@ -40,12 +39,10 @@ final class Admin {
 	}
 
 	/**
-	 * Warns on Travel screens and the dashboard when a gateway takes test payments.
+	 * Warns on the plugin's own screens when a gateway takes test payments.
 	 */
 	public function test_mode_notice(): void {
-		$screen = get_current_screen();
-
-		if ( ! $screen || ! current_user_can( Capabilities::MANAGE_SETTINGS ) || ( PostTypes::TRIP !== $screen->post_type && 'dashboard' !== $screen->id ) ) {
+		if ( ! current_user_can( Capabilities::MANAGE_SETTINGS ) || ! Shell::is_travel_screen() ) {
 			return;
 		}
 

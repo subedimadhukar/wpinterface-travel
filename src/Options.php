@@ -110,7 +110,7 @@ final class Options {
 		);
 
 		/**
-		 * Filters the default settings. Pro and add-ons add their own sections.
+		 * Filters the default settings. add-ons add their own sections.
 		 *
 		 * @param array $defaults Default settings.
 		 */
@@ -284,7 +284,7 @@ final class Options {
 		}
 
 		/**
-		 * Filters settings before validation, for Pro and add-on sections.
+		 * Filters settings before validation, for add-on sections.
 		 *
 		 * @param array $settings Settings.
 		 */

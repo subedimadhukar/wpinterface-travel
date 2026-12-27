@@ -192,7 +192,7 @@ export default function EnquiriesApp( { config } ) {
 									</Button>{ ' ' }
 									{
 										/**
-										 * Lets Pro add actions to an enquiry, e.g. an AI reply
+										 * Lets add-ons add actions to an enquiry, e.g. an AI reply
 										 * draft. Return an element (or null).
 										 */
 										applyFilters(

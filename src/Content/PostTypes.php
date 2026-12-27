@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Registers the trip post type and its destination, activity and trip type taxonomies.
  *
  * Trip editing uses its own capabilities (edit_wpitravel_trips…), so a site
- * can let staff manage trips without giving them blog posts, and Pro can add
+ * can let staff manage trips without giving them blog posts, and add-ons can add
  * finer-grained team roles.
  */
 final class PostTypes {

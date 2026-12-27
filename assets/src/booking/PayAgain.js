@@ -5,7 +5,12 @@ import { __, sprintf } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import { postPay } from './api';
 
-export default function PayAgain( { bookingKey, gateways, onInstructions } ) {
+export default function PayAgain( {
+	bookingKey,
+	token = '',
+	gateways,
+	onInstructions,
+} ) {
 	const [ busy, setBusy ] = useState( '' );
 	const [ error, setError ] = useState( '' );
 
@@ -13,7 +18,7 @@ export default function PayAgain( { bookingKey, gateways, onInstructions } ) {
 		setBusy( gateway );
 		setError( '' );
 		try {
-			const { payment } = await postPay( bookingKey, gateway );
+			const { payment } = await postPay( bookingKey, gateway, token );
 			if ( payment.action === 'redirect' && payment.url ) {
 				window.location.assign( payment.url );
 				return;

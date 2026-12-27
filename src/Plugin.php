@@ -106,6 +106,7 @@ final class Plugin {
 		// On init, not here: migrations may create pages and use translations,
 		// which need rewrite rules and the text domain to be ready.
 		add_action( 'init', array( Upgrader::class, 'maybe_upgrade' ), 1 );
+		add_action( 'admin_notices', array( Upgrader::class, 'notice' ) );
 
 		( new Capabilities() )->register();
 		( new PostTypes( $this->options() ) )->register();
@@ -146,7 +147,7 @@ final class Plugin {
 		}
 
 		/**
-		 * Fires once the plugin has registered its hooks. Pro and add-ons boot here.
+		 * Fires once the plugin has registered its hooks. add-ons boot here.
 		 *
 		 * @param Plugin $plugin Plugin instance.
 		 */
@@ -180,7 +181,7 @@ final class Plugin {
 		( new SetupController( $this ) )->register_routes();
 
 		/**
-		 * Fires after core REST routes are registered, for Pro and add-ons.
+		 * Fires after core REST routes are registered, for add-ons.
 		 *
 		 * @param Plugin $plugin Plugin instance.
 		 */
@@ -214,7 +215,7 @@ final class Plugin {
 	}
 
 	/**
-	 * Service container, for Pro and add-ons to register or replace services.
+	 * Service container, for add-ons to register or replace services.
 	 */
 	public function container(): Container {
 		return $this->container;

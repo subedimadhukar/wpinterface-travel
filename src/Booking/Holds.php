@@ -188,7 +188,7 @@ final class Holds {
 
 		/**
 		 * Lets add-ons refuse the seats inside the same transaction, e.g.
-		 * Pro's shared resources (a vehicle used by several trips). Lock
+		 * an add-on's shared resources (a vehicle used by several trips). Lock
 		 * any rows you check with SELECT … FOR UPDATE.
 		 *
 		 * @param array|WP_Error $row            Locked departure row, or the refusal.

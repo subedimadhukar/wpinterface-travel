@@ -12,7 +12,7 @@
 		window.matchMedia &&
 		window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
-	/* Other scripts (Pro) can veto a bar: push function ( bar, rules ) { return bool; }. */
+	/* Other scripts (an add-on) can veto a bar: push function ( bar, rules ) { return bool; }. */
 	const filters = ( window.wpitravelBarFilters =
 		window.wpitravelBarFilters || [] );
 
@@ -132,7 +132,7 @@
 		const messages = bar.querySelectorAll( '.wpitravel-bar__message' );
 		let seconds = parseInt( bar.getAttribute( 'data-rotate' ) || '6', 10 );
 
-		/* data-rotate="0" shows every message at once (Pro's ticker style). */
+		/* data-rotate="0" shows every message at once (an add-on's ticker style). */
 		if ( messages.length > 1 && seconds > 0 ) {
 			let current = 0;
 			seconds = Math.max( 3, seconds );
@@ -247,7 +247,7 @@
 	};
 
 	/* Wait for DOMContentLoaded even in a deferred script, so other deferred
-	   scripts (Pro's rules and counters) are ready first. */
+	   scripts (an add-on's rules and counters) are ready first. */
 	if ( 'complete' === document.readyState ) {
 		run();
 	} else {

@@ -323,7 +323,7 @@ final class Multilingual {
 	public static function copy_meta(): array {
 		/**
 		 * Filters the trip meta that translations share with the original
-		 * (numbers and settings). Pro adds its own keys.
+		 * (numbers and settings). Add-ons add their own keys.
 		 *
 		 * @param list<string> $keys Meta keys.
 		 */

@@ -21,7 +21,7 @@ Status: **built — `/system` (0), `/settings` (1), availability and departures 
 |---|---|
 | Logged-in user (admin app, account area) | Cookie + `X-WP-Nonce` (`wp_rest`). |
 | Guest in checkout | No login. The `hold_key` from `POST /holds` proves the checkout session. |
-| Guest viewing a booking | `booking_key` + the booking email (`email` parameter); both must match. Rate-limited. |
+| Guest viewing or acting on a booking | `booking_key` + the signed `token` from our emails or the checkout answer. The key and the email are never proof on their own (staff who may only view bookings see both). Rate-limited. |
 | Integrations (Pro: Zapier, webhooks) | Application Passwords. |
 | Payment gateways | Gateway signature on `POST /payments/{gateway}/webhook`. No WordPress auth. |
 
@@ -104,6 +104,7 @@ Response `201`:
 ```json
 {
   "booking_key": "…",
+  "token": "…",
   "number": "TRV-1042",
   "status": "pending",
   "total": "990.00",
@@ -111,6 +112,9 @@ Response `201`:
   "payment": { "action": "redirect", "url": "https://…" }
 }
 ```
+
+`token` is the customer's signed token, for `POST /bookings/{key}/pay` when the first payment did not go through. Gateways add it to their return address as `wpitravel_token`; the return page passes it on only when it matches.
+
 Body field `gateway`: required when the total is above 0 and at least one payment method is turned on; it must be available for the site currency (`400 wpitravel_gateway_unavailable`, checked before seats are taken). `payment.action` is `redirect` (PayPal: `url` to approve), `client` (Pro gateways with `client_data`), `none` (bank transfer, pay later; `instructions` included) or `error` (`message`; the booking is saved and can be paid with `POST /bookings/{key}/pay`). The `wpitravel_booking_payment_action` filter can change it.
 
 The booking is re-priced from the hold's selection; any price in the request is ignored. In one transaction: the hold must still exist, seats are re-checked under lock, the coupon use is counted (atomically, against `usage_limit`), then the customer (upserted by email), booking, items, travelers and log are written, `seats_booked` is increased and the hold deleted. Travelers are optional; without names the contact person is saved as the lead traveler. `create_account` makes a WordPress user (default role) and emails a set-password link, unless the email already has an account.
@@ -122,7 +126,7 @@ Errors: `410 wpitravel_hold_expired` (also when the hold was already used), `401
 Rate limits per IP: quote 120 / 5 min, holds 30 / 10 min, bookings 10 / 10 min (`429 wpitravel_rate_limited`; filter `wpitravel_rate_limit`, IP via `wpitravel_client_ip`). Sites can add a CAPTCHA with `wpitravel_verify_request`.
 
 ### `GET /bookings/{booking_key}` — built
-Query `token` (from links in our emails) or `email` (the booking email). Also allowed: the logged-in owner and staff with `wpitravel_view_bookings`. Otherwise `404` (rate-limited after 20 failures per IP in 10 minutes).
+Query `token` (from links in our emails). Also allowed: the logged-in owner and staff with `wpitravel_view_bookings` (who get the booking without the token). Otherwise `404` (rate-limited after 20 failures per IP in 10 minutes).
 
 Returns `number`, `status`/`status_label`, `payment_status`/`payment_status_label`, `trip {id, title, url}`, `date`, `time`, `end_date`, `pax`, `contact`, `travelers` (names, type, lead), `items`, `total`, `amount_paid`, `balance`, `payments` (date, type, amount, method), `token`, `voucher_url` and the allowed actions `can_pay`, `can_cancel`, `can_review`. No IPs, internal IDs or provider data.
 
@@ -135,10 +139,10 @@ The token is `HMAC-SHA256(booking_key | booking email, wp_salt('auth'))`, first 
 Logged-in users: their bookings, newest departure first (`401` for guests).
 
 ### `POST /bookings/{booking_key}/cancel-request` — built
-Body: `{ "reason": "…", "token" | "email" }`. Only `pending` or `confirmed` bookings that have not departed (`409 wpitravel_cannot_cancel`). Sets `cancel_requested` (seats stay held), records the reason and emails staff. Staff then cancel and refund.
+Body: `{ "reason": "…", "token" }`. Allowed for the customer (token or logged-in owner) and staff with `wpitravel_manage_bookings`, not staff who only view bookings (`403`). Only `pending` or `confirmed` bookings that have not departed (`409 wpitravel_cannot_cancel`). Sets `cancel_requested` (seats stay held), records the reason and emails staff. Staff then cancel and refund.
 
 ### `POST /bookings/{booking_key}/pay` — built
-Body `{ "gateway": "paypal" }`. Starts a payment for the remaining balance (Pro: next installment). Response `{ "payment": { … } }`, same shape as after booking. Earlier unfinished online payments of the booking are cancelled. The booking key is the proof of the booking. Errors: `404`, `400 wpitravel_gateway_unavailable`, `409 wpitravel_booking_closed`, `429`.
+Body `{ "gateway": "paypal", "token": "…" }`. Allowed for the customer (signed `token`, or the logged-in owner) and staff with `wpitravel_manage_bookings`; otherwise `404`. Starts a payment for the remaining balance (Pro: next installment). Response `{ "payment": { … } }`, same shape as after booking. Earlier unfinished online payments of the booking are cancelled. Errors: `404`, `400 wpitravel_gateway_unavailable`, `409 wpitravel_booking_closed`, `429`.
 
 ### `POST /payments/{gateway}/webhook` — built
 Gateway notifications. Each gateway class verifies the signature (PayPal: `POST /v1/notifications/verify-webhook-signature` with the event passed exactly as received; refused with `400` when no webhook ID is configured), then the core payment service:

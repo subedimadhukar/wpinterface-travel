@@ -51,7 +51,7 @@ final class Parts {
 
 		/**
 		 * Filters trip page sections and their renderers. Add-ons can add a
-		 * section (e.g. Pro's downloads) or replace one (e.g. Pro's maps).
+		 * section (e.g. an add-on's downloads) or replace one (e.g. an add-on's maps).
 		 * Each renderer takes the trip ID and attributes and returns HTML.
 		 *
 		 * @param array<string, callable> $sections Section name => renderer.

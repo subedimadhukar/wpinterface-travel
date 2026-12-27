@@ -15,23 +15,18 @@ defined( 'ABSPATH' ) || exit;
 /**
  * A bar at the top or bottom of every page for offers, news and notices.
  *
- * Up to three messages that take turns, each with an optional button; a
+ * Messages that take turns, each with an optional button; a
  * countdown to a date; colours, size and alignment; a close button that
  * remembers the visitor's choice; a start and end time; and rules for
  * which pages, which visitors and which screens see it.
  *
- * Pro and add-ons can add more bars through `wpitravel_announcement_bars`,
+ * add-ons can add more bars through `wpitravel_announcement_bars`,
  * hide or show one through `wpitravel_announcement_bar_visible`, and change
  * message text through `wpitravel_announcement_text`.
  */
 final class AnnouncementBar {
 
 	public const OPTION = 'wpitravel_announcement';
-
-	/**
-	 * Most messages in one bar.
-	 */
-	public const MAX_MESSAGES = 3;
 
 	/**
 	 * Whether a bar was printed at the top of this page already.
@@ -106,7 +101,7 @@ final class AnnouncementBar {
 	}
 
 	/**
-	 * Every bar that may show: the site's own, then any from Pro.
+	 * Every bar that may show: the site's own, then any from add-ons.
 	 *
 	 * @return list<array<string, mixed>>
 	 */
@@ -158,7 +153,7 @@ final class AnnouncementBar {
 
 		$messages = array();
 
-		foreach ( array_slice( (array) ( $raw['messages'] ?? array() ), 0, self::MAX_MESSAGES ) as $message ) {
+		foreach ( (array) ( $raw['messages'] ?? array() ) as $message ) {
 			if ( ! is_array( $message ) ) {
 				continue;
 			}
@@ -204,7 +199,7 @@ final class AnnouncementBar {
 		$clean['count_label']  = sanitize_text_field( self::text( $raw['count_label'] ?? '' ) );
 
 		/**
-		 * Filters a bar's cleaned settings, for fields added by Pro. Clean
+		 * Filters a bar's cleaned settings, for fields added by add-ons. Clean
 		 * every value you add from $raw.
 		 *
 		 * @param array<string, mixed> $clean Cleaned settings.

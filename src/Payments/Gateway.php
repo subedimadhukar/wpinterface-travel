@@ -14,7 +14,7 @@ use WP_REST_Response;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Base class for payment methods. Pro and add-ons register subclasses with
+ * Base class for payment methods. add-ons register subclasses with
  * the `wpitravel_payment_gateways` filter.
  *
  * Offline methods (bank transfer, pay later) only show instructions; staff

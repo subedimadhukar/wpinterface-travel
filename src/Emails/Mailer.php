@@ -111,7 +111,7 @@ final class Mailer {
 	}
 
 	/**
-	 * Sends a template with values an add-on provides (e.g. Pro's waitlist),
+	 * Sends a template with values an add-on provides (e.g. an add-on's waitlist),
 	 * in the same layout and with the same From settings. Customer templates
 	 * go to $to; staff templates go to the staff recipients.
 	 *
@@ -194,7 +194,7 @@ final class Mailer {
 		}
 
 		/**
-		 * Filters an email before it is sent (Pro attaches PDF files).
+		 * Filters an email before it is sent (an add-on attaches PDF files).
 		 *
 		 * @param array  $email    to, subject, message, headers, attachments (file paths).
 		 * @param string $template Template ID.

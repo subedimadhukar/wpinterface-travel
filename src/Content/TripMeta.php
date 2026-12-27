@@ -42,11 +42,6 @@ final class TripMeta {
 	public const ON_REQUEST    = '_wpitravel_price_on_request';
 
 	/**
-	 * Maximum rows in any list field, to keep a malicious request small.
-	 */
-	private const MAX_ROWS = 200;
-
-	/**
 	 * Hooks registration into `init`.
 	 */
 	public function register(): void {
@@ -676,13 +671,13 @@ final class TripMeta {
 	}
 
 	/**
-	 * The value as a list, capped at MAX_ROWS.
+	 * The value as a list.
 	 *
 	 * @param mixed $value Raw value.
 	 * @return list<mixed>
 	 */
 	private static function rows( $value ): array {
-		return is_array( $value ) ? array_slice( array_values( $value ), 0, self::MAX_ROWS ) : array();
+		return is_array( $value ) ? array_values( $value ) : array();
 	}
 
 	/**

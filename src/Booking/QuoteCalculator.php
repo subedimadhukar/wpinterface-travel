@@ -167,7 +167,7 @@ final class QuoteCalculator {
 		}
 
 		/**
-		 * Adds priced lines before coupons and tax: Pro's tour extras
+		 * Adds priced lines before coupons and tax: an add-on's tour extras
 		 * (positive) and group discounts (negative). Return a WP_Error to
 		 * refuse the selection (e.g. a required extra is missing).
 		 *
@@ -308,7 +308,7 @@ final class QuoteCalculator {
 		);
 
 		/**
-		 * Filters a quote, e.g. to add extras or a deposit (Pro).
+		 * Filters a quote, e.g. to add extras or a deposit (an add-on).
 		 *
 		 * @param array $quote Quote.
 		 * @param array $input Selection.

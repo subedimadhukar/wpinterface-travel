@@ -661,7 +661,7 @@ export default function BookingDetail( { id, config, navigate } ) {
 				<div className="wpitravel-booking-detail__side">
 					{
 						/**
-						 * Lets Pro add cards (e.g. payment plan, invoice) to a
+						 * Lets add-ons add cards (e.g. payment plan, invoice) to a
 						 * booking. Return an array of elements.
 						 */
 						applyFilters( 'wpitravel.bookingDetail.side', [], {
@@ -763,26 +763,31 @@ export default function BookingDetail( { id, config, navigate } ) {
 									</>
 								) }
 							</p>
-							<p>
-								<a
-									href={ booking.manage_url }
-									target="_blank"
-									rel="noreferrer"
-								>
-									{ __(
-										'View as the customer',
-										'wpinterface-travel'
-									) }
-								</a>
-								{ ' · ' }
-								<a
-									href={ booking.voucher_url }
-									target="_blank"
-									rel="noreferrer"
-								>
-									{ __( 'Voucher', 'wpinterface-travel' ) }
-								</a>
-							</p>
+							{ booking.manage_url && (
+								<p>
+									<a
+										href={ booking.manage_url }
+										target="_blank"
+										rel="noreferrer"
+									>
+										{ __(
+											'View as the customer',
+											'wpinterface-travel'
+										) }
+									</a>
+									{ ' · ' }
+									<a
+										href={ booking.voucher_url }
+										target="_blank"
+										rel="noreferrer"
+									>
+										{ __(
+											'Voucher',
+											'wpinterface-travel'
+										) }
+									</a>
+								</p>
+							) }
 						</CardBody>
 					</Card>
 

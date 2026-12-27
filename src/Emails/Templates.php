@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
  * The emails the plugin sends, with their default subject and body.
  *
  * Staff edit them in Travel → Emails; the text is stored in the settings
- * (emails.templates.{id}). Pro adds more with `wpitravel_email_templates`.
+ * (emails.templates.{id}). Add-ons add more with `wpitravel_email_templates`.
  */
 final class Templates {
 

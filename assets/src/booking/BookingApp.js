@@ -36,7 +36,7 @@ const initialPax = ( option ) => {
 /**
  * Result of an online payment, from the URL the provider returned to.
  *
- * @return {Object|null} { status, number, bookingKey } or null.
+ * @return {Object|null} { status, number, bookingKey, token } or null.
  */
 const readReturn = () => {
 	const params = new URLSearchParams( window.location.search );
@@ -50,6 +50,7 @@ const readReturn = () => {
 	return {
 		status,
 		bookingKey,
+		token: params.get( 'wpitravel_token' ) || '',
 		number: params.get( 'wpitravel_number' ) || '',
 	};
 };
@@ -145,7 +146,7 @@ export default function BookingApp( { trip, config } ) {
 			const response = await postHold( selection );
 			setHold( response );
 			setQuote( response.quote );
-			// For add-ons such as analytics (Pro: GA4 begin_checkout).
+			// For add-ons such as analytics (an add-on: GA4 begin_checkout).
 			doAction( 'wpitravel.booking.checkoutStarted', {
 				trip,
 				quote: response.quote,
@@ -175,6 +176,7 @@ export default function BookingApp( { trip, config } ) {
 				'wpitravel_result',
 				'wpitravel_booking',
 				'wpitravel_number',
+				'wpitravel_token',
 			].forEach( ( key ) => url.searchParams.delete( key ) );
 			window.history.replaceState( null, '', url.toString() );
 		}
@@ -260,7 +262,7 @@ export default function BookingApp( { trip, config } ) {
 							/>
 							{
 								/**
-								 * Lets Pro add choices under the travelers, e.g. tour
+								 * Lets add-ons add choices under the travelers, e.g. tour
 								 * extras. Return an element (or null). Values set with
 								 * setExtras are priced and booked with the selection.
 								 */
@@ -316,7 +318,7 @@ export default function BookingApp( { trip, config } ) {
 					{ departure &&
 						! loginRequired &&
 						/**
-						 * Lets Pro add actions next to Continue, e.g. "Add to
+						 * Lets add-ons add actions next to Continue, e.g. "Add to
 						 * cart". Return an element (or null).
 						 */
 						applyFilters( 'wpitravel.booking.actions', null, {

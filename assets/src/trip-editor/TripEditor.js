@@ -110,7 +110,7 @@ export default function TripEditor() {
 	const list = useRef();
 
 	/**
-	 * Lets Pro add tabs ({ name, title, Component }). Each Component gets
+	 * Lets add-ons add tabs ({ name, title, Component }). Each Component gets
 	 * meta and set( key, value ) for its own registered trip meta.
 	 */
 	const tabs = useMemo(

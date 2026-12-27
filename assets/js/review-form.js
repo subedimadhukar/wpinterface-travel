@@ -5,6 +5,15 @@
 ( function () {
 	const config = window.wpitravelReviewForm || {};
 
+	// The form works: hide its "turn on JavaScript" note.
+	document
+		.querySelectorAll(
+			'[data-wpitravel-review-form] [data-wpitravel-nojs]'
+		)
+		.forEach( ( note ) => {
+			note.hidden = true;
+		} );
+
 	// Picking a star clears the "choose a rating" message.
 	document.addEventListener( 'change', ( event ) => {
 		if ( 'rating' === event.target.name ) {

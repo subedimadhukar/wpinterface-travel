@@ -46,11 +46,11 @@ class CustomerTest extends WP_UnitTestCase {
 		return rest_do_request( $request );
 	}
 
-	public function test_access_needs_token_email_owner_or_staff(): void {
+	public function test_access_needs_token_owner_or_staff(): void {
 		$token = BookingAccess::token( $this->booking );
 
 		$this->assertSame( 200, $this->view( array( 'token' => $token ) )->get_status() );
-		$this->assertSame( 200, $this->view( array( 'email' => 'ADA@example.com' ) )->get_status(), 'Email match ignores case.' );
+		$this->assertSame( 404, $this->view( array( 'email' => 'ada@example.com' ) )->get_status(), 'The key and the email are not proof: staff see both.' );
 		$this->assertSame( 404, $this->view( array() )->get_status() );
 		$this->assertSame( 404, $this->view( array( 'token' => str_repeat( '0', 32 ) ) )->get_status() );
 		$this->assertSame( 404, $this->view( array( 'email' => 'someone@example.com' ) )->get_status() );

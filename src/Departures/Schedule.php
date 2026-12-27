@@ -31,10 +31,6 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Schedule {
 
-	private const MAX_FIXED     = 500;
-	private const MAX_RULES     = 20;
-	private const MAX_EXCLUDED  = 500;
-	private const MAX_TIMES     = 12;
 	public const DEFAULT_WINDOW = 365;
 
 	/**
@@ -65,7 +61,7 @@ final class Schedule {
 		$fixed = array();
 		$seen  = array();
 
-		foreach ( array_slice( (array) ( $value['fixed'] ?? array() ), 0, self::MAX_FIXED ) as $slot ) {
+		foreach ( (array) ( $value['fixed'] ?? array() ) as $slot ) {
 			$date = self::date( is_array( $slot ) ? ( $slot['date'] ?? '' ) : '' );
 			$time = self::time( is_array( $slot ) ? ( $slot['time'] ?? '' ) : '' );
 
@@ -88,7 +84,7 @@ final class Schedule {
 
 		$recurring = array();
 
-		foreach ( array_slice( (array) ( $value['recurring'] ?? array() ), 0, self::MAX_RULES ) as $rule ) {
+		foreach ( (array) ( $value['recurring'] ?? array() ) as $rule ) {
 			if ( is_array( $rule ) ) {
 				$recurring[] = self::sanitize_rule( $rule );
 			}
@@ -96,7 +92,7 @@ final class Schedule {
 
 		$excluded = array();
 
-		foreach ( array_slice( (array) ( $value['excluded'] ?? array() ), 0, self::MAX_EXCLUDED ) as $date ) {
+		foreach ( (array) ( $value['excluded'] ?? array() ) as $date ) {
 			$date = self::date( $date );
 
 			if ( '' !== $date ) {
@@ -204,7 +200,7 @@ final class Schedule {
 		$months   = self::int_set( (array) ( $rule['months'] ?? array() ), 1, 12 );
 		$times    = array();
 
-		foreach ( array_slice( (array) ( $rule['times'] ?? array() ), 0, self::MAX_TIMES ) as $time ) {
+		foreach ( (array) ( $rule['times'] ?? array() ) as $time ) {
 			$time = self::time( $time );
 
 			if ( '' !== $time ) {

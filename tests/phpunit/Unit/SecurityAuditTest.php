@@ -140,7 +140,7 @@ class SecurityAuditTest extends WP_UnitTestCase {
 		$repository = new BookingRepository();
 		$this->assertSame( 'Ada', $repository->customer( $probe )['first_name'], 'Staff still see the name the customer gave first.' );
 
-		$view = $this->customer_route( 'GET', $probe, '', array( 'email' => 'ada@example.com' ) )->get_data();
+		$view = $this->customer_route( 'GET', $probe, '', array( 'token' => BookingAccess::token( $probe ) ) )->get_data();
 		$this->assertSame( 'Mallory', $view['contact']['first_name'] );
 		$this->assertSame( 'Evil', $view['contact']['last_name'] );
 		$this->assertStringNotContainsString( 'Lovelace', (string) wp_json_encode( $view ), 'The stored name is not revealed.' );
@@ -363,15 +363,24 @@ class SecurityAuditTest extends WP_UnitTestCase {
 		$detail = $this->api( 'GET', '/bookings/' . $booking['id'] );
 		$this->assertSame( 200, $detail->get_status() );
 		$this->assertStringNotContainsString( $token, (string) wp_json_encode( $detail->get_data() ) );
+		$this->assertStringNotContainsString( $booking['booking_key'], (string) wp_json_encode( $detail->get_data() ), 'They do not get the booking key either.' );
 
 		$cancel = $this->customer_route( 'POST', $booking, '/cancel-request' );
 		$this->assertSame( 403, $cancel->get_status() );
 		$this->assertSame( 'pending', ( new BookingRepository() )->find( $booking['id'] )['status'] );
 
+		// The key and the customer's email (both visible to staff) are not
+		// proof of being the customer.
+		$this->assertSame( 403, $this->customer_route( 'POST', $booking, '/cancel-request', array( 'email' => 'ada@example.com' ) )->get_status() );
+		$pay = new WP_REST_Request( 'POST', '/wpinterface-travel/v1/bookings/' . $booking['booking_key'] . '/pay' );
+		$pay->set_body_params( array( 'gateway' => 'bank_transfer' ) );
+		$this->assertSame( 404, rest_do_request( $pay )->get_status(), 'Staff who only view bookings cannot start a payment.' );
+
 		// The customer's own proof still works, and so does managing staff.
 		wp_set_current_user( 0 );
 		$this->assertSame( $token, $this->customer_route( 'GET', $booking, '', array( 'token' => $token ) )->get_data()['token'] );
-		$this->assertSame( 200, $this->customer_route( 'POST', $booking, '/cancel-request', array( 'email' => 'ada@example.com' ) )->get_status() );
+		$this->assertSame( 404, $this->customer_route( 'POST', $booking, '/cancel-request', array( 'email' => 'ada@example.com' ) )->get_status(), 'A visitor with the key and the email is not the customer.' );
+		$this->assertSame( 200, $this->customer_route( 'POST', $booking, '/cancel-request', array( 'token' => $token ) )->get_status() );
 
 		$second = $this->booked();
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
@@ -662,7 +671,8 @@ class SecurityAuditTest extends WP_UnitTestCase {
 		$this->assertSame( '', $clean['count_label'] );
 		$this->assertSame( '', $clean['start'] );
 		$this->assertCount( 1, $clean['messages'] );
-		$this->assertSame( 'Sale <strong>now</strong>x', $clean['messages'][0]['text'] );
+		// WordPress 7.2's kses also drops the script's text; older versions keep it.
+		$this->assertContains( $clean['messages'][0]['text'], array( 'Sale <strong>now</strong>x', 'Sale <strong>now</strong>' ) );
 		$this->assertSame( 'Tom & Jerry', $clean['messages'][0]['label'] );
 		$this->assertSame( 'https://example.org/?a=1&b=2', $clean['messages'][0]['url'] );
 	}

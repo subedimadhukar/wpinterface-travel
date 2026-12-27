@@ -27,12 +27,6 @@ defined( 'ABSPATH' ) || exit;
 final class Pricing {
 
 	/**
-	 * Maximum options per trip and categories per option.
-	 */
-	private const MAX_OPTIONS    = 20;
-	private const MAX_CATEGORIES = 10;
-
-	/**
 	 * Empty pricing.
 	 *
 	 * @return array{options: list<array<string, mixed>>}
@@ -54,7 +48,7 @@ final class Pricing {
 		$options  = array();
 		$used     = array();
 
-		foreach ( array_slice( (array) ( $value['options'] ?? array() ), 0, self::MAX_OPTIONS ) as $index => $option ) {
+		foreach ( (array) ( $value['options'] ?? array() ) as $index => $option ) {
 			if ( ! is_array( $option ) ) {
 				continue;
 			}
@@ -166,7 +160,7 @@ final class Pricing {
 		$clean = array();
 		$used  = array();
 
-		foreach ( array_slice( $categories, 0, self::MAX_CATEGORIES ) as $index => $category ) {
+		foreach ( $categories as $index => $category ) {
 			if ( ! is_array( $category ) ) {
 				continue;
 			}

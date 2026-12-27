@@ -36,6 +36,7 @@ export default function Confirmation( { booking, trip, quote, config } ) {
 					</p>
 					<PayAgain
 						bookingKey={ booking.booking_key }
+						token={ booking.token }
 						gateways={ config.gateways }
 						onInstructions={ setInstructions }
 					/>
