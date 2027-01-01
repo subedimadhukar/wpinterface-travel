@@ -104,8 +104,9 @@ final class TripQuery {
 	 */
 	public static function filters( array $raw ): array {
 		$number = static fn( $value ): ?float => is_numeric( $value ) && (float) $value >= 0 ? (float) $value : null;
-		$slug   = static fn( $value ): string => is_string( $value ) ? sanitize_title( $value ) : '';
-		$sort   = is_string( $raw['sort'] ?? null ) && in_array( $raw['sort'], self::SORTS, true ) ? $raw['sort'] : '';
+		// One slug, or several separated by commas (blocks and widgets allow a list).
+		$slug = static fn( $value ): string => is_string( $value ) ? implode( ',', array_slice( array_values( array_filter( array_map( 'sanitize_title', explode( ',', $value ) ) ) ), 0, 20 ) ) : '';
+		$sort = is_string( $raw['sort'] ?? null ) && in_array( $raw['sort'], self::SORTS, true ) ? $raw['sort'] : '';
 
 		return array(
 			'q'           => is_string( $raw['trip_q'] ?? null ) ? substr( sanitize_text_field( $raw['trip_q'] ), 0, 100 ) : '',
@@ -147,7 +148,7 @@ final class TripQuery {
 				$tax_query[] = array(
 					'taxonomy'         => $taxonomy,
 					'field'            => 'slug',
-					'terms'            => $filters[ $key ],
+					'terms'            => explode( ',', $filters[ $key ] ),
 					'include_children' => true,
 				);
 			}

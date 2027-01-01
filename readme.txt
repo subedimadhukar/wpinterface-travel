@@ -108,6 +108,17 @@ Trip maps use OpenStreetMap. The map loads only when a visitor clicks "Show map"
 * Payments: coming back from PayPal (or an add-on's payment provider) changes a payment only when the return address carries the booking's signed token. The booking key and the provider's order number alone no longer cancel or capture anything.
 * Sample trips: departures start from the next season, so a new site shows dates all year round (in January and February the sample trek showed none).
 * Admin: palm tree brand mark, a cog for Settings, and WordPress notices styled to match the Travel screens.
+* Price on request: such trips no longer show their prices or dates through the WordPress REST API, and are left out of price filters (sorted last by price).
+* PayPal: forint (HUF) and New Taiwan dollar (TWD) prices are whole numbers, as PayPal takes them; a payment of the rounded total counts as paid in full. A refund retried after a timeout is not paid twice.
+* My bookings: the signed token is taken out of the address bar (so it is not kept in history, shared links or analytics); files for a trip open without sending the page address.
+* Bookings made with an email address used before keep their own name, phone and country in emails, the manifest and the booking screen.
+* Staff bookings: add-ons see them as staff bookings when checking them, so required checkout questions and waivers no longer block them.
+* Import: password-protected trips stay password-protected.
+* Elementor: the Trips widget finds trips in any of several chosen destinations, activities or trip types; the Enquiry form on a trip page is about that trip.
+* Checkout: applying or removing a coupon keeps chosen add-ons in the total.
+* Settings: the side menu works in every language.
+* Emails and search engines: trip names show characters such as ’ and & instead of codes; vouchers and emails show the meeting point in the customer's language.
+* Reports: dates that do not exist are refused instead of causing an error.
 
 = 1.0.1 =
 * Announcement bar: as many messages as you like (an "Add a message" button), instead of three.

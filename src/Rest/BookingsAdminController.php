@@ -329,7 +329,7 @@ final class BookingsAdminController extends Controller {
 	 */
 	private static function build_detail( array $booking ): array {
 		$repository = new BookingRepository();
-		$customer   = $repository->customer( $booking );
+		$customer   = $repository->contact( $booking );
 		$can_manage = current_user_can( Capabilities::MANAGE_BOOKINGS );
 		$methods    = array();
 

@@ -275,8 +275,8 @@ KEY booking_id (booking_id,created)',
 		$suppress = $wpdb->suppress_errors( true );
 
 		foreach ( self::table_names() as $key => $table ) {
-			$columns          = self::definitions()[ $key ];
-			$wpdb->last_error = '';
+			$columns = self::definitions()[ $key ];
+			$wpdb->flush(); // Clears last_error, so each table's own failure is seen.
 			dbDelta( "CREATE TABLE {$table} (\n{$columns}\n) {$charset_collate};" );
 
 			if ( '' !== $wpdb->last_error ) {

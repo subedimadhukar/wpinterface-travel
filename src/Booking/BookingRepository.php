@@ -134,6 +134,13 @@ final class BookingRepository {
 		if ( is_array( $given ) ) {
 			$customer['first_name'] = (string) ( $given['first_name'] ?? '' );
 			$customer['last_name']  = (string) ( $given['last_name'] ?? '' );
+
+			// Kept per booking since 1.0.2; older bookings use the record's.
+			foreach ( array( 'phone', 'country' ) as $field ) {
+				if ( array_key_exists( $field, $given ) ) {
+					$customer[ $field ] = (string) $given[ $field ];
+				}
+			}
 		}
 
 		return $customer;

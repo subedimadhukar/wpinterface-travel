@@ -105,6 +105,8 @@ export default function CheckoutForm( {
 		time: quote.time,
 		price_option: quote.price_option,
 		pax: quote.pax,
+		// Re-quoting for a coupon must keep the chosen add-ons.
+		extras: quote.extras || {},
 	};
 
 	// One name row per traveler, labelled "Adult 1", "Child 1"…

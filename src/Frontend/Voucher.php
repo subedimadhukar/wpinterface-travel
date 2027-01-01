@@ -10,7 +10,8 @@ namespace WPInterface\Travel\Frontend;
 use WPInterface\Travel\Booking\BookingAccess;
 use WPInterface\Travel\Booking\BookingRepository;
 use WPInterface\Travel\Booking\BookingView;
-use WPInterface\Travel\Content\TripMeta;
+use WPInterface\Travel\Emails\Tags;
+use WPInterface\Travel\Support\Multilingual;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -55,7 +56,7 @@ final class Voucher {
 		}
 
 		$view          = BookingView::for_customer( $booking );
-		$meeting_point = (string) get_post_meta( (int) $booking['trip_id'], TripMeta::MEETING_POINT, true );
+		$meeting_point = Tags::meeting_point( $booking, Multilingual::translated_id( (int) $booking['trip_id'], (string) ( $booking['locale'] ?? '' ) ) );
 		$currency      = array_merge( (array) wpitravel()->options()->get( 'currency', array() ), array( 'code' => $booking['currency'] ) );
 		$template      = locate_template( 'wpitravel/voucher.php' );
 

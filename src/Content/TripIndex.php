@@ -33,14 +33,14 @@ final class TripIndex {
 	}
 
 	/**
-	 * Reindexes a trip when its pricing, duration or rating changes.
+	 * Reindexes a trip when its pricing, price-on-request, duration or rating changes.
 	 *
 	 * @param int|int[] $meta_id  Meta ID(s).
 	 * @param int       $post_id  Post ID.
 	 * @param string    $meta_key Meta key.
 	 */
 	public function on_meta_change( $meta_id, $post_id, $meta_key ): void {
-		if ( in_array( $meta_key, array( TripMeta::PRICING, TripMeta::DURATION, Reviews::RATING_META ), true ) && PostTypes::TRIP === get_post_type( (int) $post_id ) ) {
+		if ( in_array( $meta_key, array( TripMeta::PRICING, TripMeta::ON_REQUEST, TripMeta::DURATION, Reviews::RATING_META ), true ) && PostTypes::TRIP === get_post_type( (int) $post_id ) ) {
 			self::update( (int) $post_id );
 		}
 	}
@@ -57,7 +57,9 @@ final class TripIndex {
 		$rating   = Reviews::summary( $trip_id );
 
 		// These keys are not watched by on_meta_change(), so writing them cannot loop.
-		if ( $price ) {
+		// A "price on request" trip gets no price copy: price filters and
+		// sorting would otherwise reveal the price the page hides.
+		if ( $price && ! TripMeta::on_request( $trip_id ) ) {
 			update_metadata( 'post', $trip_id, self::PRICE, $price['price'] );
 		} else {
 			delete_metadata( 'post', $trip_id, self::PRICE );

@@ -15,6 +15,7 @@ use WPInterface\Travel\Booking\BookingRepository;
 use WPInterface\Travel\Payments\Gateway;
 use WPInterface\Travel\Payments\PaymentRepository;
 use WPInterface\Travel\Payments\PaymentService;
+use WPInterface\Travel\Support\Currencies;
 use WPInterface\Travel\Support\Money;
 use WPInterface\Travel\Support\RateLimiter;
 
@@ -338,7 +339,7 @@ class PayPal extends Gateway {
 					( new PaymentService() )->complete(
 						$payment['id'],
 						$capture_id,
-						sanitize_text_field( (string) ( $resource['amount']['value'] ?? '0' ) ),
+						self::received( $payment, sanitize_text_field( (string) ( $resource['amount']['value'] ?? '0' ) ), sanitize_text_field( (string) ( $resource['amount']['currency_code'] ?? '' ) ) ),
 						sanitize_key( (string) ( $resource['amount']['currency_code'] ?? '' ) ),
 						array( 'capture_id' => $capture_id )
 					);
@@ -403,7 +404,10 @@ class PayPal extends Gateway {
 			'POST',
 			'/v2/payments/captures/' . rawurlencode( (string) $payment['transaction_id'] ) . '/refund',
 			$body,
-			'wpitravel-refund-' . $payment['id'] . '-' . md5( $amount . microtime() )
+			// The same refund asked again (a retry after a timeout) gets the same
+			// request ID, so PayPal returns the first refund instead of paying
+			// twice. The amount already refunded makes a later refund new.
+			'wpitravel-refund-' . $payment['id'] . '-' . md5( self::amount( $amount, (string) $payment['currency'] ) . '|' . ( new PaymentRepository() )->refunded_from( (int) $payment['id'], Currencies::decimals( (string) $payment['currency'] ) ) )
 		);
 
 		if ( is_wp_error( $refund ) ) {
@@ -465,7 +469,7 @@ class PayPal extends Gateway {
 			$result = ( new PaymentService() )->complete(
 				$payment['id'],
 				(string) $capture['id'],
-				(string) ( $capture['amount']['value'] ?? '0' ),
+				self::received( $payment, (string) ( $capture['amount']['value'] ?? '0' ), (string) ( $capture['amount']['currency_code'] ?? '' ) ),
 				(string) ( $capture['amount']['currency_code'] ?? '' ),
 				array( 'capture_id' => (string) $capture['id'] )
 			);
@@ -559,6 +563,26 @@ class PayPal extends Gateway {
 	 */
 	private static function amount( string $amount, string $currency ): string {
 		return Money::normalize( $amount, in_array( $currency, self::ZERO_DECIMAL, true ) ? 0 : 2 );
+	}
+
+	/**
+	 * The amount to record for a capture. PayPal takes HUF, JPY and TWD in
+	 * whole units only, so a total with a fraction was sent rounded. When
+	 * the capture is exactly that rounded total, the payment's own amount is
+	 * recorded, so the booking counts as paid instead of short by the fraction.
+	 *
+	 * @param array<string, mixed> $payment  Payment.
+	 * @param string               $captured Amount PayPal captured.
+	 * @param string               $currency Its currency.
+	 */
+	private static function received( array $payment, string $captured, string $currency ): string {
+		$currency = strtoupper( $currency );
+
+		if ( in_array( $currency, self::ZERO_DECIMAL, true ) && strtoupper( (string) $payment['currency'] ) === $currency && self::amount( (string) $payment['amount'], $currency ) === self::amount( $captured, $currency ) ) {
+			return (string) $payment['amount'];
+		}
+
+		return $captured;
 	}
 
 	/**

@@ -279,7 +279,7 @@ final class Reports {
 			$booking = $repository->find( (int) $id );
 
 			if ( $booking ) {
-				$rows[] = BookingSearch::summary( $booking, $repository->customer( $booking ) );
+				$rows[] = BookingSearch::summary( $booking, $repository->contact( $booking ) );
 			}
 		}
 

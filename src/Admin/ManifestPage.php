@@ -248,7 +248,7 @@ final class ManifestPage {
 				continue;
 			}
 
-			$customer  = $repository->customer( $booking );
+			$customer  = $repository->contact( $booking );
 			$people    = array();
 			$pickup    = Pickups::of_booking( $booking );
 			$balance   = max( 0, Money::to_minor( (string) $booking['total'] ) - Money::to_minor( (string) $booking['amount_paid'] ) );

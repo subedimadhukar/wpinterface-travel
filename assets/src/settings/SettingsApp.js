@@ -32,19 +32,15 @@ const DECIMAL_SEPARATORS = [
 	{ value: ',', label: __( 'Comma (0,50)', 'wpinterface-travel' ) },
 ];
 
-// An address for a section, from its title: #wpitravel-currency.
-const anchor = ( title ) =>
-	'wpitravel-' +
-	title
-		.toLowerCase()
-		.replace( /[^a-z0-9]+/g, '-' )
-		.replace( /^-|-$/g, '' );
+// An address for a section: #wpitravel-currency. A fixed slug, not the
+// title, so translated titles (Japanese, Arabic…) still get unique ids.
+const anchor = ( slug ) => 'wpitravel-' + slug;
 
-function Section( { title, children } ) {
+function Section( { slug, title, children } ) {
 	return (
 		<Card
 			className="wpitravel-settings__section"
-			id={ anchor( title ) }
+			id={ anchor( slug ) }
 			data-title={ title }
 		>
 			<CardHeader>
@@ -194,7 +190,10 @@ export default function SettingsApp( { initial } ) {
 					</Notice>
 				) }
 
-				<Section title={ __( 'Currency', 'wpinterface-travel' ) }>
+				<Section
+					slug="currency"
+					title={ __( 'Currency', 'wpinterface-travel' ) }
+				>
 					<ComboboxControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
@@ -268,7 +267,7 @@ export default function SettingsApp( { initial } ) {
 					</p>
 				</Section>
 
-				<Section title={ __( 'Tax', 'wpinterface-travel' ) }>
+				<Section slug="tax" title={ __( 'Tax', 'wpinterface-travel' ) }>
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __(
@@ -327,7 +326,10 @@ export default function SettingsApp( { initial } ) {
 					) }
 				</Section>
 
-				<Section title={ __( 'Booking', 'wpinterface-travel' ) }>
+				<Section
+					slug="booking"
+					title={ __( 'Booking', 'wpinterface-travel' ) }
+				>
 					<div className="wpitravel-grid">
 						<TextField
 							label={ __(
@@ -434,7 +436,10 @@ export default function SettingsApp( { initial } ) {
 					/>
 				</Section>
 
-				<Section title={ __( 'Customers', 'wpinterface-travel' ) }>
+				<Section
+					slug="customers"
+					title={ __( 'Customers', 'wpinterface-travel' ) }
+				>
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
@@ -525,7 +530,10 @@ export default function SettingsApp( { initial } ) {
 					) }
 				</Section>
 
-				<Section title={ __( 'Payments', 'wpinterface-travel' ) }>
+				<Section
+					slug="payments"
+					title={ __( 'Payments', 'wpinterface-travel' ) }
+				>
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __(
@@ -581,7 +589,10 @@ export default function SettingsApp( { initial } ) {
 					) ) }
 				</Section>
 
-				<Section title={ __( 'Permalinks', 'wpinterface-travel' ) }>
+				<Section
+					slug="permalinks"
+					title={ __( 'Permalinks', 'wpinterface-travel' ) }
+				>
 					<div className="wpitravel-grid">
 						<TextField
 							label={ __( 'Trips', 'wpinterface-travel' ) }
@@ -626,7 +637,10 @@ export default function SettingsApp( { initial } ) {
 					</div>
 				</Section>
 
-				<Section title={ __( 'Data', 'wpinterface-travel' ) }>
+				<Section
+					slug="data"
+					title={ __( 'Data', 'wpinterface-travel' ) }
+				>
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __(

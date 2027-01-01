@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-01T02:21:36+00:00\n"
+"POT-Creation-Date: 2027-01-01T07:02:49+00:00\n"
 "Project-Id-Version: WPInterface Travel – Tour & Trip Booking 1.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpinterface-travel/\n"
 "X-Domain: wpinterface-travel\n"
@@ -400,7 +400,7 @@ msgid "%d results"
 msgstr ""
 
 #: src/Admin/Shell.php:347
-#: src/Privacy/PersonalData.php:357
+#: src/Privacy/PersonalData.php:359
 msgid "WPInterface Travel"
 msgstr ""
 
@@ -918,7 +918,7 @@ msgid "Accept the terms and conditions to book."
 msgstr ""
 
 #: src/Booking/BookingService.php:112
-#: src/Booking/BookingService.php:403
+#: src/Booking/BookingService.php:405
 msgid "Your reserved seats have expired. Choose your date again."
 msgstr ""
 
@@ -928,15 +928,15 @@ msgstr ""
 msgid "This date is not available. Choose another date."
 msgstr ""
 
-#: src/Booking/BookingService.php:276
+#: src/Booking/BookingService.php:278
 msgid "Confirmed when entered."
 msgstr ""
 
-#: src/Booking/BookingService.php:301
+#: src/Booking/BookingService.php:303
 msgid "Unknown booking status."
 msgstr ""
 
-#: src/Booking/BookingService.php:311
+#: src/Booking/BookingService.php:313
 #: src/Payments/PaymentService.php:217
 #: src/Payments/PaymentService.php:329
 #: src/Rest/BookingsAdminController.php:442
@@ -947,66 +947,66 @@ msgstr ""
 msgid "Booking not found."
 msgstr ""
 
-#: src/Booking/BookingService.php:347
+#: src/Booking/BookingService.php:349
 msgid "Reopened although the coupon has reached its usage limit."
 msgstr ""
 
-#: src/Booking/BookingService.php:424
+#: src/Booking/BookingService.php:426
 msgid "This coupon has been used up."
 msgstr ""
 
-#: src/Booking/BookingService.php:432
+#: src/Booking/BookingService.php:434
 #: src/Booking/Coupons.php:203
 msgid "You have already used this coupon."
 msgstr ""
 
-#: src/Booking/BookingService.php:485
+#: src/Booking/BookingService.php:489
 msgid "The booking could not be saved. Try again."
 msgstr ""
 
-#: src/Booking/BookingService.php:520
+#: src/Booking/BookingService.php:524
 msgid "Booking entered by staff."
 msgstr ""
 
-#: src/Booking/BookingService.php:520
+#: src/Booking/BookingService.php:524
 msgid "Booking created."
 msgstr ""
 
-#: src/Booking/BookingService.php:588
+#: src/Booking/BookingService.php:592
 msgid "You already have bookings waiting for payment or confirmation. Pay or cancel those first, or contact us for a group booking."
 msgstr ""
 
-#: src/Booking/BookingService.php:651
+#: src/Booking/BookingService.php:655
 msgid "Customer account created."
 msgstr ""
 
-#: src/Booking/BookingService.php:675
+#: src/Booking/BookingService.php:679
 #: src/Payments/PaymentService.php:85
 msgid "Choose one of the available payment methods."
 msgstr ""
 
-#: src/Booking/BookingService.php:697
+#: src/Booking/BookingService.php:701
 #: src/Enquiries/Enquiries.php:57
 msgid "Enter a valid email address."
 msgstr ""
 
-#: src/Booking/BookingService.php:698
+#: src/Booking/BookingService.php:702
 msgid "Enter your first name."
 msgstr ""
 
-#: src/Booking/BookingService.php:699
+#: src/Booking/BookingService.php:703
 msgid "Enter your last name."
 msgstr ""
 
-#: src/Booking/BookingService.php:708
+#: src/Booking/BookingService.php:712
 msgid "Enter a name, not a web address."
 msgstr ""
 
-#: src/Booking/BookingService.php:766
+#: src/Booking/BookingService.php:770
 msgid "Enter the travelers' names, not web addresses."
 msgstr ""
 
-#: src/Booking/BookingService.php:776
+#: src/Booking/BookingService.php:780
 msgid "There are more traveler names than travelers."
 msgstr ""
 
@@ -1412,31 +1412,31 @@ msgstr ""
 msgid "Tours and trips that customers can book."
 msgstr ""
 
-#: src/Content/TripMeta.php:88
+#: src/Content/TripMeta.php:104
 msgid "Easy"
 msgstr ""
 
-#: src/Content/TripMeta.php:89
+#: src/Content/TripMeta.php:105
 msgid "Moderate"
 msgstr ""
 
-#: src/Content/TripMeta.php:90
+#: src/Content/TripMeta.php:106
 msgid "Challenging"
 msgstr ""
 
-#: src/Content/TripMeta.php:91
+#: src/Content/TripMeta.php:107
 msgid "Strenuous"
 msgstr ""
 
-#: src/Content/TripMeta.php:103
+#: src/Content/TripMeta.php:119
 msgid "Breakfast"
 msgstr ""
 
-#: src/Content/TripMeta.php:104
+#: src/Content/TripMeta.php:120
 msgid "Lunch"
 msgstr ""
 
-#: src/Content/TripMeta.php:105
+#: src/Content/TripMeta.php:121
 msgid "Dinner"
 msgstr ""
 
@@ -1825,7 +1825,7 @@ msgid "Number of travelers"
 msgstr ""
 
 #: src/Emails/Tags.php:118
-#: src/Emails/Tags.php:311
+#: src/Emails/Tags.php:324
 #: src/Privacy/PersonalData.php:110
 #: templates/voucher/voucher.php:107
 #: assets/build/account.js:3
@@ -2200,11 +2200,11 @@ msgstr ""
 msgid "Lists the trips of a %s."
 msgstr ""
 
-#: src/Frontend/BookingWidget.php:89
+#: src/Frontend/BookingWidget.php:94
 msgid "Turn on JavaScript to send us a message."
 msgstr ""
 
-#: src/Frontend/BookingWidget.php:162
+#: src/Frontend/BookingWidget.php:167
 msgid "Turn on JavaScript to book this trip."
 msgstr ""
 
@@ -2338,18 +2338,18 @@ msgstr ""
 msgid "%d years"
 msgstr ""
 
-#: src/Frontend/Voucher.php:50
+#: src/Frontend/Voucher.php:51
 msgid "This voucher link is not valid."
 msgstr ""
 
-#: src/Frontend/Voucher.php:50
-#: src/Frontend/Voucher.php:54
+#: src/Frontend/Voucher.php:51
+#: src/Frontend/Voucher.php:55
 #: assets/build/bookings.js:5
 #: assets/build/bookings.js:8
 msgid "Voucher"
 msgstr ""
 
-#: src/Frontend/Voucher.php:54
+#: src/Frontend/Voucher.php:55
 msgid "This booking was cancelled, so it has no voucher."
 msgstr ""
 
@@ -2359,13 +2359,13 @@ msgstr ""
 msgid "%1$s was not imported: %2$s"
 msgstr ""
 
-#: src/Import/Importer.php:351
+#: src/Import/Importer.php:353
 #: src/Setup/SampleData.php:381
 #: assets/build/trip-editor.js:5
 msgid "Adult"
 msgstr ""
 
-#: src/Import/Importer.php:365
+#: src/Import/Importer.php:367
 #: src/Pricing/Pricing.php:71
 #: src/Setup/SampleData.php:377
 msgid "Standard"
@@ -2526,52 +2526,52 @@ msgstr ""
 msgid "e.g. \"Pay in cash or by card when you arrive at our office.\""
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:70
-#: src/Payments/Gateways/PayPal.php:95
+#: src/Payments/Gateways/PayPal.php:71
+#: src/Payments/Gateways/PayPal.php:96
 msgid "PayPal"
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:96
+#: src/Payments/Gateways/PayPal.php:97
 msgid "Pay securely with PayPal or a card."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:113
+#: src/Payments/Gateways/PayPal.php:114
 msgid "Sandbox (test payments only)"
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:115
+#: src/Payments/Gateways/PayPal.php:116
 msgid "Use sandbox credentials from developer.paypal.com. Turn off before taking real bookings."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:119
+#: src/Payments/Gateways/PayPal.php:120
 msgid "Client ID"
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:124
+#: src/Payments/Gateways/PayPal.php:125
 msgid "Secret"
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:129
+#: src/Payments/Gateways/PayPal.php:130
 msgid "Webhook ID"
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:131
+#: src/Payments/Gateways/PayPal.php:132
 msgid "In your PayPal app, add a webhook for the URL below with the events Checkout order approved, Payment capture completed, denied and refunded, then paste its ID here. Without it, payments still work when customers return to your site, but closed browser tabs and refunds made at PayPal are not picked up."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:177
+#: src/Payments/Gateways/PayPal.php:178
 msgid "The payment could not be started."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:234
+#: src/Payments/Gateways/PayPal.php:235
 msgid "PayPal did not return a payment page."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:295
+#: src/Payments/Gateways/PayPal.php:296
 msgid "Webhook not configured or invalid."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:310
+#: src/Payments/Gateways/PayPal.php:311
 #: src/Rest/BookingController.php:411
 #: src/Rest/PaymentsController.php:156
 #: src/Rest/PaymentsController.php:170
@@ -2579,11 +2579,11 @@ msgstr ""
 msgid "Too many requests. Wait a few minutes and try again."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:316
+#: src/Payments/Gateways/PayPal.php:317
 msgid "Webhook signature could not be verified."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:414
+#: src/Payments/Gateways/PayPal.php:418
 msgid "PayPal did not accept the refund."
 msgstr ""
 
@@ -2756,7 +2756,7 @@ msgid "Contact"
 msgstr ""
 
 #: src/Privacy/PersonalData.php:118
-msgid "Name given with this booking"
+msgid "Contact given with this booking"
 msgstr ""
 
 #: src/Privacy/PersonalData.php:122
@@ -2797,7 +2797,7 @@ msgstr ""
 msgid "Booking dates and amounts were kept for accounting; names and contact details were removed."
 msgstr ""
 
-#: src/Privacy/PersonalData.php:360
+#: src/Privacy/PersonalData.php:362
 msgid "When you book a trip we store your name, email address, phone number, the names of the travelers, your notes and your IP address, to run the booking and prevent fraud. When you send an enquiry we store your name, email, phone number and message. When you pay online, the payment provider (for example PayPal) receives the amount, the booking number and the trip name; it does not share card details with us. We keep booking dates and amounts for as long as accounting law requires. You can ask us to export or erase your personal data."
 msgstr ""
 
@@ -2959,11 +2959,11 @@ msgstr ""
 msgid "Payment not found on this booking."
 msgstr ""
 
-#: src/Rest/ReportsController.php:95
+#: src/Rest/ReportsController.php:97
 msgid "Choose a date range of up to 45 days."
 msgstr ""
 
-#: src/Rest/ReportsController.php:123
+#: src/Rest/ReportsController.php:125
 msgid "Choose a date range of up to two years."
 msgstr ""
 

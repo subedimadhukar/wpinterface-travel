@@ -12,6 +12,7 @@ use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
 use WPInterface\Travel\Booking\BookingSearch;
+use WPInterface\Travel\Departures\Schedule;
 use WPInterface\Travel\Enquiries\Enquiries;
 use WPInterface\Travel\Reports\Reports;
 use WPInterface\Travel\Support\Capabilities;
@@ -91,7 +92,8 @@ final class ReportsController extends Controller {
 		$from = (string) $request['from'];
 		$to   = (string) $request['to'];
 
-		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}\z/', $from ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}\z/', $to ) || $from > $to || ( strtotime( $to ) - strtotime( $from ) ) / DAY_IN_SECONDS > 45 ) {
+		// Real calendar dates only: 2026-02-31 would otherwise throw further on.
+		if ( '' === Schedule::date( $from ) || '' === Schedule::date( $to ) || $from > $to || ( strtotime( $to ) - strtotime( $from ) ) / DAY_IN_SECONDS > 45 ) {
 			return new WP_Error( 'wpitravel_invalid_range', __( 'Choose a date range of up to 45 days.', 'wpinterface-travel' ), array( 'status' => 400 ) );
 		}
 
@@ -119,7 +121,7 @@ final class ReportsController extends Controller {
 			list( $from, $to ) = Reports::range( (string) $request['period'] );
 		}
 
-		if ( $from > $to || ( strtotime( $to ) - strtotime( $from ) ) / DAY_IN_SECONDS > 731 ) {
+		if ( '' === Schedule::date( $from ) || '' === Schedule::date( $to ) || $from > $to || ( strtotime( $to ) - strtotime( $from ) ) / DAY_IN_SECONDS > 731 ) {
 			return new WP_Error( 'wpitravel_invalid_range', __( 'Choose a date range of up to two years.', 'wpinterface-travel' ), array( 'status' => 400 ) );
 		}
 

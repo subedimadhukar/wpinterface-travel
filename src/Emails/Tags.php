@@ -134,7 +134,7 @@ final class Tags {
 	 */
 	public static function for_booking( array $booking, array $extra = array() ): array {
 		$repository = new BookingRepository();
-		$customer   = $repository->customer( $booking );
+		$customer   = $repository->contact( $booking );
 		$currency   = array_merge( (array) wpitravel()->options()->get( 'currency', array() ), array( 'code' => $booking['currency'] ) );
 		$money      = static fn( string $amount ): string => Money::format( $amount, $currency );
 		$duration   = TripMeta::sanitize_duration( get_post_meta( (int) $booking['trip_id'], TripMeta::DURATION, true ) );
@@ -170,7 +170,7 @@ final class Tags {
 				'start_date'           => self::date( (string) $booking['start_date'] ),
 				'start_time'           => (string) $booking['start_time'],
 				'end_date'             => self::date( $end ),
-				'meeting_point'        => '' !== (string) get_post_meta( (int) $booking['trip_id'], TripMeta::MEETING_POINT, true ) ? (string) get_post_meta( (int) $booking['trip_id'], TripMeta::MEETING_POINT, true ) : '—',
+				'meeting_point'        => '' !== self::meeting_point( $booking, $trip_in_language ) ? self::meeting_point( $booking, $trip_in_language ) : '—',
 				'pickup_point'         => '' !== Pickups::label( Pickups::of_booking( $booking ) ) ? Pickups::label( Pickups::of_booking( $booking ) ) : '—',
 				'travelers'            => (string) $booking['pax'],
 				'total'                => $money( (string) $booking['total'] ),
@@ -224,6 +224,18 @@ final class Tags {
 	}
 
 	/**
+	 * Meeting point in the customer's language, or the original's.
+	 *
+	 * @param array<string, mixed> $booking          Booking.
+	 * @param int                  $trip_in_language Trip in the booking's language.
+	 */
+	public static function meeting_point( array $booking, int $trip_in_language ): string {
+		$point = (string) get_post_meta( $trip_in_language, TripMeta::MEETING_POINT, true );
+
+		return '' !== $point ? $point : (string) get_post_meta( (int) $booking['trip_id'], TripMeta::MEETING_POINT, true );
+	}
+
+	/**
 	 * Replaces {tags} in a text.
 	 *
 	 * @param string                $text   Text.
@@ -242,8 +254,9 @@ final class Tags {
 
 				$value = (string) $values[ $found[1] ];
 
+				// Plain text (subjects): "Tom&#8217;s trek" must read "Tom’s trek".
 				if ( ! $html ) {
-					return wp_strip_all_tags( $value );
+					return html_entity_decode( wp_strip_all_tags( $value ), ENT_QUOTES, 'UTF-8' );
 				}
 
 				if ( isset( $safe[ $found[1] ] ) ) {

@@ -161,12 +161,16 @@ final class BookingService {
 			return $travelers;
 		}
 
+		// Set before the check below, so add-ons can tell a staff booking
+		// (which skips customer-only questions and waivers) from a checkout.
+		$input['staff_id'] = $staff_id;
+
 		/**
 		 * Lets add-ons check extra checkout answers (`fields`) before
 		 * any seats are taken. Return a WP_Error to refuse the booking.
 		 *
 		 * @param true|WP_Error $valid True to allow.
-		 * @param array         $input Booking input (customer, fields…).
+		 * @param array         $input Booking input (customer, fields…; staff_id is set for staff bookings).
 		 * @param array         $quote Quote it will be created from.
 		 */
 		$valid = apply_filters( 'wpitravel_validate_booking', true, $input, $quote );
@@ -174,8 +178,6 @@ final class BookingService {
 		if ( is_wp_error( $valid ) ) {
 			return $valid;
 		}
-
-		$input['staff_id'] = $staff_id;
 
 		$booking_id = Db::transaction(
 			function () use ( $hold, $quote, $customer, $travelers, $user_id, $ip, $input ) {
@@ -473,6 +475,8 @@ final class BookingService {
 						'contact' => array(
 							'first_name' => $customer['first_name'],
 							'last_name'  => $customer['last_name'],
+							'phone'      => (string) ( $customer['phone'] ?? '' ),
+							'country'    => (string) ( $customer['country'] ?? '' ),
 						),
 					)
 				),

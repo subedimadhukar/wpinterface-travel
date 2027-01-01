@@ -52,7 +52,9 @@ final class TripMeta {
 	/**
 	 * Core hides a password-protected trip's content over REST, but not its
 	 * meta (itinerary, prices, map). Empty it for anyone who cannot edit
-	 * the trip and has not entered the password.
+	 * the trip and has not entered the password. A "price on request" trip
+	 * shows no price on its page, so its prices and dates stay out of REST
+	 * for visitors too.
 	 *
 	 * @param \WP_REST_Response $response Response.
 	 * @param \WP_Post          $post     Trip.
@@ -64,6 +66,20 @@ final class TripMeta {
 
 			if ( is_array( $data ) && isset( $data['meta'] ) ) {
 				$data['meta'] = array();
+				$response->set_data( $data );
+			}
+
+			return $response;
+		}
+
+		if ( $response instanceof \WP_REST_Response && $post instanceof \WP_Post && self::on_request( $post->ID ) && ! current_user_can( 'edit_post', $post->ID ) ) {
+			$data = $response->get_data();
+
+			if ( is_array( $data ) && isset( $data['meta'] ) && is_array( $data['meta'] ) ) {
+				foreach ( array( self::PRICING, self::SCHEDULE, self::PICKUPS ) as $key ) {
+					unset( $data['meta'][ $key ] );
+				}
+
 				$response->set_data( $data );
 			}
 		}

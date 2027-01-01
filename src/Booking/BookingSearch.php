@@ -86,7 +86,7 @@ final class BookingSearch {
 			$booking = $repository->find( (int) $row['id'] );
 
 			if ( $booking ) {
-				$items[] = self::summary( $booking, $repository->customer( $booking ) );
+				$items[] = self::summary( $booking, $repository->contact( $booking ) );
 			}
 		}
 

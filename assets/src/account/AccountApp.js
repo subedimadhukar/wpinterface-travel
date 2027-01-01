@@ -12,21 +12,72 @@ import { formatDate } from '../booking/dates';
 
 const BASE = '/wpinterface-travel/v1';
 
+const STORE = 'wpitravel_booking_token';
+
 /**
- * Booking key and token from a link in our emails.
+ * Keeps a booking's token for this tab only, out of the address bar.
+ *
+ * @param {string} key   Booking key.
+ * @param {string} token Signed token.
+ */
+const remember = ( key, token ) => {
+	try {
+		if ( token ) {
+			window.sessionStorage.setItem(
+				STORE,
+				JSON.stringify( { key, token } )
+			);
+		}
+	} catch ( e ) {
+		// Storage can be off (private mode); the link still works once.
+	}
+};
+
+/**
+ * Token kept for a booking earlier in this tab.
+ *
+ * @param {string} key Booking key.
+ * @return {string} Token or ''.
+ */
+const remembered = ( key ) => {
+	try {
+		const saved = JSON.parse(
+			window.sessionStorage.getItem( STORE ) || '{}'
+		);
+		return saved.key === key ? String( saved.token || '' ) : '';
+	} catch ( e ) {
+		return '';
+	}
+};
+
+/**
+ * Booking key and token from a link in our emails. The token is a
+ * password for the booking: it is taken out of the address bar, so it
+ * does not stay in history, get copied with the link or reach analytics.
  *
  * @return {Object|null} { key, token, review }.
  */
 const fromUrl = () => {
-	const params = new URLSearchParams( window.location.search );
-	const key = params.get( 'booking' ) || '';
-	return /^[a-f0-9]{32}$/.test( key )
-		? {
-				key,
-				token: params.get( 'token' ) || '',
-				review: params.get( 'review' ) === '1',
-		  }
-		: null;
+	const url = new URL( window.location.href );
+	const key = url.searchParams.get( 'booking' ) || '';
+
+	if ( ! /^[a-f0-9]{32}$/.test( key ) ) {
+		return null;
+	}
+
+	const token = url.searchParams.get( 'token' ) || remembered( key );
+
+	if ( url.searchParams.has( 'token' ) ) {
+		remember( key, token );
+		url.searchParams.delete( 'token' );
+		window.history.replaceState( null, '', url.toString() );
+	}
+
+	return {
+		key,
+		token,
+		review: url.searchParams.get( 'review' ) === '1',
+	};
 };
 
 function Lookup() {
@@ -222,13 +273,11 @@ export default function AccountApp( { config } ) {
 
 	const openBooking = ( booking ) => {
 		setOpen( booking );
+		remember( booking.key, booking.token );
 		window.history.replaceState(
 			null,
 			'',
-			addQueryArgs( config.pageUrl, {
-				booking: booking.key,
-				token: booking.token,
-			} )
+			addQueryArgs( config.pageUrl, { booking: booking.key } )
 		);
 	};
 

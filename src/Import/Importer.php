@@ -269,14 +269,16 @@ abstract class Importer {
 		}
 
 		return array(
-			'post_title'   => $post->post_title,
-			'post_content' => $post->post_content,
-			'post_excerpt' => $post->post_excerpt,
-			'post_status'  => $post->post_status,
-			'post_name'    => $post->post_name,
-			'post_date'    => $post->post_date,
-			'menu_order'   => $post->menu_order,
-			'post_author'  => $post->post_author,
+			'post_title'    => $post->post_title,
+			'post_content'  => $post->post_content,
+			'post_excerpt'  => $post->post_excerpt,
+			'post_status'   => $post->post_status,
+			// A password-protected trip must stay protected, not become public.
+			'post_password' => $post->post_password,
+			'post_name'     => $post->post_name,
+			'post_date'     => $post->post_date,
+			'menu_order'    => $post->menu_order,
+			'post_author'   => $post->post_author,
 		);
 	}
 

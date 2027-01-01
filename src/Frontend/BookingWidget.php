@@ -77,6 +77,11 @@ final class BookingWidget {
 		$atts = shortcode_atts( array( 'trip' => 0 ), is_array( $atts ) ? $atts : array(), self::ENQUIRY_SHORTCODE );
 		$trip = absint( $atts['trip'] );
 
+		// On a trip page the form is about that trip, like the booking widget.
+		if ( ! $trip && is_singular( PostTypes::TRIP ) ) {
+			$trip = (int) get_the_ID();
+		}
+
 		if ( ! Assets::enqueue( 'booking', '', array(), array() ) ) {
 			return '';
 		}

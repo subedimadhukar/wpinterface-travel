@@ -191,13 +191,13 @@ final class AnnouncementBar {
 		$clean['dismiss_days'] = min( 365, absint( $raw['dismiss_days'] ?? 7 ) );
 		$clean['pages']        = self::pick( $raw['pages'] ?? '', array( 'all', 'front', 'trips', 'not_trips' ), 'all' );
 		// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- A setting, not a query argument.
-		$clean['exclude']      = implode( ',', array_filter( array_map( 'absint', preg_split( '/[\s,]+/', self::text( $raw['exclude'] ?? '' ) ) ) ) );
-		$clean['audience']     = self::pick( $raw['audience'] ?? '', array( 'all', 'guests', 'members' ), 'all' );
-		$clean['devices']      = self::pick( $raw['devices'] ?? '', array( 'all', 'desktop', 'mobile' ), 'all' );
-		$clean['start']        = self::sanitize_datetime( $raw['start'] ?? '' );
-		$clean['end']          = self::sanitize_datetime( $raw['end'] ?? '' );
-		$clean['countdown']    = self::sanitize_datetime( $raw['countdown'] ?? '' );
-		$clean['count_label']  = sanitize_text_field( self::text( $raw['count_label'] ?? '' ) );
+		$clean['exclude']     = implode( ',', array_filter( array_map( 'absint', preg_split( '/[\s,]+/', self::text( $raw['exclude'] ?? '' ) ) ) ) );
+		$clean['audience']    = self::pick( $raw['audience'] ?? '', array( 'all', 'guests', 'members' ), 'all' );
+		$clean['devices']     = self::pick( $raw['devices'] ?? '', array( 'all', 'desktop', 'mobile' ), 'all' );
+		$clean['start']       = self::sanitize_datetime( $raw['start'] ?? '' );
+		$clean['end']         = self::sanitize_datetime( $raw['end'] ?? '' );
+		$clean['countdown']   = self::sanitize_datetime( $raw['countdown'] ?? '' );
+		$clean['count_label'] = sanitize_text_field( self::text( $raw['count_label'] ?? '' ) );
 
 		/**
 		 * Filters a bar's cleaned settings, for fields added by add-ons. Clean

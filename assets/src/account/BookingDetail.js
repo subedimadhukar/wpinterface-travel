@@ -247,7 +247,13 @@ export default function BookingDetail( {
 					<ul className="wpitravel-booking__links">
 						{ booking.links.map( ( link ) => (
 							<li key={ link.url }>
-								<a href={ link.url }>{ link.label }</a>
+								<a
+									href={ link.url }
+									rel="noopener noreferrer"
+									referrerPolicy="no-referrer"
+								>
+									{ link.label }
+								</a>
 								{ link.note && (
 									<span className="wpitravel-booking__link-note">
 										{ link.note }
