@@ -126,11 +126,39 @@ final class CustomerController extends Controller {
 		// The signed token lets its holder act as the customer (pay, cancel,
 		// review). Staff see the booking without it.
 		if ( ! BookingAccess::is_customer( $booking, (string) $request['token'] ) ) {
-			$view['token']       = '';
-			$view['voucher_url'] = '' !== $view['voucher_url'] ? remove_query_arg( 'token', $view['voucher_url'] ) : '';
+			$view          = self::without_token( $view, BookingAccess::token( $booking ) );
+			$view['token'] = '';
 		}
 
 		return new WP_REST_Response( $view );
+	}
+
+	/**
+	 * The view with the signed token taken out of every link in it, add-ons'
+	 * links included (invoices, PDFs, downloads): staff who see a booking must
+	 * not be handed the customer's token through a link.
+	 *
+	 * @param mixed  $value Value.
+	 * @param string $token The booking's token.
+	 * @return mixed
+	 */
+	private static function without_token( $value, string $token ) {
+		if ( is_array( $value ) ) {
+			foreach ( $value as $name => $item ) {
+				$value[ $name ] = self::without_token( $item, $token );
+			}
+
+			return $value;
+		}
+
+		if ( is_string( $value ) && '' !== $token && false !== strpos( $value, $token ) ) {
+			$value = remove_query_arg( array( 'token', 'wpitravel_token' ), $value );
+
+			// Anything still holding it is dropped rather than passed on.
+			return false !== strpos( $value, $token ) ? '' : $value;
+		}
+
+		return $value;
 	}
 
 	/**

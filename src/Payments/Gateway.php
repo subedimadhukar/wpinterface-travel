@@ -135,6 +135,10 @@ abstract class Gateway {
 	/**
 	 * Handles the customer coming back from the provider.
 	 *
+	 * Called only once the return address's signed booking token matched
+	 * ($params['booking'] and $params['wpitravel_token'] are the checked
+	 * values). Still confirm with the provider before marking anything paid.
+	 *
 	 * @param array<string, string> $params Query parameters.
 	 * @return string paid, pending, cancelled or failed.
 	 */

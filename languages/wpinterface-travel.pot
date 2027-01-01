@@ -1,41 +1,41 @@
-# Copyright (C) 2026 WPInterface
+# Copyright (C) 2027 WPInterface
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPInterface Travel – Tour & Trip Booking 1.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpinterface-travel/\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T10:21:54+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2027-01-01T02:21:36+00:00\n"
+"Project-Id-Version: WPInterface Travel – Tour & Trip Booking 1.0.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpinterface-travel/\n"
 "X-Domain: wpinterface-travel\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: wpinterface-travel.php
+#: wpinterface-travel.php:3
 msgid "WPInterface Travel – Tour & Trip Booking"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: wpinterface-travel.php
+#: wpinterface-travel.php:4
 msgid "https://wpinterface.com/plugins/wpinterface-travel/"
 msgstr ""
 
 #. Description of the plugin
-#: wpinterface-travel.php
+#: wpinterface-travel.php:5
 msgid "Tour and trip booking for travel agencies: itineraries, departures, pricing, online booking and payments."
 msgstr ""
 
 #. Author of the plugin
-#: wpinterface-travel.php
+#: wpinterface-travel.php:9
 msgid "WPInterface"
 msgstr ""
 
 #. Author URI of the plugin
-#: wpinterface-travel.php
+#: wpinterface-travel.php:10
 msgid "https://wpinterface.com"
 msgstr ""
 
@@ -511,44 +511,41 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: Countdown units, shortest form: days, hours, minutes, seconds.
-#: src/Announcements/AnnouncementBar.php:418
+#: src/Announcements/AnnouncementBar.php:419
 msgctxt "days"
 msgid "d"
 msgstr ""
 
-#. translators: Countdown units, shortest form: days, hours, minutes, seconds.
-#: src/Announcements/AnnouncementBar.php:418
+#: src/Announcements/AnnouncementBar.php:419
 msgctxt "hours"
 msgid "h"
 msgstr ""
 
-#. translators: Countdown units, shortest form: days, hours, minutes, seconds.
-#: src/Announcements/AnnouncementBar.php:418
+#: src/Announcements/AnnouncementBar.php:419
 msgctxt "minutes"
 msgid "m"
 msgstr ""
 
-#. translators: Countdown units, shortest form: days, hours, minutes, seconds.
-#: src/Announcements/AnnouncementBar.php:418
+#: src/Announcements/AnnouncementBar.php:419
 msgctxt "seconds"
 msgid "s"
 msgstr ""
 
-#: src/Announcements/AnnouncementBar.php:419
+#: src/Announcements/AnnouncementBar.php:420
 #: templates/parts/announcement-bar.php:70
 msgid "Pause messages"
 msgstr ""
 
-#: src/Announcements/AnnouncementBar.php:420
+#: src/Announcements/AnnouncementBar.php:421
 msgid "Play messages"
 msgstr ""
 
-#: src/Announcements/AnnouncementBar.php:421
+#: src/Announcements/AnnouncementBar.php:422
 #: templates/parts/announcement-bar.php:22
 msgid "Previous message"
 msgstr ""
 
-#: src/Announcements/AnnouncementBar.php:422
+#: src/Announcements/AnnouncementBar.php:423
 #: templates/parts/announcement-bar.php:66
 msgid "Next message"
 msgstr ""
@@ -1114,7 +1111,6 @@ msgstr ""
 msgid "Coupon %s"
 msgstr ""
 
-#. translators: %s: tax label with rate, e.g. "VAT 13%".
 #: src/Booking/QuoteCalculator.php:274
 #, php-format
 msgid "Includes %s"
@@ -1124,13 +1120,11 @@ msgstr ""
 msgid "Unknown traveler type."
 msgstr ""
 
-#. translators: 1: traveler type, 2: minimum, 3: maximum.
 #: src/Booking/QuoteCalculator.php:390
 #, php-format
 msgid "%1$s: choose between %2$d and %3$d."
 msgstr ""
 
-#. translators: 1: traveler type, 2: minimum.
 #: src/Booking/QuoteCalculator.php:392
 #, php-format
 msgid "%1$s: choose at least %2$d."
@@ -1716,7 +1710,6 @@ msgstr ""
 msgid "Email sent: %s"
 msgstr ""
 
-#. translators: %s: email name, e.g. Booking confirmed.
 #: src/Emails/Mailer.php:79
 #, php-format
 msgid "Email could not be sent: %s"
@@ -2324,13 +2317,11 @@ msgstr ""
 msgid "Group size"
 msgstr ""
 
-#. translators: 1: minimum, 2: maximum travelers.
 #: src/Frontend/TripData.php:167
 #, php-format
 msgid "%1$d–%2$d people"
 msgstr ""
 
-#. translators: %d: minimum travelers.
 #: src/Frontend/TripData.php:169
 #, php-format
 msgid "From %d people"
@@ -2342,7 +2333,6 @@ msgstr ""
 msgid "Minimum age"
 msgstr ""
 
-#. translators: %d: minimum age.
 #: src/Frontend/TripData.php:174
 #, php-format
 msgid "%d years"
@@ -2370,14 +2360,14 @@ msgid "%1$s was not imported: %2$s"
 msgstr ""
 
 #: src/Import/Importer.php:351
-#: src/Setup/SampleData.php:370
+#: src/Setup/SampleData.php:381
 #: assets/build/trip-editor.js:5
 msgid "Adult"
 msgstr ""
 
 #: src/Import/Importer.php:365
 #: src/Pricing/Pricing.php:71
-#: src/Setup/SampleData.php:366
+#: src/Setup/SampleData.php:377
 msgid "Standard"
 msgstr ""
 
@@ -2478,19 +2468,19 @@ msgstr ""
 msgid "Each permalink base must be different."
 msgstr ""
 
-#: src/Payments/Gateway.php:156
+#: src/Payments/Gateway.php:160
 msgid "This payment method has no webhook."
 msgstr ""
 
-#: src/Payments/Gateway.php:177
+#: src/Payments/Gateway.php:181
 msgid "This payment method cannot refund automatically."
 msgstr ""
 
-#: src/Payments/Gateway.php:195
+#: src/Payments/Gateway.php:199
 msgid "Name at checkout"
 msgstr ""
 
-#: src/Payments/Gateway.php:200
+#: src/Payments/Gateway.php:204
 msgid "Description at checkout"
 msgstr ""
 
@@ -2577,11 +2567,11 @@ msgstr ""
 msgid "PayPal did not return a payment page."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:288
+#: src/Payments/Gateways/PayPal.php:295
 msgid "Webhook not configured or invalid."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:303
+#: src/Payments/Gateways/PayPal.php:310
 #: src/Rest/BookingController.php:411
 #: src/Rest/PaymentsController.php:156
 #: src/Rest/PaymentsController.php:170
@@ -2589,11 +2579,11 @@ msgstr ""
 msgid "Too many requests. Wait a few minutes and try again."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:309
+#: src/Payments/Gateways/PayPal.php:316
 msgid "Webhook signature could not be verified."
 msgstr ""
 
-#: src/Payments/Gateways/PayPal.php:407
+#: src/Payments/Gateways/PayPal.php:414
 msgid "PayPal did not accept the refund."
 msgstr ""
 
@@ -2866,24 +2856,24 @@ msgstr ""
 msgid "Log in to see your bookings."
 msgstr ""
 
-#: src/Rest/CustomerController.php:152
-#: src/Rest/CustomerController.php:278
+#: src/Rest/CustomerController.php:180
+#: src/Rest/CustomerController.php:306
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: src/Rest/CustomerController.php:158
+#: src/Rest/CustomerController.php:186
 msgid "This booking can no longer be cancelled online. Please contact us."
 msgstr ""
 
-#: src/Rest/CustomerController.php:206
+#: src/Rest/CustomerController.php:234
 msgid "If the booking number and email match a booking, we have emailed a link to it. Check your inbox (and spam folder)."
 msgstr ""
 
-#: src/Rest/CustomerController.php:309
+#: src/Rest/CustomerController.php:337
 msgid "We could not find a booking with these details."
 msgstr ""
 
-#: src/Rest/CustomerController.php:316
+#: src/Rest/CustomerController.php:344
 msgid "Too many attempts. Wait a few minutes and try again."
 msgstr ""
 
@@ -3026,241 +3016,241 @@ msgstr ""
 msgid "The sample trips are already there."
 msgstr ""
 
-#: src/Setup/SampleData.php:150
+#: src/Setup/SampleData.php:161
 msgid "Annapurna Base Camp Trek"
 msgstr ""
 
-#: src/Setup/SampleData.php:151
+#: src/Setup/SampleData.php:162
 msgid "Twelve days through rhododendron forests and Gurung villages to the foot of Annapurna."
 msgstr ""
 
-#: src/Setup/SampleData.php:152
+#: src/Setup/SampleData.php:163
 msgid "Walk from the lakeside town of Pokhara into the Annapurna Sanctuary, a ring of peaks over 7,000 m. Nights are spent in family-run teahouses, and an experienced local guide leads every group."
 msgstr ""
 
-#: src/Setup/SampleData.php:154
+#: src/Setup/SampleData.php:165
 msgid "Nepal"
 msgstr ""
 
-#: src/Setup/SampleData.php:155
+#: src/Setup/SampleData.php:166
 msgid "Trekking"
 msgstr ""
 
-#: src/Setup/SampleData.php:156
+#: src/Setup/SampleData.php:167
 msgid "Small group"
 msgstr ""
 
-#: src/Setup/SampleData.php:170
+#: src/Setup/SampleData.php:181
 msgid "Hotel lobby, Lakeside, Pokhara"
 msgstr ""
 
-#: src/Setup/SampleData.php:172
+#: src/Setup/SampleData.php:183
 msgid "Sunrise over Annapurna South from Poon Hill"
 msgstr ""
 
-#: src/Setup/SampleData.php:173
+#: src/Setup/SampleData.php:184
 msgid "Two nights inside the Annapurna Sanctuary"
 msgstr ""
 
-#: src/Setup/SampleData.php:174
+#: src/Setup/SampleData.php:185
 msgid "Natural hot springs at Jhinu Danda"
 msgstr ""
 
-#: src/Setup/SampleData.php:178
+#: src/Setup/SampleData.php:189
 msgid "Arrive in Pokhara"
 msgstr ""
 
-#: src/Setup/SampleData.php:179
+#: src/Setup/SampleData.php:190
 msgid "Meet your guide and the group for a briefing and dinner by the lake."
 msgstr ""
 
-#: src/Setup/SampleData.php:181
+#: src/Setup/SampleData.php:192
 msgid "Lakeside hotel"
 msgstr ""
 
-#: src/Setup/SampleData.php:184
+#: src/Setup/SampleData.php:195
 msgid "Drive to Nayapul, walk to Ulleri"
 msgstr ""
 
-#: src/Setup/SampleData.php:185
+#: src/Setup/SampleData.php:196
 msgid "A short drive, then stone steps up through terraced farms."
 msgstr ""
 
-#: src/Setup/SampleData.php:187
-#: src/Setup/SampleData.php:193
-#: src/Setup/SampleData.php:199
+#: src/Setup/SampleData.php:198
+#: src/Setup/SampleData.php:204
+#: src/Setup/SampleData.php:210
 msgid "Teahouse"
 msgstr ""
 
-#: src/Setup/SampleData.php:190
+#: src/Setup/SampleData.php:201
 msgid "Poon Hill and Tadapani"
 msgstr ""
 
-#: src/Setup/SampleData.php:191
+#: src/Setup/SampleData.php:202
 msgid "An early start for sunrise over the Himalaya, then forest trails to Tadapani."
 msgstr ""
 
-#: src/Setup/SampleData.php:196
+#: src/Setup/SampleData.php:207
 msgid "Annapurna Base Camp"
 msgstr ""
 
-#: src/Setup/SampleData.php:197
+#: src/Setup/SampleData.php:208
 msgid "Through Machapuchare Base Camp into the sanctuary at 4,130 m."
 msgstr ""
 
-#: src/Setup/SampleData.php:203
+#: src/Setup/SampleData.php:214
 msgid "Licensed English-speaking guide and porters"
 msgstr ""
 
-#: src/Setup/SampleData.php:204
+#: src/Setup/SampleData.php:215
 msgid "All teahouse nights and meals on the trek"
 msgstr ""
 
-#: src/Setup/SampleData.php:205
+#: src/Setup/SampleData.php:216
 msgid "Trekking permits (ACAP and TIMS)"
 msgstr ""
 
-#: src/Setup/SampleData.php:208
+#: src/Setup/SampleData.php:219
 msgid "International flights"
 msgstr ""
 
-#: src/Setup/SampleData.php:209
+#: src/Setup/SampleData.php:220
 msgid "Travel insurance (required)"
 msgstr ""
 
-#: src/Setup/SampleData.php:213
+#: src/Setup/SampleData.php:224
 msgid "How fit do I need to be?"
 msgstr ""
 
-#: src/Setup/SampleData.php:214
+#: src/Setup/SampleData.php:225
 msgid "You should be comfortable walking 5–7 hours a day with a light daypack. No climbing experience is needed."
 msgstr ""
 
-#: src/Setup/SampleData.php:217
+#: src/Setup/SampleData.php:228
 msgid "What about altitude sickness?"
 msgstr ""
 
-#: src/Setup/SampleData.php:218
+#: src/Setup/SampleData.php:229
 msgid "The itinerary climbs slowly, and guides are trained to spot symptoms early."
 msgstr ""
 
-#: src/Setup/SampleData.php:225
+#: src/Setup/SampleData.php:236
 msgid "Annapurna Sanctuary, Nepal"
 msgstr ""
 
-#: src/Setup/SampleData.php:248
+#: src/Setup/SampleData.php:259
 msgid "Lisbon Food and History Walk"
 msgstr ""
 
-#: src/Setup/SampleData.php:249
+#: src/Setup/SampleData.php:260
 msgid "Four hours of pastries, petiscos and stories through Alfama and Baixa."
 msgstr ""
 
-#: src/Setup/SampleData.php:250
+#: src/Setup/SampleData.php:261
 msgid "Taste your way through two of Lisbon’s oldest neighbourhoods with a local guide, stopping at family bakeries, a tinned-fish shop and a tasca for wine."
 msgstr ""
 
-#: src/Setup/SampleData.php:252
+#: src/Setup/SampleData.php:263
 msgid "Portugal"
 msgstr ""
 
-#: src/Setup/SampleData.php:253
+#: src/Setup/SampleData.php:264
 msgid "Food tour"
 msgstr ""
 
-#: src/Setup/SampleData.php:253
+#: src/Setup/SampleData.php:264
 msgid "Walking tour"
 msgstr ""
 
-#: src/Setup/SampleData.php:254
+#: src/Setup/SampleData.php:265
 msgid "Day tour"
 msgstr ""
 
-#: src/Setup/SampleData.php:264
+#: src/Setup/SampleData.php:275
 msgid "Praça do Comércio, by the arch"
 msgstr ""
 
-#: src/Setup/SampleData.php:266
+#: src/Setup/SampleData.php:277
 msgid "Eight tastings, including pastéis de nata warm from the oven"
 msgstr ""
 
-#: src/Setup/SampleData.php:267
+#: src/Setup/SampleData.php:278
 msgid "Hidden viewpoints over the Tagus"
 msgstr ""
 
-#: src/Setup/SampleData.php:270
+#: src/Setup/SampleData.php:281
 msgid "All food and two glasses of wine"
 msgstr ""
 
-#: src/Setup/SampleData.php:271
+#: src/Setup/SampleData.php:282
 msgid "Local guide"
 msgstr ""
 
-#: src/Setup/SampleData.php:273
+#: src/Setup/SampleData.php:284
 msgid "Hotel pickup"
 msgstr ""
 
-#: src/Setup/SampleData.php:276
+#: src/Setup/SampleData.php:287
 msgid "Can you cater for vegetarians?"
 msgstr ""
 
-#: src/Setup/SampleData.php:277
+#: src/Setup/SampleData.php:288
 msgid "Yes. Tell us when you book and we will swap the meat and fish tastings."
 msgstr ""
 
-#: src/Setup/SampleData.php:284
+#: src/Setup/SampleData.php:295
 msgid "Praça do Comércio, Lisbon"
 msgstr ""
 
-#: src/Setup/SampleData.php:301
+#: src/Setup/SampleData.php:312
 msgid "Serengeti Migration Safari"
 msgstr ""
 
-#: src/Setup/SampleData.php:302
+#: src/Setup/SampleData.php:313
 msgid "Six days following the great migration across the Serengeti and into Ngorongoro Crater."
 msgstr ""
 
-#: src/Setup/SampleData.php:303
+#: src/Setup/SampleData.php:314
 msgid "Game drives in a private 4x4 with a pop-up roof, nights in tented camps, and a full day in the Ngorongoro Crater."
 msgstr ""
 
-#: src/Setup/SampleData.php:305
+#: src/Setup/SampleData.php:316
 msgid "Tanzania"
 msgstr ""
 
-#: src/Setup/SampleData.php:306
+#: src/Setup/SampleData.php:317
 msgid "Wildlife safari"
 msgstr ""
 
-#: src/Setup/SampleData.php:307
+#: src/Setup/SampleData.php:318
 msgid "Private tour"
 msgstr ""
 
-#: src/Setup/SampleData.php:322
+#: src/Setup/SampleData.php:333
 msgid "River crossings during the migration season"
 msgstr ""
 
-#: src/Setup/SampleData.php:323
+#: src/Setup/SampleData.php:334
 msgid "A full day in Ngorongoro Crater"
 msgstr ""
 
-#: src/Setup/SampleData.php:326
+#: src/Setup/SampleData.php:337
 msgid "Private 4x4 with driver-guide"
 msgstr ""
 
-#: src/Setup/SampleData.php:327
+#: src/Setup/SampleData.php:338
 msgid "Park fees and all meals on safari"
 msgstr ""
 
-#: src/Setup/SampleData.php:329
+#: src/Setup/SampleData.php:340
 msgid "Visa and tips"
 msgstr ""
 
-#: src/Setup/SampleData.php:334
+#: src/Setup/SampleData.php:345
 msgid "Serengeti National Park, Tanzania"
 msgstr ""
 
-#: src/Setup/SampleData.php:377
+#: src/Setup/SampleData.php:388
 msgid "Child"
 msgstr ""
 
@@ -3742,7 +3732,7 @@ msgstr ""
 #. translators: %d: seats left.
 #: templates/parts/departures.php:38
 #: assets/build/calendar.js:4
-#, php-format,js-format
+#, js-format,php-format
 msgid "%d seat left"
 msgid_plural "%d seats left"
 msgstr[0] ""
@@ -3788,7 +3778,7 @@ msgstr ""
 #. translators: %d: day number.
 #: templates/parts/itinerary.php:28
 #: assets/build/trip-editor.js:14
-#, php-format,js-format
+#, js-format,php-format
 msgid "Day %d"
 msgstr ""
 

@@ -8,6 +8,7 @@
 namespace WPInterface\Travel\Tests\Unit;
 
 use WP_UnitTestCase;
+use WPInterface\Travel\Booking\BookingAccess;
 use WPInterface\Travel\Booking\BookingRepository;
 use WPInterface\Travel\Booking\BookingService;
 use WPInterface\Travel\Booking\Coupons;
@@ -81,8 +82,9 @@ class SecurityTest extends WP_UnitTestCase {
 
 		$result = Gateways::get( 'paypal' )->handle_return(
 			array(
-				'token'   => 'ORDER-9',
-				'booking' => $booking['booking_key'],
+				'token'           => 'ORDER-9',
+				'booking'         => $booking['booking_key'],
+				'wpitravel_token' => BookingAccess::token( $booking ),
 			)
 		);
 
@@ -99,8 +101,9 @@ class SecurityTest extends WP_UnitTestCase {
 			'failed',
 			Gateways::get( 'paypal' )->handle_return(
 				array(
-					'token'   => 'ORDER-9',
-					'booking' => $booking['booking_key'],
+					'token'           => 'ORDER-9',
+					'booking'         => $booking['booking_key'],
+					'wpitravel_token' => BookingAccess::token( $booking ),
 				)
 			)
 		);

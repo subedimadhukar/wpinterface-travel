@@ -4,7 +4,7 @@ Tags: travel, tour, booking, trips, travel agency
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,6 +103,11 @@ PayPal terms: https://www.paypal.com/legalhub/home. Privacy: https://www.paypal.
 Trip maps use OpenStreetMap. The map loads only when a visitor clicks "Show map" on a trip page; until then nothing is sent to OpenStreetMap. Once loaded, the visitor's browser requests the map from openstreetmap.org, which receives the visitor's IP address and the map area, but not the address of the page (no referrer is sent). Terms: https://wiki.osmfoundation.org/wiki/Terms_of_Use. Privacy: https://osmfoundation.org/wiki/Privacy_Policy.
 
 == Changelog ==
+
+= 1.0.2 =
+* Payments: coming back from PayPal (or an add-on's payment provider) changes a payment only when the return address carries the booking's signed token. The booking key and the provider's order number alone no longer cancel or capture anything.
+* Sample trips: departures start from the next season, so a new site shows dates all year round (in January and February the sample trek showed none).
+* Admin: palm tree brand mark, a cog for Settings, and WordPress notices styled to match the Travel screens.
 
 = 1.0.1 =
 * Announcement bar: as many messages as you like (an "Add a message" button), instead of three.

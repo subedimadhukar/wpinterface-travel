@@ -259,8 +259,15 @@ class PayPal extends Gateway {
 		$payment  = '' !== $order_id ? ( new PaymentRepository() )->find_by_reference( $this->id(), $order_id ) : null;
 		$booking  = $payment ? ( new BookingRepository() )->find( $payment['booking_id'] ) : null;
 
-		// The order must belong to the booking in the URL.
-		if ( ! $payment || ! $booking || ! hash_equals( (string) $booking['booking_key'], (string) ( $params['booking'] ?? '' ) ) ) {
+		// The order must belong to the booking in the URL, and the return must
+		// carry that booking's signed token: the key and the order ID alone
+		// are visible to staff who only view bookings.
+		if (
+			! $payment
+			|| ! $booking
+			|| ! hash_equals( (string) $booking['booking_key'], (string) ( $params['booking'] ?? '' ) )
+			|| ! hash_equals( BookingAccess::token( $booking ), (string) ( $params['wpitravel_token'] ?? '' ) )
+		) {
 			return 'failed';
 		}
 

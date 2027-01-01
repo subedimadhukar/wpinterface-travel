@@ -138,13 +138,24 @@ final class SampleData {
 	}
 
 	/**
+	 * The year of the next time a date (or the end of a season) comes round:
+	 * this year while it is still ahead, otherwise next year. Trip pages list
+	 * departures a year ahead, so the samples always show some.
+	 *
+	 * @param string $month_day Month and day, e.g. 05-31.
+	 */
+	private static function year_of( string $month_day ): int {
+		$year = (int) current_time( 'Y' );
+
+		return $year . '-' . $month_day > current_time( 'Y-m-d' ) ? $year : $year + 1;
+	}
+
+	/**
 	 * The sample trips.
 	 *
 	 * @return list<array<string, mixed>>
 	 */
 	private static function trips(): array {
-		$year = (int) current_time( 'Y' ) + 1;
-
 		return array(
 			array(
 				'title'   => __( 'Annapurna Base Camp Trek', 'wpinterface-travel' ),
@@ -228,13 +239,13 @@ final class SampleData {
 					TripMeta::SCHEDULE      => array(
 						'recurring'    => array(
 							array(
-								'start'    => $year . '-03-01',
-								'end'      => $year . '-05-31',
+								'start'    => self::year_of( '05-31' ) . '-03-01',
+								'end'      => self::year_of( '05-31' ) . '-05-31',
 								'weekdays' => array( 6 ),
 							),
 							array(
-								'start'    => $year . '-09-15',
-								'end'      => $year . '-11-30',
+								'start'    => self::year_of( '11-30' ) . '-09-15',
+								'end'      => self::year_of( '11-30' ) . '-11-30',
 								'weekdays' => array( 6 ),
 							),
 						),
@@ -336,10 +347,10 @@ final class SampleData {
 					TripMeta::PRICING    => self::pricing( '2890', '', '1450' ),
 					TripMeta::SCHEDULE   => array(
 						'fixed'        => array(
-							array( 'date' => $year . '-07-05' ),
-							array( 'date' => $year . '-07-19' ),
-							array( 'date' => $year . '-08-02' ),
-							array( 'date' => $year . '-08-16' ),
+							array( 'date' => self::year_of( '07-05' ) . '-07-05' ),
+							array( 'date' => self::year_of( '07-19' ) . '-07-19' ),
+							array( 'date' => self::year_of( '08-02' ) . '-08-02' ),
+							array( 'date' => self::year_of( '08-16' ) . '-08-16' ),
 						),
 						'capacity'     => 6,
 						'cutoff_hours' => 336,

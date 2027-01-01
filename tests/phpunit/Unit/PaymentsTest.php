@@ -77,8 +77,9 @@ class PaymentsTest extends WP_UnitTestCase {
 			'paid',
 			Gateways::get( 'paypal' )->handle_return(
 				array(
-					'token'   => 'ORDER-1',
-					'booking' => $booking['booking_key'],
+					'token'           => 'ORDER-1',
+					'booking'         => $booking['booking_key'],
+					'wpitravel_token' => BookingAccess::token( $booking ),
 				)
 			)
 		);
@@ -138,8 +139,9 @@ class PaymentsTest extends WP_UnitTestCase {
 
 		$paypal = Gateways::get( 'paypal' );
 		$return = array(
-			'token'   => 'ORDER-1',
-			'booking' => $booking['booking_key'],
+			'token'           => 'ORDER-1',
+			'booking'         => $booking['booking_key'],
+			'wpitravel_token' => BookingAccess::token( $booking ),
 		);
 
 		$this->assertSame( 'paid', $paypal->handle_return( $return ) );
@@ -179,9 +181,10 @@ class PaymentsTest extends WP_UnitTestCase {
 			'cancelled',
 			$paypal->handle_return(
 				array(
-					'token'   => 'ORDER-1',
-					'booking' => $booking['booking_key'],
-					'cancel'  => '1',
+					'token'           => 'ORDER-1',
+					'booking'         => $booking['booking_key'],
+					'wpitravel_token' => BookingAccess::token( $booking ),
+					'cancel'          => '1',
 				)
 			)
 		);
@@ -199,8 +202,9 @@ class PaymentsTest extends WP_UnitTestCase {
 			'failed',
 			Gateways::get( 'paypal' )->handle_return(
 				array(
-					'token'   => 'ORDER-1',
-					'booking' => $booking['booking_key'],
+					'token'           => 'ORDER-1',
+					'booking'         => $booking['booking_key'],
+					'wpitravel_token' => BookingAccess::token( $booking ),
 				)
 			)
 		);
@@ -517,8 +521,9 @@ class PaymentsTest extends WP_UnitTestCase {
 
 		Gateways::get( 'paypal' )->handle_return(
 			array(
-				'token'   => 'ORDER-G',
-				'booking' => $first['booking_key'],
+				'token'           => 'ORDER-G',
+				'booking'         => $first['booking_key'],
+				'wpitravel_token' => BookingAccess::token( $first ),
 			)
 		);
 
@@ -560,8 +565,9 @@ class PaymentsTest extends WP_UnitTestCase {
 		( new PaymentService() )->start( ( new BookingRepository() )->find( $first['id'] ), 'paypal' );
 		Gateways::get( 'paypal' )->handle_return(
 			array(
-				'token'   => 'ORDER-H',
-				'booking' => $first['booking_key'],
+				'token'           => 'ORDER-H',
+				'booking'         => $first['booking_key'],
+				'wpitravel_token' => BookingAccess::token( $first ),
 			)
 		);
 
